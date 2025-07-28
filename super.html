@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>À propos de AFATECH</title>
+
+  <!-- CSS externes -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f7f7;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      color: #b99b2e !important;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(to right, #b99b2e, #f1e6c4);
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      color: #000;
+    }
+
+    .hero h1 {
+      font-weight: 700;
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg"><path fill="%23f7f7f7" d="M0,0 C360,80 1080,0 1440,80 L1440,0 L0,0 Z"></path></svg>') no-repeat bottom;
+    }
+
+    /* BOUTONS */
+    .btn-gold {
+      background-color: #b99b2e;
+      color: white;
+      border: none;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-gold:hover {
+      background-color: #a88a20;
+      transform: scale(1.05);
+    }
+
+    .btn-gold.pulse {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(185, 155, 46, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(185, 155, 46, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(185, 155, 46, 0); }
+    }
+
+    .section-title {
+      color: #b99b2e;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      width: 60px;
+      height: 3px;
+      background: #b99b2e;
+      display: block;
+      margin: 10px auto;
+      border-radius: 5px;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 70px 0;
+    }
+
+    .highlight {
+      background: rgba(255, 247, 230, 0.8);
+      border-left: 5px solid #b99b2e;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(5px);
+    }
+
+    img.shadow {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    img.shadow:hover {
+      transform: scale(1.02);
+    }
+
+    /* INTERVENTION CARDS */
+    .intervention-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .intervention-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .intervention-icon {
+      font-size: 2.8rem;
+      color: #b99b2e;
+      margin-bottom: 15px;
+    }
+
+    .intervention-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .intervention-text {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* QUOTE */
+    .quote-box {
+      background: #fff;
+      padding: 30px;
+      border-left: 5px solid #b99b2e;
+      border-radius: 10px;
+      font-style: italic;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      margin-top: 60px;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #222;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 0.95rem;
+      margin-top: 60px;
+    }
+    .btn-outline-gold {
+  border: 2px solid #b99b2e;
+  color: #b99b2e;
+  background-color: transparent;
+  transition: 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  background-color: #b99b2e;
+  color: #fff;
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar améliorée -->
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container" data-aos="fade-up">
+      <h1>À propos de AFATECH</h1>
+      <p class="lead">Le Réseau Africain pour la Formation et la Technologie</p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="container section">
+    <h2 class="section-title" data-aos="fade-up">Notre Mission</h2>
+    <div class="row align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <p class="highlight">
+          AFATECH est une association panafricaine dédiée à l’autonomisation des jeunes et des femmes par la formation, l'innovation technologique et le développement communautaire.
+        </p>
+        <p>Nous croyons en une Afrique où la technologie devient un levier d'inclusion, de transformation et d'impact durable.</p>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <img src="images/women.jpg" alt="Jeunes femmes africaines en tech" class="img-fluid shadow">
+      </div>
+    </div>
+  </section>
+
+  <!-- Axes d'Intervention -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center section-title" data-aos="fade-up">🚀 Nos Axes d'Intervention</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in">
+          <div class="intervention-card">
+            <div class="intervention-icon"><i class="fas fa-laptop-code"></i></div>
+            <div class="intervention-title">Formation</div>
+            <div class="intervention-text">Développement des compétences numériques.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+          <div class="intervention-card">
+            <div class="intervention-icon"><i class="fas fa-rocket"></i></div>
+            <div class="intervention-title">Entrepreneuriat</div>
+            <div class="intervention-text">Soutien aux startups et projets innovants.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+          <div class="intervention-card">
+            <div class="intervention-icon"><i class="fas fa-users"></i></div>
+            <div class="intervention-title">Leadership</div>
+            <div class="intervention-text">Encouragement à la prise de décision des jeunes.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+          <div class="intervention-card">
+            <div class="intervention-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="intervention-title">Innovation</div>
+            <div class="intervention-text">Promouvoir les technologies émergentes en Afrique.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <div class="container" data-aos="fade-up">
+    <div class="quote-box text-center">
+      “L'autonomisation des femmes africaines passe par la maîtrise du digital. AFATECH est ce pont vers l'avenir.”
+    </div>
+  </div>
+
+ <!-- Appel à Action -->
+<section class="section text-center" data-aos="fade-up">
+  <h3 class="mb-4">Vous souhaitez collaborer avec AFATECH ?</h3>
+  <br />
+  <a href="index.html" class="btn btn-outline-gold btn-lg px-4">Retour à l'accueil</a>
+</section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 AFATECH – Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init();</script>
+</body>
+</html>

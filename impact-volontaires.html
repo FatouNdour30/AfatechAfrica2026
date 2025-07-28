@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programme Volontariat VNF</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* === Reset & base === */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fefefe, #e4e8f3);
+      color: #2a2a2a;
+      margin: 0;
+      padding-top: 70px; /* espace navbar */
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    nav.navbar {
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: saturate(180%) blur(15px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      padding: 1rem 1.5rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1100;
+      transition: background 0.4s ease;
+    }
+    .navbar-brand span {
+      color: #f5e29a;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      user-select: none;
+      text-shadow: 0 0 8px rgba(212,175,55,0.9);
+    }
+    .navbar-brand img {
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      margin-right: 12px;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+      transition: transform 0.3s ease;
+    }
+    .navbar-brand:hover img {
+      transform: rotate(20deg) scale(1.1);
+    }
+    .navbar-nav .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+      padding: 0.5rem 1.2rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease, transform 0.3s ease;
+      user-select: none;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus {
+      color: #ffd633 !important;
+      text-shadow: 0 0 10px #ffd633;
+      transform: translateY(-3px);
+      outline: none;
+    }
+    .btn-outline-gold.navbar-btn {
+      color: #d4af37;
+      border: 2.5px solid #d4af37;
+      background: transparent;
+      border-radius: 50px;
+      padding: 0.55rem 1.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1.8px;
+      box-shadow: 0 0 10px rgba(212,175,55,0.5);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn-outline-gold.navbar-btn:hover,
+    .btn-outline-gold.navbar-btn:focus {
+      background-color: #d4af37;
+      color: #121212;
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.8);
+      outline: none;
+    }
+    /* Navbar toggler */
+    .navbar-toggler {
+      border-color: #d4af37;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='%23d4af37' stroke-width='3' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Hero Section */
+    header.hero {
+      height: calc(100vh - 70px);
+      background: linear-gradient(135deg, rgba(212,175,55,0.9), rgba(180,140,0,0.8)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      box-shadow: inset 0 0 200px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+    header.hero h1 {
+      font-size: 3.8rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-shadow: 0 0 20px rgba(0,0,0,0.7);
+      margin-bottom: 1rem;
+      max-width: 900px;
+    }
+    header.hero p {
+      font-size: 1.6rem;
+      max-width: 700px;
+      margin-bottom: 2rem;
+      font-weight: 500;
+      text-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    header.hero .btn-outline-gold {
+      font-size: 1.3rem;
+      padding: 1rem 3.5rem;
+      box-shadow: 0 0 25px rgba(255, 223, 88, 0.9);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-width: 3.5px;
+      transition: all 0.35s ease;
+    }
+    header.hero .btn-outline-gold:hover {
+      background-color: #ffd933;
+      color: #121212;
+      box-shadow: 0 0 45px #ffd933;
+      transform: scale(1.1);
+    }
+
+    /* Section container style */
+    section.content-section {
+      padding: 4rem 1rem;
+      max-width: 960px;
+      margin: 0 auto 5rem auto;
+    }
+
+    /* Alternating grid for sections */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+      gap: 3rem 5rem;
+      align-items: center;
+    }
+    .section-grid:nth-child(even) .section-text {
+      order: 2;
+    }
+    .section-text h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #b08f25;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid #d4af37;
+      padding-bottom: 0.4rem;
+      letter-spacing: 0.03em;
+      user-select: none;
+      text-shadow: 0 0 7px rgba(212,175,55,0.7);
+    }
+    .section-text p {
+      font-size: 1.15rem;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      user-select: text;
+    }
+    .section-text ul {
+      list-style: none;
+      padding-left: 0;
+      font-weight: 600;
+      color: #555;
+    }
+    .section-text ul li {
+      position: relative;
+      padding-left: 2.6rem;
+      margin-bottom: 1rem;
+      font-size: 1.15rem;
+      cursor: default;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+    .section-text ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #d4af37;
+      font-weight: 900;
+      font-size: 1.6rem;
+      line-height: 1;
+      text-shadow: 0 0 5px rgba(212,175,55,0.9);
+      user-select: none;
+      transform: translateY(-2px);
+    }
+    .section-text ul li:hover {
+      color: #a17e00;
+    }
+    /* Image style */
+    .section-image {
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(212,175,55,0.3);
+      overflow: hidden;
+      user-select: none;
+      filter: drop-shadow(0 0 6px rgba(212,175,55,0.6));
+      transition: transform 0.35s ease;
+    }
+    .section-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .section-image:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 15px rgba(212,175,55,0.9));
+    }
+
+    /* Call to action */
+    .cta-section {
+      background: #d4af37;
+      color: #121212;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      border-radius: 30px;
+      box-shadow: 0 0 60px rgba(212,175,55,0.9);
+      user-select: none;
+      max-width: 900px;
+      margin: 0 auto 6rem;
+    }
+    .cta-section h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #121212;
+      text-shadow: 0 0 10px rgba(180,140,0,0.8);
+    }
+    .cta-section a.btn-outline-dark {
+      display: inline-block;
+      background: #121212;
+      color: #ffd933;
+      padding: 1rem 3.5rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      border-radius: 60px;
+      border: 3px solid #ffd933;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      box-shadow: 0 0 30px #ffd933;
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+    .cta-section a.btn-outline-dark:hover {
+      background-color: #ffd933;
+      color: #121212;
+      box-shadow: 0 0 60px #ffd933;
+      transform: scale(1.05);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      header.hero h1 {
+        font-size: 2.6rem;
+      }
+      header.hero p {
+        font-size: 1.2rem;
+      }
+      .section-text h2 {
+        font-size: 1.8rem;
+      }
+      .section-text p, .section-text ul li {
+        font-size: 1rem;
+      }
+      .cta-section h2 {
+        font-size: 2rem;
+      }
+      .cta-section a.btn-outline-dark {
+        padding: 0.85rem 2.8rem;
+        font-size: 1.1rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/logo1.png" alt="Logo AFATECH" />
+        <span>AFATECH</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#role-vnf">À propos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#objectifs-vnf">Objectifs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#suite-programme-vnf">Programme</a></li>
+          <li class="nav-item"><a class="nav-link" href="#opportunites-internationales">Opportunités</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-outline-gold navbar-btn" href="#join">Rejoignez-nous</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="accueil" role="banner" aria-label="Section d'accueil du programme VNF">
+    <h1>🤝 Volontaires Numériques Féminines (VNF)</h1>
+    <p>Autonomiser les femmes rurales grâce aux compétences numériques et bâtir un avenir inclusif et durable.</p>
+    <a href="#join" class="btn btn-outline-gold" role="button" aria-label="Rejoignez le programme VNF">Rejoignez-nous</a>
+  </header>
+
+  <!-- Content Sections -->
+  <main role="main" class="content-section">
+
+    <!-- Section 1 - Rôle -->
+    <section class="section-grid" aria-labelledby="role-vnf" id="role-vnf">
+      <div class="section-image mb-3 mt-md-5" aria-hidden="true">
+        <img src="images/new.jpg" alt="Femme utilisant un ordinateur dans une zone rurale" />
+      </div>
+      <div class="section-text">
+        <h2>Le rôle des VNF</h2>
+        <p>
+          Les Volontaires Numériques Féminines sont des actrices clés du changement social, accompagnant l’autonomisation des femmes en zones rurales à travers la diffusion des compétences numériques essentielles. Elles facilitent l’accès aux technologies et encouragent l’inclusion digitale durable.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2 - Impact -->
+    <section class="section-grid mt-md-5" aria-labelledby="impact-vnf" id="impact-vnf">
+      <div class="section-text ">
+        <h2>L'impact attendu</h2>
+        <p>
+          En renforçant les capacités numériques des femmes, les VNF créent des dynamiques locales d’innovation, favorisent la création d’emplois et soutiennent l’émancipation sociale. Leur action permet aussi un meilleur accès aux services digitaux, vecteurs de développement.
+        </p>
+      </div>
+      <div class="section-image mb-3" aria-hidden="true" >
+    <img src="images/village.jpg" alt="Groupe de femmes travaillant ensemble avec des outils numériques" style="height: 450px; " />
+
+      </div>
+    </section>
+
+    <!-- Section 3 - Objectifs -->
+    <section class="section-grid" aria-labelledby="objectifs-vnf" id="objectifs-vnf">
+      <div class="section-image mt-md-5 mb-5" aria-hidden="true">
+        <img src="images/objectif.jpg" alt="Femme présentant un projet digital" />
+      </div>
+      <div class="section-text">
+        <h2>Objectifs principaux</h2>
+        <ul>
+          <li>Promouvoir l’inclusion numérique des femmes dans les zones rurales.</li>
+          <li>Encourager l’autonomie économique grâce aux outils digitaux.</li>
+          <li>Stimuler des projets communautaires innovants portés par les femmes.</li>
+          <li>Renforcer la visibilité et la reconnaissance des talents féminins dans la tech.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4 - Programme -->
+    <section class="section-grid" aria-labelledby="suite-programme-vnf" id="suite-programme-vnf">
+      <div class="section-text">
+        <h2>La suite du programme</h2>
+        <p>
+          Après le déploiement terrain, les volontaires bénéficient d’un suivi continu pour mesurer les résultats et partager leurs expériences. Le programme vise à étendre son impact nationalement et internationalement via des partenariats stratégiques.
+        </p>
+      </div>
+      <div class="section-image" aria-hidden="true">
+        <img src="images/tunisie.jpg" alt="Rencontre de volontaires lors d'un atelier numérique" />
+      </div>
+    </section>
+
+    <!-- Section 5 - Opportunités -->
+    <section class="section-grid" aria-labelledby="opportunites-internationales" id="opportunites-internationales">
+      <div class="section-image" aria-hidden="true">
+        <img src="images/emploi.jpg" alt="Carte mondiale symbolisant les opportunités internationales" />
+      </div>
+      <div class="section-text">
+        <h2>Opportunités internationales & création d'emplois</h2>
+        <p>
+          Le programme VNF ouvre des portes à des opportunités internationales de collaboration, financement et échanges avec des réseaux africains et mondiaux d’innovation numérique.
+        </p>
+        <p>
+          Les projets portés par nos volontaires permettent également la création d’emplois locaux, notamment par l’émergence de startups, initiatives sociales et services digitaux adaptés aux besoins des communautés rurales.
+        </p>
+        <p>
+          Ainsi, chaque action des VNF contribue non seulement à l’autonomisation individuelle mais aussi à la dynamisation économique durable des territoires.
+        </p>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta-section" id="join" tabindex="0" aria-label="Appel à rejoindre le programme VNF">
+      <h2>Prête à rejoindre l’aventure VNF ?</h2>
+      <a href="impact-volontaires.html"  rel="noopener" class="btn-outline-dark" aria-label="Voir les actions des volontaires numériques féminines">Voir les actions des VNF →</a>
+    </section>
+
+  </main>
+
+<footer class="bg-black text-light pt-5 pb-4" id="footer" data-aos="fade-up">
+  <div class="container">
+    <div class="row">
+
+      <!-- Logo et slogan -->
+      <div class="col-md-4 mb-4 text-center text-md-start" data-aos="fade-right" data-aos-delay="100">
+        <img src="images/logo1.png" alt="Logo RAFT" class="mb-3 rounded-circle" width="90" height="90" style="object-fit: cover;">
+        <h3 class="text-gold fw-bold mb-2">AFATECH</h3>
+        <p class="fst-italic fs-5" style="max-width: 280px; line-height: 1.5; color: #fff;">
+          L’avenir tech de l’Afrique est au féminin<br>
+          <span class="fw-semibold" style="color: #fff;">Association des Femmes Africaines en Technologies</span>
+        </p>
+      </div>
+
+      <!-- Navigation accordéon mobile -->
+      <div class="col-md-2 mb-4" data-aos="fade-left" data-aos-delay="200">
+        <h5 class="text-gold fw-semibold mb-3 d-md-block d-none">Navigation</h5>
+
+        <!-- Desktop nav -->
+        <nav class="nav flex-column d-none d-md-block">
+          <a class="nav-link px-0 py-1 text-light" href="#accueil">Accueil</a>
+          <a class="nav-link px-0 py-1 text-light" href="#programmes">Programmes</a>
+          <a class="nav-link px-0 py-1 text-light" href="#partenaires">Partenaires</a>
+          <a class="nav-link px-0 py-1 text-light" href="#contact">Contact</a>
+        </nav>
+
+        <!-- Mobile accordéon -->
+        <div class="accordion d-md-none" id="footerNavAccordion">
+          <div class="accordion-item bg-transparent border-0">
+            <h2 class="accordion-header" id="headingNav">
+              <button class="accordion-button collapsed bg-black text-gold fw-semibold fs-6 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="false" aria-controls="collapseNav">
+                Navigation
+              </button>
+            </h2>
+            <div id="collapseNav" class="accordion-collapse collapse" aria-labelledby="headingNav" data-bs-parent="#footerNavAccordion">
+              <div class="accordion-body px-0 pt-2 pb-0">
+                <nav class="nav flex-column">
+                  <a class="nav-link px-0 py-1 text-light" href="#accueil">Accueil</a>
+                  <a class="nav-link px-0 py-1 text-light" href="#programmes">Programmes</a>
+                  <a class="nav-link px-0 py-1 text-light" href="#partenaires">Partenaires</a>
+                  <a class="nav-link px-0 py-1 text-light" href="#contact">Contact</a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3 mb-4 text-center text-md-start" data-aos="fade-left" data-aos-delay="300">
+        <h5 class="text-gold fw-semibold mb-4">Contact</h5>
+        <address class="fs-6 text-light">
+          <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Dakar, Sénégal</p>
+          <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:contact@raft.org" class="text-light text-decoration-none">contact@raft.org</a></p>
+          <p class="mb-2"><i class="fas fa-phone me-2"></i>+221 78 474 41 45 </p>
+          <p><i class="fas fa-globe me-2"></i><a href="https://www.raft-africa.org" class="text-light text-decoration-none" target="_blank" rel="noopener">www.raft-africa.org</a></p>
+        </address>
+      </div>
+
+      <!-- Newsletter & réseaux sociaux -->
+      <div class="col-md-3 mb-4 text-center text-md-start" data-aos="fade-left" data-aos-delay="400">
+        <h5 class="text-gold fw-semibold mb-4">Newsletter</h5>
+        <form class="mb-3" onsubmit="event.preventDefault(); alert('Merci pour votre abonnement !'); this.reset();">
+          <div class="input-group">
+            <input type="email" class="form-control bg-dark text-light border-gold" placeholder="Votre email" required>
+            <button class="btn btn-outline-gold" type="submit">S’abonner</button>
+          </div>
+        </form>
+
+        <div>
+          <a href="#" class="text-light fs-4 me-3" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-light fs-4 me-3" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-light fs-4 me-3" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="text-light fs-4" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary" />
+
+    <div class="text-center pt-3">
+      <small style="color: #fff;">© 2025 <strong class="text-gold">AFATECH</strong>. Tous droits réservés.</small>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Texte or RAFT */
+  .text-gold {
+    color: #d4af37 !important;
+  }
+
+  /* Bouton newsletter */
+  .btn-outline-gold {
+    color: #d4af37;
+    border: 1.5px solid #d4af37;
+    transition: 0.3s ease;
+    border-radius: 25px;
+  }
+  .btn-outline-gold:hover {
+    background-color: #d4af37;
+    color: #000;
+  }
+
+  /* Bordure or */
+  .border-gold {
+    border-color: #d4af37 !important;
+  }
+
+  /* Liens texte clair */
+  footer a.text-light:hover {
+    color: #d4af37 !important;
+    text-decoration: none;
+  }
+
+  /* Input newsletter fond sombre, texte blanc */
+  .form-control.bg-dark {
+    background-color: #1a1a1a !important;
+    color: #fff !important;
+  }
+
+  /* Placeholder blanc */
+  ::placeholder {
+    color: #fff !important;
+    opacity: 1;
+  }
+  :-moz-placeholder {
+    color: #fff !important;
+    opacity: 1;
+  }
+  ::-moz-placeholder {
+    color: #fff !important;
+    opacity: 1;
+  }
+  :-ms-input-placeholder {
+    color: #fff !important;
+  }
+
+  /* Accordion button styles */
+  .accordion-button {
+    background-color: transparent;
+    color: #d4af37;
+    box-shadow: none;
+    font-weight: 600;
+  }
+  .accordion-button:focus {
+    box-shadow: none;
+    border-color: #d4af37;
+  }
+  .accordion-button:not(.collapsed) {
+    background-color: #222;
+  }
+</style>
+
+<!-- Font Awesome (icônes) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<!-- Bootstrap JS (pour accordéon mobile) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS (animations au scroll) -->
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,
+  });
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const btnTop = document.getElementById("btnTop");
+    window.addEventListener('scroll', () => {
+      if (document.documentElement.scrollTop > 200) {
+        btnTop.style.display = "block";
+      } else {
+        btnTop.style.display = "none";
+      }
+    });
+    btnTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
