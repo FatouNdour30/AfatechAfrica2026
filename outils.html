@@ -108,6 +108,358 @@
       font-weight: 600;
       text-shadow: none;
     }
+      <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000; /* Fond noir global */
+      color: #fff;
+    }
+
+    .text-gold {
+      color: #d4af37 !important;
+    }
+
+    /* Navbar */
+    .glass-navbar {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.75rem 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand span {
+      color: #fff;
+    }
+
+    .navbar-nav .nav-link {
+      color: #ffffff !important;
+      font-weight: 500;
+      padding: 0.6rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #d4af37 !important;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-gold {
+      color: #d4af37;
+      border: 2px solid #d4af37;
+      background: transparent;
+      border-radius: 50px;
+      padding: 0.5rem 1.3rem;
+      font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: #d4af37;
+      color: #000;
+    }
+
+    /* Hero Section */
+    .hero-header {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      background-color: #000;
+    }
+
+    .bg-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(212,175,55,0.6), rgba(10,10,20,0.85));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 1.5rem;
+      animation: fadeInUp 1.4s ease-out forwards;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .highlight {
+      color: #ffd700;
+      font-weight: 800;
+      text-shadow: 0 0 10px #ffd700;
+    }
+
+    .lead {
+      font-size: 1.3rem;
+      color: #f5f5f5;
+      opacity: 0.9;
+    }
+
+    .btn-gold {
+      background-color: #d4af37;
+      color: #000;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 12px #d4af37;
+    }
+
+    .btn-gold:hover {
+      background-color: #fff1a8;
+      color: #222;
+      transform: scale(1.05);
+    }
+
+    .scroll-down {
+      margin-top: 40px;
+    }
+
+    .mouse-scroll {
+      width: 36px;
+      height: 60px;
+      border: 3px solid #ffd700;
+      border-radius: 24px;
+      position: relative;
+      box-shadow: 0 0 8px #ffd700;
+      margin: 0 auto;
+    }
+
+    .mouse-scroll::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 6px;
+      height: 12px;
+      background: #ffd700;
+      border-radius: 3px;
+      transform: translateX(-50%);
+      animation: scroll-move 2s infinite ease-in-out;
+    }
+
+    @keyframes scroll-move {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      50% { opacity: 1; transform: translate(-50%, 18px); }
+      100% { opacity: 0; transform: translate(-50%, 0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .lead {
+        font-size: 1.1rem;
+      }
+
+      .btn-gold {
+        font-size: 1rem;
+        padding: 0.6rem 1.5rem;
+      }
+
+      .mouse-scroll {
+        width: 28px;
+        height: 50px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .btn-gold {
+        font-size: 0.95rem;
+        padding: 0.6rem 1.2rem;
+      }
+    }
+
+    /* ABOUT section */
+    #about h1 {
+      color: #b99b2e;
+      font-weight: 700;
+    }
+
+    #about h2 {
+      font-weight: 700;
+    }
+
+    #about p {
+      text-align: justify;
+    }
+
+    /* Images about */
+    #about .position-relative > img.w-75 {
+      width: 75%;
+      margin-bottom: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    #about .position-relative > .position-absolute {
+      position: absolute;
+      top: 30%;
+      left: 25%;
+      width: 75%;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+    }
+
+    /* Responsive about */
+    @media (max-width: 767.98px) {
+      #about h1 {
+        font-size: 1.8rem;
+      }
+
+      #about h2 {
+        font-size: 1.4rem;
+      }
+
+      #about p {
+        font-size: 1rem;
+      }
+
+      #about .position-relative > .position-absolute {
+        position: static !important;
+        width: 100% !important;
+        margin-top: 1rem;
+        top: auto !important;
+        left: auto !important;
+      }
+
+      #about .position-relative > img.w-75 {
+        width: 100% !important;
+      }
+    }
+
+    /* SHOWCASE section */
+    .showcase {
+      background-color: #0d0d0d;
+      color: #fff;
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .showcase-img {
+      position: relative;
+      background-size: cover;
+      background-position: center center;
+      min-height: 300px;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      background-color: #444; /* fallback couleur */
+    }
+
+    .showcase-img::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+
+    .showcase-text {
+      padding: 2.5rem 2rem;
+      color: #fff;
+      position: relative;
+      z-index: 2;
+    }
+
+    .showcase h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d4af37;
+    }
+
+    .showcase p.lead {
+      font-size: 1.125rem;
+      font-weight: 300;
+      margin-top: 1rem;
+      line-height: 1.8;
+    }
+
+    /* Boutons */
+    .btn-outline-gold {
+      color: #d4af37;
+      border: 2px solid #d4af37;
+      border-radius: 50px;
+      padding: 0.5rem 1.3rem;
+      font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: #d4af37;
+      color: #000;
+    }
+
+    /* Responsivité */
+    @media (max-width: 991.98px) {
+      .showcase-text {
+        padding: 2rem 1.5rem;
+        text-align: center;
+      }
+
+      .showcase h2 {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .showcase {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .showcase-text {
+        padding: 1.5rem 1rem;
+      }
+
+      .showcase h2 {
+        font-size: 1.4rem;
+      }
+
+      .showcase p.lead {
+        font-size: 1rem;
+      }
+    }
 
     /* Responsive */
 
@@ -145,6 +497,35 @@
   </style>
 </head>
 <body>
+<!-- Navbar -->
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg glass-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/logo1.png" alt="Logo AFATECH" width="60" height="60" class="rounded-circle shadow-sm me-2" />
+        <span class="fw-bold text-white fs-4">AFATECH</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center text-lg-start align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+         
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-sm btn-light rounded-circle" onclick="document.body.classList.toggle('dark-mode')" title="Dark Mode">
+              🌓
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
   <!-- Hero -->
   <header class="hero-header">
@@ -155,10 +536,16 @@
   </header>
 
   <!-- Section Opportunités -->
-  <section class="opportunity-section container">
+  <section class="opportunity-section container" >
+    <div class="text-center mb-5">
+  <h1 class="fw-bold text-uppercase text-gold" data-aos="fade-up">
+    Des Opportunités pour Oser, Apprendre, Réussir
+  </h1>
+</div>
+
     <div class="row g-4">
 
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6 col-lg-4" id="about">
         <div class="opportunity-card h-100" data-aos="zoom-in">
           <div class="opportunity-icon"><i class="fas fa-laptop-code"></i></div>
           <h5>Formations Pratiques</h5>

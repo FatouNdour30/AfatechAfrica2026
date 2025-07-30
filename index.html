@@ -4,1092 +4,482 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AFATECH – Association des Femmes Africaines en Technologies</title>
-  <link
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-  rel="stylesheet"
-/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
 
-<!-- Font Awesome -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-<!-- AOS Animate on Scroll -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
-
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- AOS Animate on Scroll -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
   <style>
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #121212;
-      color: #f8f9fa;
-      scroll-behavior: smooth;
-      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #000; /* Fond noir global */
+      color: #fff;
     }
 
     .text-gold {
       color: #d4af37 !important;
     }
 
-    /* Buttons gold */
+    /* Navbar */
+    .glass-navbar {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.75rem 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand span {
+      color: #fff;
+    }
+
+    .navbar-nav .nav-link {
+      color: #ffffff !important;
+      font-weight: 500;
+      padding: 0.6rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #d4af37 !important;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-gold {
+      color: #d4af37;
+      border: 2px solid #d4af37;
+      background: transparent;
+      border-radius: 50px;
+      padding: 0.5rem 1.3rem;
+      font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: #d4af37;
+      color: #000;
+    }
+
+    /* Hero Section */
+    .hero-header {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      background-color: #000;
+    }
+
+    .bg-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(212,175,55,0.6), rgba(10,10,20,0.85));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 1.5rem;
+      animation: fadeInUp 1.4s ease-out forwards;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .highlight {
+      color: #ffd700;
+      font-weight: 800;
+      text-shadow: 0 0 10px #ffd700;
+    }
+
+    .lead {
+      font-size: 1.3rem;
+      color: #f5f5f5;
+      opacity: 0.9;
+    }
+
     .btn-gold {
       background-color: #d4af37;
-      color: #121212;
+      color: #000;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 40px;
       font-weight: 700;
-      transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
-      box-shadow: 0 3px 10px rgba(212,175,55,0.4);
-    }
-    .btn-gold:hover, .btn-gold:focus {
-      background-color: #b99b2e;
-      color: #fff;
-      transform: scale(1.07);
-      box-shadow: 0 6px 20px rgba(212,175,55,0.7);
-      outline: none;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 12px #d4af37;
     }
 
-    /* Border gold */
-    .border-gold {
-      border: 2px solid #d4af37 !important;
+    .btn-gold:hover {
+      background-color: #fff1a8;
+      color: #222;
+      transform: scale(1.05);
     }
 
-    /* Navbar */
-    .navbar {
-      background-color: #1a1a1a !important;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
-    }
-    .navbar-brand {
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      font-size: 1.8rem;
-    }
-    .nav-link {
-      font-weight: 600;
-      transition: color 0.3s ease;
-    }
-    .nav-link:hover, .nav-link.active {
-      color: #d4af37 !important;
+    .scroll-down {
+      margin-top: 40px;
     }
 
-    /* Hero section */
-    .hero {
-      background: url('images/hero-bg.jpg') center/cover no-repeat;
-      height: 100vh;
+    .mouse-scroll {
+      width: 36px;
+      height: 60px;
+      border: 3px solid #ffd700;
+      border-radius: 24px;
       position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #fff;
-      overflow: hidden;
+      box-shadow: 0 0 8px #ffd700;
+      margin: 0 auto;
     }
-    .hero::after {
+
+    .mouse-scroll::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 6px;
+      height: 12px;
+      background: #ffd700;
+      border-radius: 3px;
+      transform: translateX(-50%);
+      animation: scroll-move 2s infinite ease-in-out;
+    }
+
+    @keyframes scroll-move {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      50% { opacity: 1; transform: translate(-50%, 18px); }
+      100% { opacity: 0; transform: translate(-50%, 0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .lead {
+        font-size: 1.1rem;
+      }
+
+      .btn-gold {
+        font-size: 1rem;
+        padding: 0.6rem 1.5rem;
+      }
+
+      .mouse-scroll {
+        width: 28px;
+        height: 50px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .btn-gold {
+        font-size: 0.95rem;
+        padding: 0.6rem 1.2rem;
+      }
+    }
+
+    /* ABOUT section */
+    #about h1 {
+      color: #b99b2e;
+      font-weight: 700;
+    }
+
+    #about h2 {
+      font-weight: 700;
+    }
+
+    #about p {
+      text-align: justify;
+    }
+
+    /* Images about */
+    #about .position-relative > img.w-75 {
+      width: 75%;
+      margin-bottom: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    #about .position-relative > .position-absolute {
+      position: absolute;
+      top: 30%;
+      left: 25%;
+      width: 75%;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+    }
+
+    /* Responsive about */
+    @media (max-width: 767.98px) {
+      #about h1 {
+        font-size: 1.8rem;
+      }
+
+      #about h2 {
+        font-size: 1.4rem;
+      }
+
+      #about p {
+        font-size: 1rem;
+      }
+
+      #about .position-relative > .position-absolute {
+        position: static !important;
+        width: 100% !important;
+        margin-top: 1rem;
+        top: auto !important;
+        left: auto !important;
+      }
+
+      #about .position-relative > img.w-75 {
+        width: 100% !important;
+      }
+    }
+
+    /* SHOWCASE section */
+    .showcase {
+      background-color: #0d0d0d;
+      color: #fff;
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .showcase-img {
+      position: relative;
+      background-size: cover;
+      background-position: center center;
+      min-height: 300px;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      background-color: #444; /* fallback couleur */
+    }
+
+    .showcase-img::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0, 0, 0, 0.45);
       z-index: 1;
     }
-    .hero .container {
+
+    .showcase-text {
+      padding: 2.5rem 2rem;
+      color: #fff;
       position: relative;
       z-index: 2;
-      animation: fadeInUp 1.5s ease forwards;
-      max-width: 700px;
-    }
-    .hero h1 {
-      font-weight: 900;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      margin-bottom: 0.4rem;
-      text-shadow: 0 0 15px rgba(212,175,55,0.8);
-    }
-    .hero p {
-      font-size: 1.25rem;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 0 8px rgba(0,0,0,0.7);
-    }
-    .hero .btn-gold {
-      font-size: 1.2rem;
-      padding: 0.85rem 2.25rem;
-      box-shadow: 0 0 12px #d4af37cc;
     }
 
-    /* Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Sections */
-    section {
-      padding-top: 4rem;
-      padding-bottom: 4rem;
-    }
-
-    #about {
-      background-color: #181818;
-    }
-    #about ul {
-      list-style: none;
-      padding-left: 0;
-      margin-top: 1rem;
-    }
-    #about ul li {
-      margin-bottom: 0.75rem;
-      padding-left: 1.5rem;
-      position: relative;
-      font-weight: 500;
-    }
-    #about ul li::before {
-      content: "\f058"; /* FontAwesome check-circle */
-      font-family: "Font Awesome 5 Free";
-      font-weight: 900;
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: #d4af37;
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-
-    #programs .card {
-      background-color: #1f1f1f;
-      border: 2px solid #d4af37;
-      color: #f8f9fa;
-      box-shadow: 0 0 12px rgba(212,175,55,0.3);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      cursor: default;
-    }
-    #programs .card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 14px 30px rgba(212,175,55,0.8);
-    }
-    #programs .card-body i {
-      color: #d4af37;
-      margin-bottom: 1rem;
-      filter: drop-shadow(0 0 2px #d4af37);
-    }
-    #programs .card-title {
+    .showcase h2 {
+      font-size: 2rem;
       font-weight: 700;
-      font-size: 1.3rem;
-      margin-bottom: 0.75rem;
-    }
-    #programs p {
-      font-weight: 500;
-      font-size: 1rem;
-      color: #ddd;
+      color: #d4af37;
     }
 
-    /* Jongoma Award Section */
-    #jongoma-award {
-      background-color: #121212;
-      border-top: 3px solid #d4af37;
-      border-bottom: 3px solid #d4af37;
-      padding-top: 3rem;
-      padding-bottom: 3rem;
-      text-align: center;
+    .showcase p.lead {
+      font-size: 1.125rem;
+      font-weight: 300;
+      margin-top: 1rem;
+      line-height: 1.8;
     }
-    #jongoma-award h2 {
-      font-weight: 900;
-      font-size: 2.8rem;
-      margin-bottom: 1rem;
-      color: #d4af37;
-      text-shadow: 0 0 8px #d4af37;
-    }
-    #jongoma-award p.lead {
-      font-size: 1.3rem;
-      margin-bottom: 2rem;
-      max-width: 680px;
-      margin-left: auto;
-      margin-right: auto;
-      color: #eee;
-      font-weight: 600;
-      text-shadow: 0 0 5px rgba(0,0,0,0.7);
-    }
-    #jongoma-award .btn-outline-gold {
+
+    /* Boutons */
+    .btn-outline-gold {
       color: #d4af37;
       border: 2px solid #d4af37;
-      background-color: transparent;
-      font-weight: 700;
-      padding: 0.75rem 2rem;
-      font-size: 1.15rem;
-      transition: background-color 0.35s ease, color 0.35s ease, transform 0.25s ease;
-      box-shadow: 0 0 10px #d4af37aa;
-    }
-    #jongoma-award .btn-outline-gold:hover {
-      background-color: #d4af37;
-      color: #121212;
-      transform: scale(1.07);
-      box-shadow: 0 0 20px #d4af37ee;
-      text-decoration: none;
-    }
-
-    /* Volontariat */
-    #volontariat {
-      background-color: #f9f9f9;
-      color: #121212;
-    }
-    #volontariat h2 {
-      color: #d4af37;
-      font-weight: 900;
-      margin-bottom: 1.5rem;
-      font-size: 2.6rem;
-    }
-    #volontariat p {
+      border-radius: 50px;
+      padding: 0.5rem 1.3rem;
       font-weight: 600;
-      font-size: 1.1rem;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-      margin-bottom: 2rem;
-    }
-    #volontariat .btn-outline-dark {
-      font-weight: 700;
-      border-width: 2px;
-      padding: 0.6rem 1.75rem;
-      transition: all 0.3s ease;
-    }
-    #volontariat .btn-outline-dark:hover {
-      background-color: #121212;
-      color: #d4af37;
-      border-color: #d4af37;
-      box-shadow: 0 0 15px #d4af37cc;
-    }
-    #volontariat form .form-control,
-    #volontariat form .form-select,
-    #volontariat form textarea {
-      border-radius: 8px;
-      border: 1.8px solid #ccc;
-      transition: border-color 0.3s ease;
-      font-weight: 500;
-      font-size: 1rem;
-      box-shadow: none;
-    }
-    #volontariat form .form-control:focus,
-    #volontariat form .form-select:focus,
-    #volontariat form textarea:focus {
-      border-color: #d4af37;
-      box-shadow: 0 0 8px #d4af37aa;
-      outline: none;
-    }
-    #volontariat form textarea {
-      resize: vertical;
-    }
-    #volontariat form button.btn-gold {
-      font-size: 1.1rem;
-      padding: 0.75rem 2rem;
-      margin-top: 1rem;
-      width: 100%;
-      max-width: 320px;
-      box-shadow: 0 6px 20px rgba(212,175,55,0.7);
-      font-weight: 800;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Partenaires */
-    section.py-5.bg-white {
-      text-align: center;
-    }
-    section.py-5.bg-white h3 {
-      color: #d4af37;
-      font-weight: 900;
-      margin-bottom: 2rem;
-      font-size: 2.2rem;
-    }
-    section.py-5.bg-white img {
-      max-height: 70px;
-      filter: grayscale(60%);
-      transition: filter 0.3s ease, transform 0.3s ease;
-      cursor: pointer;
-    }
-    section.py-5.bg-white img:hover {
-      filter: grayscale(0%);
-      transform: scale(1.1);
-    }
-
-    /* Footer */
-    footer.bg-dark {
-      border-top: 2px solid #d4af37;
-      font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 0.05rem;
-      color: #ccc;
-      box-shadow: inset 0 10px 15px -15px #d4af37;
-    }
-
-    /* Scroll to top button */
-    #btnTop {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
+    .btn-outline-gold:hover {
       background-color: #d4af37;
-      border: none;
-      border-radius: 50%;
-      padding: 14px 18px;
-      color: #121212;
-      font-size: 22px;
-      display: none;
-      cursor: pointer;
-      transition: background-color 0.3s ease, transform 0.3s ease;
-      z-index: 999;
-      box-shadow: 0 3px 12px rgba(212,175,55,0.7);
-    }
-    #btnTop:hover {
-      background-color: #b99b2e;
-      color: #fff;
-      transform: scale(1.15);
+      color: #000;
     }
 
-    /* Responsive tweaks */
-    @media (max-width: 767.98px) {
-      #about .col-lg-6 {
-        margin-bottom: 2rem;
+    /* Responsivité */
+    @media (max-width: 991.98px) {
+      .showcase-text {
+        padding: 2rem 1.5rem;
+        text-align: center;
       }
-      #volontariat form .col-md-4, #volontariat form .col-md-8 {
-        flex: 0 0 100%;
-        max-width: 100%;
+
+      .showcase h2 {
+        font-size: 1.7rem;
       }
-      #volontariat form button.btn-gold {
-        max-width: 100%;
+    }
+
+    @media (max-width: 575.98px) {
+      .showcase {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .showcase-text {
+        padding: 1.5rem 1rem;
+      }
+
+      .showcase h2 {
+        font-size: 1.4rem;
+      }
+
+      .showcase p.lead {
+        font-size: 1rem;
       }
     }
   </style>
 </head>
 <body>
- <!-- Navbar améliorée -->
-<nav class="navbar navbar-expand-lg glass-navbar fixed-top">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="#">
-      <img src="images/logo1.png" alt="Logo RAFT" width="60" height="60" class="rounded-circle shadow-sm me-2" />
-      <span class="fw-bold text-white fs-4">AFATECH</span>
-    </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg glass-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/logo1.png" alt="Logo AFATECH" width="60" height="60" class="rounded-circle shadow-sm me-2" />
+        <span class="fw-bold text-white fs-4">AFATECH</span>
+      </a>
 
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto align-items-center">
-        <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
-        <li class="nav-item"><a class="nav-link" href="#programme">Programmes</a></li>
-        <li class="nav-item"><a class="nav-link" href="#volontariat">Volontariat</a></li>
-        <li class="nav-item"><a class="nav-link" href="#jongoma-award">Événements</a></li>
-        <li class="nav-item ms-lg-3">
-          <a class="btn btn-outline-gold" href="#join">Rejoignez-nous</a>
-        </li>
-        <!-- Bouton dark mode (facultatif) -->
-        <li class="nav-item ms-lg-2">
-          <button class="btn btn-sm btn-light rounded-circle" onclick="document.body.classList.toggle('dark-mode')" title="Dark Mode">
-            🌓
-          </button>
-        </li>
-      </ul>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center text-lg-start align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#programme">Programmes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#volontariat">Volontariat</a></li>
+          <li class="nav-item"><a class="nav-link" href="#jongoma-award">Événements</a></li>
+          <li class="nav-item ms-lg-3 my-2 my-lg-0">
+            <a class="btn btn-outline-gold w-100 w-lg-auto" href="#join">Rejoignez-nous</a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-sm btn-light rounded-circle" onclick="document.body.classList.toggle('dark-mode')" title="Dark Mode">
+              🌓
+            </button>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
-<!-- CSS -->
-<style>
-  .glass-navbar {
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 0.75rem 0;
-    transition: background 0.4s ease;
-  }
+  <!-- HERO HEADER -->
+  <header class="hero-header" id="accueil">
+    <video autoplay muted loop playsinline class="bg-video" poster="images/tech-women.jpg">
+      <source src="videos/women2.mp4" type="video/mp4" />
+    </video>
 
-  .navbar-brand span {
-    color: #fff;
-  }
+    <div class="hero-overlay"></div>
 
-  .navbar-nav .nav-link {
-    color: #ffffff !important;
-    font-weight: 500;
-    padding: 0.6rem 1rem;
-    transition: all 0.3s ease;
-  }
-
-  .navbar-nav .nav-link:hover {
-    color: #d4af37 !important;
-    transform: translateY(-2px);
-  }
-
-  .btn-outline-gold {
-    color: #d4af37;
-    border: 2px solid #d4af37;
-    background: transparent;
-    border-radius: 50px;
-    padding: 0.5rem 1.3rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-
-  .btn-outline-gold:hover {
-    background-color: #d4af37;
-    color: #000;
-    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
-  }
-
-  /* Dark mode toggle (facultatif) */
-  .dark-mode {
-    background-color: #121212;
-    color: white;
-  }
-</style>
-
-
-<!-- HEADER HERO -->
-<!-- HEADER HERO -->
-<header class="hero-header d-flex align-items-center justify-content-center position-relative" id="accueil">
-  <video autoplay muted loop playsinline class="bg-video">
-    <source src="videos/women2.mp4" type="video/mp4" />
-    <img src="images/tech-women.jpg" alt="Tech Women" class="fallback-image" />
-  </video>
-
-  <div class="hero-overlay"></div>
-
-  <div class="hero-content text-center text-white container px-4">
-    <h1 class="hero-title display-4 fw-bold">
-      L’avenir tech de l’Afrique est <span class="highlight">au féminin</span>
-    </h1>
-    <p class="lead mt-3 fw-light">AFATECH – Association des Femmes Africaines en Technologies</p>
-    <a href="#about" class="btn btn-gold btn-lg mt-4 shadow-lg">🚀 Découvrir AFATECH</a>
-
-    <div class="scroll-down mt-5">
-      <div class="mouse-scroll"></div>
+    <div class="hero-content container px-3" style="margin-top:250px;">
+      <h1 class="hero-title fw-bold" data-aos="zoom-in">
+        L’avenir tech de l’Afrique est <span class="highlight">au féminin</span>
+      </h1>
+      <p class="lead mt-3 fw-light">AFATECH – Association des Femmes Africaines en Technologies</p>
+      <a href="#about" class="btn btn-gold btn-lg mt-4 shadow-lg">🚀 Découvrir AFATECH</a>
+      <div class="scroll-down mt-5"><div class="mouse-scroll"></div></div>
     </div>
-  </div>
-</header>
+  </header>
 
-<style>
-  /* Base */
-  .hero-header {
-    height: 100vh;
-    position: relative;
-    overflow: hidden;
-    color: white;
-    font-family: 'Poppins', sans-serif;
-  }
+  <!-- About Start -->
+  <div class="container-fluid py-5" id="about">
 
-  /* Video */
-  .bg-video {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    top: 0;
-    left: 0;
-    filter: brightness(1);
-    transition: filter 0.3s ease;
-  }
-
-  .fallback-image {
-    display: none;
-  }
-
-  /* Overlay dégradé dynamique */
-  .hero-overlay {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, rgba(212,175,55,0.8) 0%, rgba(20,20,30,0.85) 70%);
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  /* Contenu */
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
-    margin: auto;
-    animation: fadeInUp 1.6s ease forwards;
-   padding-top: 1050px; 
-
-  }
-
-  /* Titres */
-  .hero-title {
-    font-size: 4rem;
-    line-height: 1.1;
-    text-shadow:
-      0 2px 10px rgba(0,0,0,0.9),
-      0 0 15px rgba(212,175,55,0.7);
-    letter-spacing: 0.02em;
-       padding-top: 300px; 
-
-  }
-
-  .highlight {
-    color: #ffd700;
-    font-weight: 900;
-    text-shadow: 0 0 12px #ffd700;
-  }
-
-  /* Paragraphe */
-  .lead {
-    font-size: 1.4rem;
-    color: #f0e68ccc;
-    text-shadow: 0 0 8px rgba(0,0,0,0.7);
-  }
-
-  /* Bouton */
-  .btn-gold {
-    background-color: #d4af37;
-    color: #000;
-    border: none;
-    padding: 0.85rem 2rem;
-    border-radius: 40px;
-    font-weight: 700;
-    font-size: 1.2rem;
-    box-shadow:
-      0 0 15px #d4af37,
-      inset 0 0 10px #fff5b1;
-    transition: all 0.35s ease;
-  }
-
-  .btn-gold:hover {
-    background-color: #fff1a8;
-    color: #333;
-    transform: scale(1.1);
-    box-shadow:
-      0 0 25px #ffd700,
-      inset 0 0 15px #fffde3;
-  }
-
-  /* Scroll down stylisé */
-  .scroll-down {
-    margin-top: 40px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .mouse-scroll {
-    width: 36px;
-    height: 60px;
-    border: 3px solid #ffd700;
-    border-radius: 24px;
-    position: relative;
-    box-shadow: 0 0 8px #ffd700;
-  }
-
-  .mouse-scroll::before {
-    content: '';
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    width: 6px;
-    height: 12px;
-    background: #ffd700;
-    border-radius: 3px;
-    transform: translateX(-50%);
-    animation: scroll-move 2s infinite ease-in-out;
-  }
-
-  @keyframes scroll-move {
-    0% { opacity: 0; transform: translate(-50%, 0); }
-    50% { opacity: 1; transform: translate(-50%, 18px); }
-    100% { opacity: 0; transform: translate(-50%, 0); }
-  }
-
-  /* Animation fadeInUp */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .hero-title {
-      font-size: 2.4rem;
-    }
-
-    .lead {
-      font-size: 1.1rem;
-    }
-
-    .btn-gold {
-      font-size: 1rem;
-      padding: 0.7rem 1.6rem;
-    }
-
-    .mouse-scroll {
-      width: 28px;
-      height: 50px;
-    }
-  }
-</style>
-
-<!-- N'oubliez pas de charger FontAwesome pour l'icône si nécessaire -->
-
-
-
-<!-- STYLES -->
-<style>
-@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
-
-/* HERO SECTION STYLING */
-.hero-header {
-  height: 100vh;
-  position: relative;
-  overflow: hidden;
-  color: white;
-}
-
-.bg-video {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  top: 0;
-  left: 0;
-}
-
-.fallback-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: none;
-}
-
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(20, 20, 30, 0.6);
-  z-index: 1;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 800px;
-  margin: auto;
-  animation: fadeIn 1.8s ease-in-out;
-}
-
-.hero-title {
-  font-size: 3.5rem;
-  line-height: 1.2;
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-}
-
-.hero-title .highlight {
-  color: #d4af37;
-  font-weight: 800;
-}
-
-.btn-gold {
-  background-color: #d4af37;
-  color: #000;
-  border: none;
-  padding: 0.75rem 2rem;
-  border-radius: 30px;
-  font-weight: 600;
-  transition: all 0.3s ease-in-out;
-}
-
-.btn-gold:hover {
-  background-color: #bfa32f;
-  transform: scale(1.05);
-  color: #fff;
-}
-
-.scroll-down {
-  margin-top: 30px;
-  color: #fff;
-  opacity: 0.8;
-  animation: bounce 2s infinite;
-}
-
-.animate-bounce {
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(10px); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-</style>
-
-
-<!-- CSS -->
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-
-  body {
-    margin: 0;
-    font-family: 'Inter', sans-serif;
-    background-color: #0b0c10;
-  }
-
-  .hero-header {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .bg-video {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
-  }
-
-  .fallback-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .overlay {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.7), rgba(10, 10, 20, 0.8));
-    z-index: 2;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 3;
-    padding: 2rem;
-  }
-
-  .hero-title {
-    font-size: 3rem;
-    font-weight: 700;
-    background: linear-gradient(90deg, #f5c542, #ffe68a);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: fadeInDown 1s ease-out forwards;
-  }
-
-  .highlight {
-    background: linear-gradient(90deg, #ff9d00, #ffd000);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .lead {
-    font-size: 1.3rem;
-    color: #fff;
-    opacity: 0.9;
-    animation: fadeInUp 1s ease-out forwards;
-    animation-delay: 0.5s;
-  }
-
-  .btn-gold {
-    padding: 12px 28px;
-    border: 2px solid #f5c542;
-    color: #f5c542;
-    background-color: transparent;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 1.1rem;
-    text-decoration: none;
-    transition: 0.3s ease;
-  }
-
-  .btn-gold:hover {
-    background-color: #f5c542;
-    color: #000;
-  }
-
-  /* Scroll down animation */
-  .scroll-down {
-    margin-top: 50px;
-  }
-
-  .scroll-down span {
-    display: block;
-    width: 25px;
-    height: 40px;
-    margin: 0 auto;
-    border: 2px solid #f5c542;
-    border-radius: 25px;
-    position: relative;
-  }
-
-  .scroll-down span::before {
-    content: '';
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 6px;
-    height: 6px;
-    background-color: #f5c542;
-    border-radius: 50%;
-    animation: scroll-down 1.5s infinite;
-  }
-
-  @keyframes scroll-down {
-    0% {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
-    100% {
-      transform: translate(-50%, 16px);
-      opacity: 0;
-    }
-  }
-
-  /* Animations */
-  @keyframes fadeInDown {
-    0% { opacity: 0; transform: translateY(-20px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeInUp {
-    0% { opacity: 0; transform: translateY(20px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 768px) {
-    .hero-title {
-      font-size: 2rem;
-    }
-
-    .lead {
-      font-size: 1.1rem;
-    }
-
-    .btn-gold {
-      font-size: 1rem;
-      padding: 10px 20px;
-    }
-  }
-</style>
-
-
-<!-- STYLES CSS -->
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
-
-  #about {
-    font-family: 'Inter', sans-serif;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-radius: 24px;
-    padding: 80px 30px;
-    margin: 60px auto;
-    max-width: 1200px;
-    color: #fff;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 1s ease;
-  }
-
-  #about.animate {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .text-gold {
-    color: #f5c542;
-    font-weight: 600;
-  }
-
-  #about h2 {
-    font-size: 2.5rem;
-    margin-bottom: 25px;
-  }
-
-  #about p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    margin-bottom: 30px;
-    color: #ffffff;
-  }
-
-  #about ul {
-    list-style: none;
-    padding-left: 0;
-  }
-
-  #about ul li {
-    position: relative;
-    padding-left: 30px;
-    margin-bottom: 16px;
-    font-size: 1.05rem;
-    color: #f0f0f0;
-  }
-
-  #about ul li::before {
-    content: "★";
-    position: absolute;
-    left: 0;
-    color: #f5c542;
-    font-size: 1.2rem;
-  }
-
-  #about img {
-    border-radius: 16px;
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
-  }
-
-  .btn-gold {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 24px;
-    background-color: transparent;
-    border: 2px solid #f5c542;
-    color: #f5c542;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-
-  .btn-gold:hover {
-    background-color: #f5c542;
-    color: #000;
-  }
-
-  /* Responsive */
-  @media (max-width: 767px) {
-    #about {
-      padding: 50px 20px;
-    }
-
-    #about h2 {
-      font-size: 2rem;
-    }
-
-    #about p,
-    #about ul li {
-      font-size: 1rem;
-    }
-
-    .btn-gold {
-      padding: 10px 20px;
-      font-size: 1rem;
-    }
-  }
-</style>
-
-<!-- SECTION HTML -->
-<!-- About Start -->
-<div class="container-fluid py-5 my-5" id="about">
     <div class="container pt-5">
-             <h1 class="mb-3 text-center" style="color:#b99b2e">ABOUT US</h1>
+      <h1 class="mb-5 text-center" data-aos="flip-down">ABOUT US</h1>
+      <div class="row align-items-center gy-5">
 
-        <div class="row g-5">
-            <div class="col-lg-5 col-md-6 col-sm-12 wow fadeIn" data-wow-delay=".3s">
-                <div class="h-100 position-relative">
-                    <img src="images/yes.jpg" class="img-fluid w-75 rounded" alt="" style="margin-bottom: 25%;">
-                    <div class="position-absolute w-75" style="top: 25%; left: 25%;">
-                        <img src="images/yeah.jpg" class="img-fluid w-100 rounded" alt="">
-                    </div>
-                </div>
+        <!-- Images Section -->
+        <div class="col-lg-5 col-md-6 col-sm-12">
+          <div class="position-relative h-100">
+            <img src="images/yes.jpg" class="img-fluid rounded w-75 mb-4" alt="Image 1">
+            <div class="position-absolute shadow" style="top: 30%; left: 25%; border-radius: 0.5rem; overflow: hidden;">
+              <img src="images/yeah.jpg" class="img-fluid rounded w-100" alt="Image 2">
             </div>
-            <div class="col-lg-7 col-md-6 col-sm-12 wow fadeIn" data-wow-delay=".5s">
-                <h5 class="text-primary">À propos de AFATECH</h5>
-                <h1 class="mb-4">Le Réseau Africain pour la Formation et la Technologie</h1>
-                <p>AFATECH est une association panafricaine dédiée à l’autonomisation des jeunes et des femmes par la formation, l'innovation technologique et le développement communautaire. Nous croyons en une Afrique où la technologie devient un levier d'inclusion, de transformation et d'impact durable.</p>
-                <p class="mb-4">Nos actions s'articulent autour de la formation professionnelle, de l'entrepreneuriat numérique, du leadership des jeunes et de la promotion des compétences du 21e siècle. Grâce à des partenariats stratégiques, RAFT construit un écosystème inclusif pour révéler le potentiel du continent africain.</p>
-                <a href="super.html" class="btn btn-secondary rounded-pill px-5 py-3 text-white" style="background:#b99b2e">En savoir plus</a>
-            </div>
+          </div>
         </div>
+
+        <!-- Texte Section -->
+        <div class="col-lg-7 col-md-6 col-sm-12">
+          <div class="ps-lg-4 pe-lg-4">
+            <h5 class="text-primary mb-3">À propos de AFATECH</h5>
+            <h2 class="mb-4">Le Réseau Africain pour la Formation et la Technologie</h2>
+            <p>
+              AFATECH est une association panafricaine dédiée à l’autonomisation des jeunes et des femmes par la formation,
+              l'innovation technologique et le développement communautaire. Nous croyons en une Afrique où la technologie devient
+              un levier d'inclusion, de transformation et d'impact durable.
+            </p>
+            <p class="mb-4">
+              Nos actions s'articulent autour de la formation professionnelle, de l'entrepreneuriat numérique, du leadership des
+              jeunes et de la promotion des compétences du 21e siècle. Grâce à des partenariats stratégiques, RAFT construit un
+              écosystème inclusif pour révéler le potentiel du continent africain.
+            </p>
+            <a href="super.html" class="btn btn-secondary rounded-pill px-5 py-3 text-white" style="background:#b99b2e">
+              En savoir plus
+            </a>
+          </div>
+        </div>
+
+      </div>
     </div>
-</div>
+  </div>
+  <!-- About End -->
+<!-- SHOWCASE Section -->
+<section class="showcase">
+  <div class="container-fluid px-3 px-lg-5">
 
-
-<style>
-  .showcase {
-    background-color: #0d0d0d;
-  }
-
-  .showcase-img {
-    background-size: cover;
-    background-position: center;
-    min-height: 400px;
-    position: relative;
-  }
-
-  .showcase-img::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.5); /* assombrit l’image pour que le texte ressorte mieux */
-  }
-
-  .showcase-text {
-    padding: 3rem;
-    color: #ffffff;
-  }
-
-  .showcase h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #d4af37; /* or gold */
-  }
-
-  .showcase p.lead {
-    font-size: 1.125rem;
-    font-weight: 300;
-    margin-top: 1rem;
-    line-height: 1.8;
-  }
-  
-
-  @media (max-width: 768px) {
-    .showcase-text {
-      padding: 2rem;
-      text-align: center;
-    }
-
-    .showcase h2 {
-      font-size: 1.5rem;
-    }
-  }
-</style>
-<section class="showcase py-5" >
-  <div class="container-fluid p-0" >
-
-    <h2 class="text-center mb-5 fw-bold px-3" data-aos="fade-down">
+    <h2 class="text-center mb-5 fw-bold px-3">
       <i class="fas fa-star text-gold me-2"></i> L’univers AFATECH : Inspiration, Sororité et Ambition Digitale
     </h2>
 
     <!-- Bloc 1 -->
-    <div class="row g-0 flex-column flex-lg-row">
+    <div class="row g-4 flex-column flex-lg-row align-items-center">
       <div class="col-lg-6 order-lg-2 showcase-img" 
-           style="background-image: url('images/super.jpg'); min-height: 300px; background-size: cover; background-position: center;" 
-           data-aos="zoom-in-left">
+           style="background-image: url('images/super.jpg');" 
+           aria-label="Image Leadership Féminin en Technologie">
       </div>
-      <div class="col-lg-6 order-lg-1 d-flex align-items-center" data-aos="fade-right">
-        <div class="showcase-text p-4 p-lg-5 text-center text-lg-start">
-          <h2><i class="fas fa-chess-queen me-2 text-gold"></i>Leadership Féminin en Technologie</h2>
+      <div class="col-lg-6 order-lg-1 d-flex align-items-center">
+        <div class="showcase-text">
+          <h2 data-aos="zoom-out"><i class="fas fa-chess-queen me-2 text-gold"></i>Leadership Féminin en Technologie</h2>
           <p class="lead">À AFATECH, nous formons et accompagnons les femmes africaines pour devenir des leaders dans l’innovation numérique, la cybersécurité, l’IA et le développement web.</p>
           <a href="programme.html" class="btn btn-outline-gold mt-3">Découvrir nos formations</a>
         </div>
@@ -1097,31 +487,31 @@
     </div>
 
     <!-- Bloc 2 -->
-    <div class="row g-0 flex-column flex-lg-row">
+    <div class="row g-4 flex-column flex-lg-row align-items-center mt-5">
       <div class="col-lg-6 showcase-img" 
-           style="background-image: url('images/blanc.jpg'); min-height: 300px; background-size: cover; background-position: center;" 
-           data-aos="zoom-in-right">
+           style="background-image: url('images/blanc.jpg');" 
+           aria-label="Image Communauté Solidaire et Engagée">
       </div>
-      <div class="col-lg-6 d-flex align-items-center" data-aos="fade-left">
-        <div class="showcase-text p-4 p-lg-5 text-center text-lg-start">
-          <h2><i class="fas fa-users me-2 text-gold"></i>Une Communauté Solidaire et Engagée</h2>
-          <p class="lead">AFATECH, c’est un réseau dynamique de femmes ambitieuses, formatrices, entrepreneures et mentores, prêtes à changer la face de la tech africaine.</p>
-          <a href="#join" class="btn btn-outline-gold mt-3">Rejoindre la communauté</a>
+      <div class="col-lg-6 d-flex align-items-center">
+        <div class="showcase-text">
+          <h2><i class="fas fa-users me-2 text-gold"data-aos="slide-down"></i>Une Communauté Solidaire et Engagée</h2>
+          <p class="lead">AFATECH, c’est un réseau dynamique de plus de 2000 membres actifs à travers le continent, partageant des valeurs de solidarité, d’entraide et de sororité.</p>
+          <a href="outils.html" class="btn btn-outline-gold mt-3" data-aos="slide-down">Rejoignez le mouvement</a>
         </div>
       </div>
     </div>
 
     <!-- Bloc 3 -->
-    <div class="row g-0 flex-column flex-lg-row">
+    <div class="row g-4 flex-column flex-lg-row align-items-center mt-5">
       <div class="col-lg-6 order-lg-2 showcase-img" 
-           style="background-image: url('images/monst.jpg'); min-height: 300px; background-size: cover; background-position: center;" 
-           data-aos="zoom-in-left">
+           style="background-image: url('images/monst.jpg');" 
+           aria-label="Image Ambition Digitale et Transformation">
       </div>
-      <div class="col-lg-6 order-lg-1 d-flex align-items-center" data-aos="fade-right">
-        <div class="showcase-text p-4 p-lg-5 text-center text-lg-start">
-          <h2><i class="fas fa-toolbox me-2 text-gold"></i>Des Outils Concrets pour Réussir</h2>
-          <p class="lead">Formations pratiques, hackathons, mentorat et stages : AFATECH offre à ses membres toutes les clés pour bâtir une carrière tech solide et impactante.</p>
-          <a href="outils.html" class="btn btn-outline-gold mt-3">Voir les opportunités</a>
+      <div class="col-lg-6 order-lg-1 d-flex align-items-center">
+        <div class="showcase-text">
+          <h2><i class="fas fa-rocket me-2 text-gold" data-aos="slide-up"></i>Ambition Digitale et Transformation</h2>
+          <p class="lead">Nous développons des projets innovants et collaboratifs qui transforment les vies et ouvrent de nouvelles opportunités économiques pour la jeunesse africaine.</p>
+          <a href="#join" data-aos="slide-up" class="btn btn-outline-gold mt-3">Nous contacter</a>
         </div>
       </div>
     </div>
@@ -1129,21 +519,6 @@
   </div>
 </section>
 
-
-
-
-
-<!-- JS pour l’animation au scroll -->
-<script>
-  const section = document.getElementById('about');
-  window.addEventListener('scroll', () => {
-    const trigger = window.innerHeight * 0.85;
-    const top = section.getBoundingClientRect().top;
-    if (top < trigger) {
-      section.classList.add('animate');
-    }
-  });
-</script>
 
 <section id="programs" class="py-5 text-center position-relative overflow-hidden" style="background-color: #000; color: white;">
   <style>
@@ -1294,7 +669,6 @@
 </section>
 
 
-
 <section id="volontariat" style="background: linear-gradient(145deg, #0a0a0a, #1a1a1a); color: #fff; padding: 80px 0; position: relative; overflow: hidden;">
   <style>
     /* ANIMATION SCROLL (AOS-like simple fade-up) */
@@ -1425,11 +799,6 @@
     elements.forEach(el => observer.observe(el));
   </script>
 </section>
-
-
-
-
-
 
 
 
@@ -1657,9 +1026,6 @@
 
 
 
-
-
-
 <section id="objectifs-afrique" style="background: linear-gradient(135deg, #121212, #2a2a2a); color: #fff; padding: 100px 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
   <style>
     #objectifs-afrique h2 {
@@ -1733,7 +1099,7 @@
     }
   </style>
 
-  <h2>🌍 Objectifs Continentaux 2025–2030</h2>
+  <h2 >🌍 Objectifs Continentaux 2025–2030</h2>
 
   <div class="grid-objectifs-afrique">
     <div class="card-objectif-afrique" tabindex="0" aria-label="Objectif pays couverts 10">
@@ -1814,269 +1180,116 @@
     });
   </script>
 </section>
-
-
-
-
-
-
-
-<section id="jongoma-tech-star-award" style="background: linear-gradient(135deg, #121212, #2a2a2a); color: #fff; padding: 80px 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" id="jongoma-award">
-  <style>
-    #jongoma-tech-star-award .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 40px;
-      padding: 0 20px;
-    }
-
-    #jongoma-tech-star-award .text-content {
-      flex: 1 1 500px;
-      animation: fadeInUp 1s ease forwards;
-      opacity: 0;
-    }
-    #jongoma-tech-star-award .text-content.visible {
-      opacity: 1;
-    }
-
-    #jongoma-tech-star-award h2 {
-      font-size: 3.2rem;
-      font-weight: 900;
-      color: #d4af37;
-      margin-bottom: 20px;
-      letter-spacing: 0.12em;
-      text-shadow: 0 0 15px #d4af37bb;
-    }
-    #jongoma-tech-star-award p.lead {
-      font-size: 1.25rem;
-      line-height: 1.6;
-      margin-bottom: 30px;
-      color: #ddd;
-    }
-
-    #jongoma-tech-star-award .btn {
-      background: #d4af37;
-      color: #000;
-      padding: 14px 45px;
-      font-weight: 700;
-      font-size: 1.1rem;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      box-shadow: 0 0 15px #d4af37bb;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      display: inline-block;
-    }
-    #jongoma-tech-star-award .btn:hover {
-      background: #b8972c;
-      box-shadow: 0 0 30px #b8972ccc;
-      color: #fff;
-      transform: scale(1.05);
-    }
-
-    #jongoma-tech-star-award .countdown {
-      display: flex;
-      gap: 20px;
-      justify-content: start;
-      margin-bottom: 40px;
-      font-weight: 700;
-    }
-    #jongoma-tech-star-award .countdown div {
-      background: #2a2a2a;
-      padding: 20px 25px;
-      border-radius: 15px;
-      min-width: 70px;
-      text-align: center;
-      box-shadow: 0 0 10px #d4af37aa;
-    }
-    #jongoma-tech-star-award .countdown div span.number {
-      font-size: 2.8rem;
-      color: #d4af37;
-      display: block;
-      line-height: 1;
-    }
-    #jongoma-tech-star-award .countdown div span.label {
-      font-size: 1rem;
-      color: #eee;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-top: 5px;
-      display: block;
-    }
-
-    #jongoma-tech-star-award .image-content {
-      flex: 1 1 400px;
-      text-align: center;
-      animation: fadeIn 1.5s ease forwards;
-      opacity: 0;
-    }
-    #jongoma-tech-star-award .image-content.visible {
-      opacity: 1;
-    }
-    #jongoma-tech-star-award .image-content img {
-      max-width: 100%;
-      border-radius: 25px;
-      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
-      transition: transform 0.3s ease;
-    }
-    #jongoma-tech-star-award .image-content img:hover {
-      transform: scale(1.05);
-    }
-
-    /* Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      #jongoma-tech-star-award .container {
-        flex-direction: column;
-        gap: 30px;
-      }
-      #jongoma-tech-star-award h2 {
-        font-size: 2.4rem;
-      }
-      #jongoma-tech-star-award .countdown {
-        justify-content: center;
-      }
-    }
-  </style>
-
-  <div class="container" id="jongoma-award">
-    <style>
-    /* Bannière dynamique */
-#jongoma-tech-star-award .banner {
-  background: linear-gradient(90deg, #d4af37 0%, #f0e68c 50%, #d4af37 100%);
-  color: #000;
-  padding: 18px 30px;
-  border-radius: 30px;
-  box-shadow: 0 0 20px #d4af37aa;
-  margin-bottom: 40px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  user-select: none;
-  animation: bannerGlow 3s ease-in-out infinite alternate;
-}
-
-#jongoma-tech-star-award .banner h3 {
-  font-size: 1.6rem;
-  margin: 0 0 6px 0;
-}
-
-#jongoma-tech-star-award .banner p {
-  font-size: 1rem;
-  margin: 0;
-  font-style: italic;
-  letter-spacing: 0.04em;
-}
-
-/* Animation légère de glow */
-@keyframes bannerGlow {
-  0% {
-    box-shadow: 0 0 15px #d4af37bb;
-  }
-  100% {
-    box-shadow: 0 0 35px #f0e68cff;
-  }
-}
-
-/* Effet hover image */
-#jongoma-tech-star-award .image-content img {
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
-  cursor: pointer;
-}
-
-#jongoma-tech-star-award .image-content img:hover {
-  transform: scale(1.1) rotate(3deg);
-  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.8);
-}
-  
-  </style>
-
-    <div class="banner mt-md-3">
-  <h3>🌟 Événement phare 2026 • CICAD Diamniadio</h3>
-  <p>Jongoma Tech Star Award — Célébrons l'excellence féminine dans la tech</p>
-</div>
-
-    <div class="text-content" id="jtstar-text">
-      <h2>Jongoma Tech Star Award</h2>
-      <p class="lead">
-        Le rendez-vous incontournable de l’innovation digitale au Sénégal et en Afrique de l’Ouest.<br />
-        Rejoignez-nous en mars 2026 au CICAD Diamniadio pour célébrer les talents féminins qui façonnent l’avenir technologique.
-      </p>
-
-      <div class="countdown" aria-label="Compte à rebours avant l'événement Jongoma Tech Star Award">
-        <div>
-          <span class="number" id="days">00</span>
-          <span class="label">Jours</span>
-        </div>
-        <div>
-          <span class="number" id="hours">00</span>
-          <span class="label">Heures</span>
-        </div>
-        <div>
-          <span class="number" id="minutes">00</span>
-          <span class="label">Minutes</span>
-        </div>
-        <div>
-          <span class="number" id="seconds">00</span>
-          <span class="label">Secondes</span>
-        </div>
-      </div>
-
-      <a href="rendu.html" target="_blank" rel="noopener noreferrer" class="btn mb-3" aria-label="Plus d'informations sur Jongoma Tech Star Award">
-  En savoir plus
-</a>
-
-
-    </div>
-
-    <div class="image-content" id="jtstar-image">
-      <!-- Remplacer par une image pertinente de l'événement -->
-      <img src="images/orange.jpg" alt="Jongoma Tech Star Award - événement" />
+<section class="container-fluid py-5" style="background-color: #111;" >
+  <!-- Bannière -->
+  <div class="banner text-center text-white py-5 px-3" style="background-image: url('images/cicad.jpg'); background-size: cover; background-position: center; border-radius: 1rem;">
+    <div class="bg-dark bg-opacity-75 p-4 rounded">
+      <h3 class="text-uppercase fw-bold display-6">🌟 Événement phare 2026 • CICAD Diamniadio</h3>
+      <p class="fs-5 text-gold">Jongoma Tech Star Award — Célébrons l'excellence féminine dans la tech</p>
     </div>
   </div>
 
-  <script>
-    // Animation apparition progressive du texte et image
-    window.addEventListener('load', () => {
-      document.getElementById('jtstar-text').classList.add('visible');
-      document.getElementById('jtstar-image').classList.add('visible');
-    });
+  <!-- Contenu -->
+  <div class="container mt-5">
+    <div class="row align-items-center gx-5 gy-5" data-aos="fade-right">
+      <!-- Texte -->
+      <div class="col-lg-6 text-white" id="jtstar-text">
+        <h2 class="fw-bold text-gold mb-3">Jongoma Tech Star Award</h2>
+        <p class="lead mb-4">
+          Le rendez-vous incontournable de l’innovation digitale au Sénégal et en Afrique de l’Ouest.<br />
+          Rejoignez-nous en <strong class="text-gold">mars 2026</strong> au <strong class="text-gold">CICAD Diamniadio</strong> pour célébrer les talents féminins qui façonnent l’avenir technologique.
+        </p>
 
-    // Compte à rebours dynamique vers Mars 1, 2026 00:00:00
+        <div class="countdown d-flex flex-wrap justify-content-start gap-3 mb-4" aria-label="Compte à rebours avant l'événement">
+          <div class="countdown-card bg-dark border-gold text-gold p-3 rounded shadow-sm text-center flex-fill">
+            <span class="number fs-2 fw-bold d-block" id="days">00</span>
+            <span class="label">Jours</span>
+          </div>
+          <div class="countdown-card bg-dark border-gold text-gold p-3 rounded shadow-sm text-center flex-fill">
+            <span class="number fs-2 fw-bold d-block" id="hours">00</span>
+            <span class="label">Heures</span>
+          </div>
+          <div class="countdown-card bg-dark border-gold text-gold p-3 rounded shadow-sm text-center flex-fill">
+            <span class="number fs-2 fw-bold d-block" id="minutes">00</span>
+            <span class="label">Minutes</span>
+          </div>
+          <div class="countdown-card bg-dark border-gold text-gold p-3 rounded shadow-sm text-center flex-fill">
+            <span class="number fs-2 fw-bold d-block" id="seconds">00</span>
+            <span class="label">Secondes</span>
+          </div>
+        </div>
+
+        <a href="rendu.html" class="btn btn-gold px-4 py-2 fw-bold">
+          En savoir plus
+        </a>
+      </div>
+
+      <!-- Image -->
+      <div class="col-lg-6 text-center" id="jtstar-image">
+        <img src="images/orange.jpg" alt="Jongoma Tech Star Award - événement"
+             class="img-fluid rounded-4 shadow-lg w-100"
+             style="max-height: 400px; object-fit: cover;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- STYLES -->
+  <style>
+    .text-gold {
+      color: #FFD700;
+    }
+
+    .btn-gold {
+      background-color: #FFD700;
+      color: #111;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      background-color: #e6c200;
+      transform: scale(1.03);
+    }
+
+    .countdown-card {
+      min-width: 110px;
+      border-left: 4px solid #FFD700;
+    }
+
+    .border-gold {
+      border: 1px solid #FFD700 !important;
+    }
+
+    @media (max-width: 768px) {
+      .banner h3 {
+        font-size: 1.3rem;
+      }
+
+      .countdown-card {
+        flex: 1 1 45%;
+      }
+
+      .btn-gold {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .banner .bg-dark {
+        padding: 1rem;
+      }
+    }
+  </style>
+
+  <!-- SCRIPT -->
+  <script>
     function countdown() {
       const eventDate = new Date('March 1, 2026 00:00:00').getTime();
       const now = new Date().getTime();
       const distance = eventDate - now;
 
       if (distance < 0) {
-        document.querySelector('.countdown').innerHTML = "<p>L'événement a commencé !</p>";
+        document.querySelector('.countdown').innerHTML = "<p class='text-success fw-bold'>L'événement a commencé !</p>";
         clearInterval(timerInterval);
         return;
       }
@@ -2086,10 +1299,10 @@
       const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-      document.getElementById('days').textContent = days.toString().padStart(2, '0');
-      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
-      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
     }
 
     const timerInterval = setInterval(countdown, 1000);
@@ -2098,87 +1311,40 @@
 </section>
 
 
-
-
-
-
-
 <!-- Section Partenaires Dynamique avec descriptions -->
 <section class="py-5 bg-white">
   <div class="container text-center">
-    <h3 class="text-gold mb-5" data-aos="fade-up">🌍 Nos Partenaires Stratégiques</h3>
+    <h3 class="text-gold mb-5 fw-bold" data-aos="fade-up">🌍 Nos Partenaires Stratégiques</h3>
     <div class="row justify-content-center align-items-center">
+
       <!-- Polaris -->
-      <div class="col-md-3 col-6 mb-4" data-aos="zoom-in">
-        <div class="partner-logo shadow-lg p-3 bg-white rounded-circle mx-auto">
-          <img src="images/polaris.jpeg" alt="Polaris" class="img-fluid rounded-circle" />
+      <div class="col-md-3 col-6 mb-5" data-aos="zoom-in">
+        <div class="partner-logo shadow p-3 bg-light rounded-circle mx-auto" style="width: 120px; height: 120px;">
+          <img src="images/polaris.jpeg" alt="Polaris" class="img-fluid rounded-circle" style="max-width: 80px;" />
         </div>
-        <p class="partner-desc mt-2">Polaris ASSo - Accompagnement, Inclusion & Innovation</p>
+        <p class="partner-desc mt-3 text-muted small">Polaris ASSo<br><strong>Accompagnement, Inclusion & Innovation</strong></p>
       </div>
 
       <!-- ONU Femmes -->
-      <div class="col-md-3 col-6 mb-4" data-aos="zoom-in" data-aos-delay="150">
-        <div class="partner-logo shadow-lg p-3 bg-white rounded-circle mx-auto">
-          <img src="images/onu.jpeg" alt="ONU Femmes" class="img-fluid rounded-circle" />
+      <div class="col-md-3 col-6 mb-5" data-aos="zoom-in" data-aos-delay="150">
+        <div class="partner-logo shadow p-3 bg-light rounded-circle mx-auto" style="width: 120px; height: 120px;">
+          <img src="images/onu.jpeg" alt="ONU Femmes" class="img-fluid rounded-circle" style="max-width: 80px;" />
         </div>
-        <p class="partner-desc mt-2">ONU Femmes - Égalité des sexes & autonomisation</p>
+        <p class="partner-desc mt-3 text-muted small">ONU Femmes<br><strong>Égalité des sexes & autonomisation</strong></p>
       </div>
 
       <!-- AKASSAA -->
-      <div class="col-md-3 col-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
-        <div class="partner-logo shadow-lg p-3 bg-white rounded-circle mx-auto">
-          <img src="images/akassa.jpeg" alt="AKASSAA" class="img-fluid rounded-circle" />
+      <div class="col-md-3 col-6 mb-5" data-aos="zoom-in" data-aos-delay="300">
+        <div class="partner-logo shadow p-3 bg-light rounded-circle mx-auto" style="width: 120px; height: 120px;">
+          <img src="images/akassa.jpeg" alt="AKASSAA" class="img-fluid rounded-circle" style="max-width: 80px;" />
         </div>
-        <p class="partner-desc mt-2">AKASSAA - Synergies éducatives & numériques</p>
+        <p class="partner-desc mt-3 text-muted small">AKASSAA<br><strong>Synergies éducatives & numériques</strong></p>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- AOS (Animate on Scroll) -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 1000,
-    once: true,
-  });
-</script>
-
-<!-- Styles personnalisés -->
-<style>
-  .partner-logo {
-    width: 130px;
-    height: 130px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .partner-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease-in-out;
-  }
-
-  .partner-logo:hover {
-    transform: scale(1.1);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
-  }
-
-  .text-gold {
-    color: #d4af37;
-    font-weight: bold;
-    font-size: 2rem;
-  }
-
-  .partner-desc {
-    font-size: 0.95rem;
-    color: #333;
-    font-style: italic;
-  }
-</style>
-<!-- FORMULAIRE - Rejoignez-nous -->
 <section class="join-us-section py-5" style="background: linear-gradient(to right, #000000, #1a1a1a);" id="join">
   <div class="container">
     <div class="row justify-content-center text-white" data-aos="fade-up">
@@ -2342,13 +1508,33 @@
   });
 </script>
 
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-<footer class="bg-black text-light pt-5 pb-4" id="footer" data-aos="fade-up">
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      duration: 800,
+      easing: 'ease-in-out'
+    });
+  </script>
+<!-- AOS JS & Initialisation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+<footer class="bg-black text-light pt-5 pb-4" data-aos="zoom-in" id="footer" >
   <div class="container">
     <div class="row">
 
       <!-- Logo et slogan -->
-      <div class="col-md-4 mb-4 text-center text-md-start" data-aos="fade-right" data-aos-delay="100">
+      <div class="col-md-4 mb-4 text-center text-md-start" >
         <img src="images/logo1.png" alt="Logo RAFT" class="mb-3 rounded-circle" width="90" height="90" style="object-fit: cover;">
         <h3 class="text-gold fw-bold mb-2">AFATECH</h3>
         <p class="fst-italic fs-5" style="max-width: 280px; line-height: 1.5; color: #fff;">
@@ -2358,7 +1544,7 @@
       </div>
 
       <!-- Navigation accordéon mobile -->
-      <div class="col-md-2 mb-4" data-aos="fade-left" data-aos-delay="200">
+      <div class="col-md-2 mb-4" >
         <h5 class="text-gold fw-semibold mb-3 d-md-block d-none">Navigation</h5>
 
         <!-- Desktop nav -->
@@ -2377,13 +1563,13 @@
                 Navigation
               </button>
             </h2>
-            <div id="collapseNav" class="accordion-collapse collapse" aria-labelledby="headingNav" data-bs-parent="#footerNavAccordion">
+           <div id="collapseNav" class="accordion-collapse collapse" aria-labelledby="headingNav" data-bs-parent="#footerNavAccordion">
               <div class="accordion-body px-0 pt-2 pb-0">
                 <nav class="nav flex-column">
-                  <a class="nav-link px-0 py-1 text-light" href="#accueil">Accueil</a>
-                  <a class="nav-link px-0 py-1 text-light" href="#programmes">Programmes</a>
-                  <a class="nav-link px-0 py-1 text-light" href="#partenaires">Partenaires</a>
-                  <a class="nav-link px-0 py-1 text-light" href="#contact">Contact</a>
+                  <a class="nav-link px-0 py-1 text-light" href="index.html">Accueil</a>
+                  <a class="nav-link px-0 py-1 text-light" href="programme.html">Programmes</a>
+                  <a class="nav-link px-0 py-1 text-light" href="impact-volontaires.html">Volontariat</a>
+                  <a class="nav-link px-0 py-1 text-light" href="super.html">ABOUT</a>
                 </nav>
               </div>
             </div>
@@ -2392,18 +1578,18 @@
       </div>
 
       <!-- Contact -->
-      <div class="col-md-3 mb-4 text-center text-md-start" data-aos="fade-left" data-aos-delay="300">
+      <div class="col-md-3 mb-4 text-center text-md-start" >
         <h5 class="text-gold fw-semibold mb-4">Contact</h5>
         <address class="fs-6 text-light">
           <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Dakar, Sénégal</p>
-          <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:contact@raft.org" class="text-light text-decoration-none">contact@raft.org</a></p>
+          <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:contact@raft.org" class="text-light text-decoration-none">contact@afatech.org</a></p>
           <p class="mb-2"><i class="fas fa-phone me-2"></i>+221 78 474 41 45 </p>
           <p><i class="fas fa-globe me-2"></i><a href="https://www.afatech-africa.org" class="text-light text-decoration-none" target="_blank" rel="noopener">www.afatech-africa.org</a></p>
         </address>
       </div>
 
       <!-- Newsletter & réseaux sociaux -->
-      <div class="col-md-3 mb-4 text-center text-md-start" data-aos="fade-left" data-aos-delay="400">
+      <div class="col-md-3 mb-4 text-center text-md-start" >
         <h5 class="text-gold fw-semibold mb-4">Newsletter</h5>
         <form class="mb-3" onsubmit="event.preventDefault(); alert('Merci pour votre abonnement !'); this.reset();">
           <div class="input-group">
@@ -2497,35 +1683,5 @@
     background-color: #222;
   }
 </style>
-
-<!-- Font Awesome (icônes) -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
-
-<!-- Bootstrap JS (pour accordéon mobile) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- AOS (animations au scroll) -->
-<script>
-  AOS.init({
-    duration: 1000,
-    once: true,
-  });
-</script>
-
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    const btnTop = document.getElementById("btnTop");
-    window.addEventListener('scroll', () => {
-      if (document.documentElement.scrollTop > 200) {
-        btnTop.style.display = "block";
-      } else {
-        btnTop.style.display = "none";
-      }
-    });
-    btnTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  </script>
 </body>
 </html>
