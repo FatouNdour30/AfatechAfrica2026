@@ -2,465 +2,2197 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>À propos de AFATECH</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>À propos d'AFATECH – Le Réseau Africain pour la Formation et la Technologie</title>
+  <meta name="description" content="Découvrez AFATECH, le réseau africain qui forme et autonomise les femmes en technologie à travers le Sénégal et l'Afrique." />
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
-  <!-- CSS externes -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
 
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Styles -->
   <style>
+    :root {
+      --afatech-violet: #7c3aed;
+      --afatech-pink: #ec4899;
+      --afatech-gradient: linear-gradient(135deg, #7c3aed, #ec4899);
+      --afatech-dark: #0f0f1f;
+      --white: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --card-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.12);
+      --card-shadow-hover: 0 20px 40px -10px rgba(124, 58, 237, 0.2);
+      --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f7f7f7;
-      color: #333;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.7;
+      background-color: var(--white);
+      overflow-x: hidden;
       scroll-behavior: smooth;
     }
 
-    /* NAVBAR */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    /* ===== NAVBAR ===== */
     .navbar {
-      background-color: #fff;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.4s ease, padding 0.4s ease;
+      background-color: rgba(255, 255, 255, 0.95);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+    }
+
+    .navbar.scrolled {
+      background-color: white !important;
+      padding: 0.75rem 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
     }
 
     .navbar-brand {
-      font-weight: 600;
-      color: #b99b2e !important;
-    }
-
-    /* HERO */
-    .hero {
-      background: linear-gradient(to right, #b99b2e, #f1e6c4);
-      padding: 120px 0;
-      text-align: center;
-      position: relative;
-      color: #000;
-    }
-
-    .hero h1 {
       font-weight: 700;
-      font-size: 3.2rem;
-      margin-bottom: 10px;
+      color: var(--afatech-violet) !important;
+      font-size: 1.4rem;
     }
 
-    .hero p {
-      font-size: 1.25rem;
+    .navbar-brand span {
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .hero::after {
-      content: "";
+    .nav-link {
+      color: var(--text-dark) !important;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
       position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg"><path fill="%23f7f7f7" d="M0,0 C360,80 1080,0 1440,80 L1440,0 L0,0 Z"></path></svg>') no-repeat bottom;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--afatech-gradient);
+      transition: width 0.3s ease;
+      border-radius: 1px;
     }
 
-    /* BOUTONS */
-    .btn-gold {
-      background-color: #b99b2e;
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 60%;
+    }
+
+    .btn-navbar {
+      background: var(--afatech-gradient);
       color: white;
       border: none;
-      transition: all 0.3s ease-in-out;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: transform 0.3s ease;
     }
 
-    .btn-gold:hover {
-      background-color: #a88a20;
-      transform: scale(1.05);
+    .btn-navbar:hover {
+      transform: translateY(-2px);
     }
 
-    .btn-gold.pulse {
-      animation: pulse 1.5s infinite;
+    /* Hero Carousel */
+    .hero-carousel {
+      margin-top: 80px; /* Pour ne pas être caché par la navbar */
     }
 
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(185, 155, 46, 0.4); }
-      70% { box-shadow: 0 0 0 15px rgba(185, 155, 46, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(185, 155, 46, 0); }
+    .hero-carousel .carousel-item {
+      height: 80vh;
+      min-height: 400px;
+    }
+
+    .carousel-item img {
+      object-fit: cover;
+      filter: brightness(0.5);
+    }
+
+    .carousel-caption {
+      bottom: 20%;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    .carousel-caption h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: white;
+      max-width: 90%;
+      margin: 0 auto 1rem;
+    }
+
+    .carousel-caption p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    .btn-afatech {
+      background: var(--afatech-gradient);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.5);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-afatech:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(124, 58, 237, 0.6);
+    }
+
+    /* Section Title */
+    .section-title-container {
+      text-align: center;
+      margin-bottom: 2rem;
     }
 
     .section-title {
-      color: #b99b2e;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 40px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
       position: relative;
     }
 
     .section-title::after {
       content: '';
-      width: 60px;
-      height: 3px;
-      background: #b99b2e;
-      display: block;
-      margin: 10px auto;
-      border-radius: 5px;
+      position: absolute;
+      width: 60%;
+      height: 4px;
+      bottom: -10px;
+      left: 20%;
+      background: var(--afatech-gradient);
+      border-radius: 2px;
     }
 
-    /* SECTION */
-    .section {
-      padding: 70px 0;
+    .lead-container {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
     }
 
-    .highlight {
-      background: rgba(255, 247, 230, 0.8);
-      border-left: 5px solid #b99b2e;
-      padding: 15px;
-      margin-bottom: 20px;
-      border-radius: 12px;
-      backdrop-filter: blur(5px);
+    /* Cards */
+    .card-strong {
+      border: none;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      background: white;
+      padding: 1.8rem;
+      border: 1px solid rgba(124, 58, 237, 0.08);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1rem;
     }
 
-    img.shadow {
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-      border-radius: 12px;
+    .card-strong:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .icon-circle {
+      width: 70px;
+      height: 70px;
+      background: var(--afatech-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      margin: 0 auto 1.2rem;
       transition: transform 0.3s ease;
     }
 
-    img.shadow:hover {
-      transform: scale(1.02);
+    .card-strong:hover .icon-circle i {
+      transform: scale(1.1);
     }
 
-    /* INTERVENTION CARDS */
-    .intervention-card {
-      background: #fff;
-      border-radius: 15px;
-      padding: 30px 20px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-      transition: all 0.3s ease;
-      height: 100%;
-    }
-
-    .intervention-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-    }
-
-    .intervention-icon {
-      font-size: 2.8rem;
-      color: #b99b2e;
-      margin-bottom: 15px;
-    }
-
-    .intervention-title {
-      font-weight: 600;
-      font-size: 1.2rem;
-      color: #222;
-      margin-bottom: 10px;
-    }
-
-    .intervention-text {
-      font-size: 0.95rem;
-      color: #555;
-    }
-
-    /* QUOTE */
-    .quote-box {
-      background: #fff;
-      padding: 30px;
-      border-left: 5px solid #b99b2e;
-      border-radius: 10px;
+    /* Quote */
+    .quote {
+      font-size: 1.5rem;
       font-style: italic;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      margin-top: 60px;
-    }
-
-    /* FOOTER */
-    footer {
-      background-color: #222;
-      color: white;
-      padding: 30px 0;
+      line-height: 1.8;
+      color: var(--afatech-violet);
       text-align: center;
-      font-size: 0.95rem;
-      margin-top: 60px;
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 1.8rem;
+      background: #f9fafb;
+      border-radius: 1rem;
+      border-left: 5px solid var(--afatech-violet);
     }
-    .btn-outline-gold {
-  border: 2px solid #b99b2e;
-  color: #b99b2e;
-  background-color: transparent;
-  transition: 0.3s ease;
-}
 
-.btn-outline-gold:hover {
-  background-color: #b99b2e;
-  color: #fff;
-}
+    /* Footer */
+    .footer {
+      background: var(--afatech-dark);
+      color: white;
+      padding: 3rem 0;
+    }
 
+    /* Hover Scale */
+    .hover-scale img {
+      transition: transform 0.5s ease;
+      border-radius: 1rem;
+    }
+
+    .hover-scale img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Image Comparison */
+    .image-comparison {
+      display: flex;
+      gap: 1rem;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.1);
+      margin-top: 1rem;
+    }
+
+    .image-label {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    /* Stats */
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      z-index: 1;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.18);
+    }
+
+    .display-5 {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 5rem;
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    /* Badges personnalisés */
+    .bg-violet { background: var(--afatech-violet); }
+    .bg-pink { background: var(--afatech-pink); }
+    .bg-gradient { background: var(--afatech-gradient); }
+
+    @media (max-width: 768px) {
+      .carousel-caption h2 {
+        font-size: 2rem;
+      }
+      .carousel-caption p {
+        font-size: 1rem;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .display-5 {
+        font-size: 2.8rem;
+      }
+      .fs-5 {
+        font-size: 1rem;
+      }
+      .image-comparison {
+        flex-direction: column;
+      }
+      .image-label {
+        top: 0.5rem;
+        left: 0.5rem;
+        font-size: 0.8rem;
+      }
+      .quote {
+        font-size: 1.3rem;
+        padding: 1.2rem;
+      }
+      .btn-afatech {
+        padding: 10px 24px;
+        font-size: 0.95rem;
+      }
+      .carousel-item {
+        height: 60vh;
+      }
+      .navbar.scrolled {
+        padding: 0.75rem 0;
+      }
+    }
   </style>
 </head>
-
 <body>
 
-<!-- Navbar améliorée -->
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg glass-navbar fixed-top">
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" id="mainNav" data-aos="fade-down">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center" href="index.html">
-        <img src="images/logo1.png" alt="Logo AFATECH" width="60" height="60" class="rounded-circle shadow-sm me-2" />
-        <span class="fw-bold text-white fs-4">AFATECH</span>
+      <a class="navbar-brand" href="index.html">
+        <strong>AFATECH</strong><span>.</span>
       </a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav text-center text-lg-start align-items-lg-center">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
-          <li class="nav-item"><a class="nav-link" href="programme.html">Programmes</a></li>
-          <li class="nav-item"><a class="nav-link" href="impact-volontaraires">Volontariat</a></li>
-         
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <button class="btn btn-sm btn-light rounded-circle" onclick="document.body.classList.toggle('dark-mode')" title="Dark Mode">
-              🌓
-            </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#a-propos">À propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#nos-actions">Nos Actions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#pourquoi-nous">Pourquoi nous ?</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#statistiques">Statistiques</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#vision">Notre Vision</a>
           </li>
         </ul>
+        <a href="Donate.html" class="btn btn-navbar">DONATE</a>
       </div>
     </div>
   </nav>
-
-  <!-- Hero Section -->
-  <section class="hero" id="about">
-    <div class="container" >
-      <h1>À propos de AFATECH</h1>
-      <p class="lead">Le Réseau Africain pour la Formation et la Technologie</p>
-    </div>
-  </section>
-
-  <!-- Mission Section -->
-  <section class="container section">
-    <h2 class="section-title">Notre Mission</h2>
-    <div class="row align-items-center">
-      <div class="col-lg-6" >
-        <p class="highlight">
-          AFATECH est une association panafricaine dédiée à l’autonomisation des jeunes et des femmes par la formation, l'innovation technologique et le développement communautaire.
-        </p>
-        <p>Nous croyons en une Afrique où la technologie devient un levier d'inclusion, de transformation et d'impact durable.</p>
-      </div>
-      <div class="col-lg-6" >
-        <img src="images/women.jpg" alt="Jeunes femmes africaines en tech" class="img-fluid shadow">
-      </div>
-    </div>
-  </section>
-
-  <!-- Axes d'Intervention -->
-  <section class="py-5">
-    <div class="container">
-      <h2 class="text-center section-title" >🚀 Nos Axes d'Intervention</h2>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3" >
-          <div class="intervention-card">
-            <div class="intervention-icon"><i class="fas fa-laptop-code"></i></div>
-            <div class="intervention-title">Formation</div>
-            <div class="intervention-text">Développement des compétences numériques.</div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3" >
-          <div class="intervention-card">
-            <div class="intervention-icon"><i class="fas fa-rocket"></i></div>
-            <div class="intervention-title">Entrepreneuriat</div>
-            <div class="intervention-text">Soutien aux startups et projets innovants.</div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
-          <div class="intervention-card">
-            <div class="intervention-icon"><i class="fas fa-users"></i></div>
-            <div class="intervention-title">Leadership</div>
-            <div class="intervention-text">Encouragement à la prise de décision des jeunes.</div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
-          <div class="intervention-card">
-            <div class="intervention-icon"><i class="fas fa-lightbulb"></i></div>
-            <div class="intervention-title">Innovation</div>
-            <div class="intervention-text">Promouvoir les technologies émergentes en Afrique.</div>
-          </div>
+<!-- ===== HERO CAROUSEL (Version Visuelle Élevée) ===== -->
+<section class="hero-carousel position-relative" style="height: 90vh; overflow: hidden;">
+  <div id="aboutCarousel" class="carousel slide h-100" data-bs-ride="carousel" data-bs-interval="7000">
+    <div class="carousel-inner h-100">
+      
+      <!-- Slide 1 : Fondatrice AFATECH -->
+      <div class="carousel-item active h-100">
+        <img 
+          src="images/back3.png" 
+          class="d-block w-100 h-100" 
+          alt="Femme développeuse africaine au tableau, enseignant du code" 
+          style="object-fit: cover; filter: brightness(0.9);"
+        >
+        <!-- Overlay gradient profond -->
+        <div class="carousel-overlay position-absolute top-0 start-0 w-100 h-100" style="
+          background: linear-gradient(135deg, rgba(79, 26, 142, 0.7), rgba(126, 34, 118, 0.5));
+          z-index: 1;
+        "></div>
+        <div class="carousel-caption position-absolute top-50 start-50 w-75 text-center z-2 transform-translate text-white" style="transform: translate(-50%, -50%);">
+          <h2 class="fw-bold display-5 mb-4" style="
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+          ">
+            « Nous ne formons pas des apprenantes.<br>
+            <span style="color: #f0abfc; font-weight: 700;">Nous libérons des leaders.</span> »
+          </h2>
+          <p class="fst-italic fs-4 text-white-80 mb-5" style="text-shadow: 0 1px 5px rgba(0,0,0,0.3);">
+            — Ndeye Fatou Ndour, Fondatrice d’AFATECH
+          </p>
+          <a href="#a-propos" class="btn px-5 py-3 fs-5 rounded-pill shadow-lg d-inline-flex align-items-center hover-scale" style="
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border: none;
+            color: white;
+            min-width: 240px;
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4);
+            transition: all 0.3s ease;
+          ">
+            <i class="fas fa-arrow-down me-3"></i> En savoir plus
+          </a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Citation -->
-  <div class="container" data-aos="fade-up">
-    <div class="quote-box text-center">
-      “L'autonomisation des femmes africaines passe par la maîtrise du digital. AFATECH est ce pont vers l'avenir.”
+      <!-- Slide 2 : Hackathon femmes africaines -->
+      <div class="carousel-item h-100">
+        <img 
+          src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+          class="d-block w-100 h-100" 
+          alt="Hackathon femmes africaines travaillant ensemble" 
+          style="object-fit: cover; filter: brightness(0.85);"
+        >
+        <div class="carousel-overlay position-absolute top-0 start-0 w-100 h-100" style="
+          background: linear-gradient(135deg, rgba(99, 28, 88, 0.75), rgba(157, 23, 77, 0.6));
+          z-index: 1;
+        "></div>
+        <div class="carousel-caption position-absolute top-50 start-50 w-80 text-center z-2 transform-translate text-white" style="transform: translate(-50%, -50%);">
+          <h2 class="fw-bold display-5 mb-4" style="
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            line-height: 1.25;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+          ">
+            « L’avenir technologique de l’Afrique<br>
+            <span style="color: #fbbf24;">est au féminin.</span> »
+          </h2>
+          <p class="fst-italic fs-5 text-white-80 mb-5" style="max-width: 800px; margin: 0 auto; text-shadow: 0 1px 4px rgba(0,0,0,0.3);">
+            Une révolution silencieuse, portée par des femmes ordinaires<br>qui font l’extraordinaire — une ligne de code à la fois.
+          </p>
+          <a href="#a-propos" class="btn px-5 py-3 fs-5 rounded-pill shadow-lg d-inline-flex align-items-center hover-scale" style="
+            background: linear-gradient(135deg, #c084fc, #f97316);
+            border: none;
+            color: white;
+            min-width: 260px;
+            box-shadow: 0 10px 25px rgba(192, 132, 252, 0.4);
+            transition: all 0.3s ease;
+          ">
+            <i class="fas fa-star me-3"></i> Découvrir notre mission
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contrôles du carrousel -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev" aria-label="Précédent" style="width: 6%;">
+      <span class="carousel-control-prev-icon bg-purple-700 rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin-left: 10px;" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next" aria-label="Suivant" style="width: 6%;">
+      <span class="carousel-control-next-icon bg-pink-600 rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin-right: 10px;" aria-hidden="true"></span>
+    </button>
+
+    <!-- Indicateurs (bullets) -->
+    <div class="carousel-indicators position-relative mb-3" style="bottom: 20px;">
+      <button type="button" data-bs-target="#aboutCarousel" data-bs-slide-to="0" class="active bg-purple-600" aria-current="true"></button>
+      <button type="button" data-bs-target="#aboutCarousel" data-bs-slide-to="1" class="bg-pink-500"></button>
     </div>
   </div>
-
- <!-- Appel à Action -->
-<section class="section text-center" data-aos="fade-up">
-  <h3 class="mb-4">Vous souhaitez collaborer avec AFATECH ?</h3>
-  <br />
-  <a href="index.html" class="btn btn-outline-gold btn-lg px-4">Retour à l'accueil</a>
 </section>
 
-  <!-- Footer -->
-  
-<footer class="bg-black text-light pt-5 pb-4" data-aos="zoom-in" id="footer" >
-  <div class="container">
-    <div class="row">
-
-      <!-- Logo et slogan -->
-      <div class="col-md-4 mb-4 text-center text-md-start" >
-        <img src="images/logo1.png" alt="Logo RAFT" class="mb-3 rounded-circle" width="90" height="90" style="object-fit: cover;">
-        <h3 class="text-gold fw-bold mb-2">AFATECH</h3>
-        <p class="fst-italic fs-5" style="max-width: 280px; line-height: 1.5; color: #fff;">
-          L’avenir tech de l’Afrique est au féminin<br>
-          <span class="fw-semibold" style="color: #fff;">Association des Femmes Africaines en Technologies</span>
-        </p>
-      </div>
-
-      <!-- Navigation accordéon mobile -->
-      <div class="col-md-2 mb-4" >
-        <h5 class="text-gold fw-semibold mb-3 d-md-block d-none">Navigation</h5>
-
-        <!-- Desktop nav -->
-        <nav class="nav flex-column">
-                  <a class="nav-link px-0 py-1 text-light" href="index.html">Accueil</a>
-                  <a class="nav-link px-0 py-1 text-light" href="programme.html">Programmes</a>
-                  <a class="nav-link px-0 py-1 text-light" href="impact-volontaires.html">Volontariat</a>
-                  <a class="nav-link px-0 py-1 text-light" href="super.html">ABOUT</a>
-                </nav>
-
-        <!-- Mobile accordéon -->
-        <div class="accordion d-md-none" id="footerNavAccordion">
-          <div class="accordion-item bg-transparent border-0">
-            <h2 class="accordion-header" id="headingNav">
-              <button class="accordion-button collapsed bg-black text-gold fw-semibold fs-6 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="false" aria-controls="collapseNav">
-                Navigation
-              </button>
-            </h2>
-           <div id="collapseNav" class="accordion-collapse collapse" aria-labelledby="headingNav" data-bs-parent="#footerNavAccordion">
-              <div class="accordion-body px-0 pt-2 pb-0">
-                <nav class="nav flex-column">
-                  <a class="nav-link px-0 py-1 text-light" href="index.html">Accueil</a>
-                  <a class="nav-link px-0 py-1 text-light" href="programme.html">Programmes</a>
-                  <a class="nav-link px-0 py-1 text-light" href="impact-volontaires.html">Volontariat</a>
-                  <a class="nav-link px-0 py-1 text-light" href="super.html">ABOUT</a>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Contact -->
-      <div class="col-md-3 mb-4 text-center text-md-start" >
-        <h5 class="text-gold fw-semibold mb-4">Contact</h5>
-        <address class="fs-6 text-light">
-          <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Dakar, Sénégal</p>
-          <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:contact@raft.org" class="text-light text-decoration-none">contact@raft.org</a></p>
-          <p class="mb-2"><i class="fas fa-phone me-2"></i>+221 78 474 41 45 </p>
-          <p><i class="fas fa-globe me-2"></i><a href="https://www.afatech-africa.org" class="text-light text-decoration-none" target="_blank" rel="noopener">www.afatech-africa.org</a></p>
-        </address>
-      </div>
-
-      <!-- Newsletter & réseaux sociaux -->
-      <div class="col-md-3 mb-4 text-center text-md-start" >
-        <h5 class="text-gold fw-semibold mb-4">Newsletter</h5>
-        <form class="mb-3" onsubmit="event.preventDefault(); alert('Merci pour votre abonnement !'); this.reset();">
-          <div class="input-group">
-            <input type="email" class="form-control bg-dark text-light border-gold" placeholder="Votre email" required>
-            <button class="btn btn-outline-gold" type="submit">S’abonner</button>
-          </div>
-        </form>
-
-        <div>
-          <a href="#" class="text-light fs-4 me-3" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="text-light fs-4 me-3" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="text-light fs-4 me-3" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="text-light fs-4" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-        </div>
-      </div>
-
-    </div>
-
-    <hr class="border-secondary" />
-
-    <div class="text-center pt-3">
-      <small style="color: #fff;">© 2025 <strong class="text-gold">AFATECH</strong>. Tous droits réservés.</small>
-    </div>
-  </div>
-</footer>
-
+<!-- Styles spécifiques au carrousel -->
 <style>
-  /* Texte or RAFT */
-  .text-gold {
-    color: #d4af37 !important;
+  .carousel-caption {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    right: auto;
+    bottom: auto;
+    text-align: center;
+    z-index: 2;
+    padding: 0;
+    max-width: 90%;
   }
 
-  /* Bouton newsletter */
-  .btn-outline-gold {
-    color: #d4af37;
-    border: 1.5px solid #d4af37;
-    transition: 0.3s ease;
-    border-radius: 25px;
+  .hover-scale {
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 0.3s ease;
   }
-  .btn-outline-gold:hover {
-    background-color: #d4af37;
-    color: #000;
+  .hover-scale:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(168, 85, 247, 0.45);
   }
 
-  /* Bordure or */
-  .border-gold {
-    border-color: #d4af37 !important;
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background: none;
+    inset: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   }
 
-  /* Liens texte clair */
-  footer a.text-light:hover {
-    color: #d4af37 !important;
-    text-decoration: none;
+  .carousel-control-prev-icon {
+    background: #7c3aed !important;
+  }
+  .carousel-control-next-icon {
+    background: #ec4899 !important;
   }
 
-  /* Input newsletter fond sombre, texte blanc */
-  .form-control.bg-dark {
-    background-color: #1a1a1a !important;
-    color: #fff !important;
-  }
-
-  /* Placeholder blanc */
-  ::placeholder {
-    color: #fff !important;
+  .carousel-indicators [active],
+  .carousel-indicators .active {
+    width: 14px;
+    height: 14px;
+    background-color: #a855f7;
+    border: 2px solid white;
     opacity: 1;
-  }
-  :-moz-placeholder {
-    color: #fff !important;
-    opacity: 1;
-  }
-  ::-moz-placeholder {
-    color: #fff !important;
-    opacity: 1;
-  }
-  :-ms-input-placeholder {
-    color: #fff !important;
+    transition: all 0.3s ease;
   }
 
-  /* Accordion button styles */
-  .accordion-button {
-    background-color: transparent;
-    color: #d4af37;
-    box-shadow: none;
-    font-weight: 600;
+  .carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    margin: 0 6px;
+    transition: all 0.3s ease;
   }
-  .accordion-button:focus {
-    box-shadow: none;
-    border-color: #d4af37;
+
+  .carousel-indicators button:hover {
+    background-color: #c084fc;
+    transform: scale(1.2);
   }
-  .accordion-button:not(.collapsed) {
-    background-color: #222;
+
+  /* Typographie élégante */
+  .display-5 {
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+  }
+
+  /* Suppression des points par défaut */
+  .carousel-indicators {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
   }
 </style>
 
+<!-- Script optionnel : animation douce au changement de slide -->
+<script>
+  document.getElementById('aboutCarousel').addEventListener('slide.bs.carousel', function () {
+    const captions = document.querySelectorAll('.carousel-caption');
+    captions.forEach(el => {
+      el.style.opacity = 0;
+      setTimeout(() => el.style.opacity = 1, 150);
+    });
+  });
+</script>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="a-propos">
+    <div class="container">
+      <div class="section-title-container" data-aos="fade-up">
+        <h2 class="section-title">À propos d'AFATECH</h2>
+      </div>
+      <div class="lead-container" data-aos="fade-up" data-aos-delay="100">
+        <p class="lead text-muted">Le Réseau Africain pour la Formation et la Technologie</p>
+      </div>
+
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Femmes en tech" class="img-fluid rounded-4 shadow-lg hover-scale">
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <h3 class="mb-4 text-center text-lg-start">Autonomiser par la technologie</h3>
+          <p>Nous croyons qu’en formant une femme, nous transformons une communauté. Et en formant des milliers de femmes, nous changeons l’Afrique.</p>
+          <p>Nos actions s'articulent autour de :</p>
+          <ul class="fs-5">
+            <li><strong>Formation professionnelle</strong> en développement web, IA, cybersécurité</li>
+            <li><strong>Entrepreneuriat numérique</strong> et création de startups</li>
+            <li><strong>Leadership des jeunes</strong> et mentorat féminin</li>
+            <li><strong>Compétences du 21e siècle</strong> : pensée critique, collaboration, innovation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOS ACTIONS ===== -->
+  <section id="nos-actions">
+    <div class="container">
+      <div class="section-title-container" data-aos="fade-up">
+        <h2 class="section-title">Nos Actions</h2>
+      </div>
+      <div class="lead-container" data-aos="fade-up" data-aos-delay="100">
+        <p class="lead text-muted">Former, inspirer, impacter.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="0">
+          <div class="card-strong text-center h-100">
+            <div class="icon-circle mx-auto">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h4>Formation Tech</h4>
+            <p>Programmes gratuits en développement web, intelligence artificielle, analyse de données et cybersécurité.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card-strong text-center h-100">
+            <div class="icon-circle mx-auto" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <h4>Entrepreneuriat</h4>
+            <p>Accompagnement à la création de startups tech avec incubation, mentorat et accès au financement.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="card-strong text-center h-100">
+            <div class="icon-circle mx-auto" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+              <i class="fas fa-users"></i>
+            </div>
+            <h4>Leadership</h4>
+            <p>Ateliers de leadership, conférences inspirantes et cercles de mentorat entre femmes tech.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ===== POURQUOI NOUS ? — Version 100% Bootstrap 5 ===== -->
+<section id="pourquoi-nous" class="py-10 bg-light">
+  <div class="container">
+    
+    <!-- Titre principal -->
+    <div class="text-center mb-12" data-aos="fade-up">
+      <h2 class="display-5 fw-bold text-dark">
+        Pourquoi <span class="text-primary-gradient">AFATECH</span> ?
+      </h2>
+      <p class="lead text-muted">
+        L’urgence d’agir pour l’égalité numérique au Sénégal et en Afrique.
+      </p>
+    </div>
+
+    <!-- Bloc Avant / Après -->
+    <div class="row align-items-center g-5 mb-14" data-aos="fade-up" data-aos-delay="100">
+      
+      <!-- Texte -->
+      <div class="col-lg-6 order-2 order-lg-1">
+        <h3 class="h4 fw-bold text-dark mb-4">L’exclusion numérique freine l’Afrique</h3>
+        <ul class="list-unstyled">
+          <li class="d-flex mb-3">
+            <i class="fas fa-times-circle text-danger mt-1 me-3"></i>
+            <span>Dans les <strong>14 régions du Sénégal</strong>, des milliers de femmes sont exclues de la révolution numérique.</span>
+          </li>
+          <li class="d-flex mb-3">
+            <i class="fas fa-times-circle text-danger mt-1 me-3"></i>
+            <span>Manque d’accès à Internet, stéréotypes, absence de mentorat féminin…</span>
+          </li>
+          <li class="d-flex mb-4">
+            <i class="fas fa-times-circle text-danger mt-1 me-3"></i>
+            <span>Ces barrières <strong>étouffent des talents</strong>, des rêves, des avenirs.</span>
+          </li>
+        </ul>
+        <div class="p-4 bg-gradient text-white rounded-4 shadow-sm">
+          <p class="fw-bold mb-0">
+            <i class="fas fa-lightbulb me-2"></i>
+            <strong>AFATECH est née pour briser ces chaînes.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparaison visuelle -->
+      <div class="col-lg-6 order-1 order-lg-2">
+        <div class="position-relative d-flex align-items-center justify-content-center">
+          <!-- Avant -->
+          <div class="position-relative me-3" style="flex: 1;">
+            <img src="images/pro.jpg" alt="Avant" class="img-fluid rounded-4 shadow">
+            <span class="position-absolute top-0 start-0 translate-middle badge bg-danger rounded-pill px-3 py-2">
+              <i class="fas fa-lock me-1"></i> Avant
+            </span>
+          </div>
+          <!-- Flèche animée -->
+          <div class="text-primary mx-2">
+            <i class="fas fa-arrow-right fa-2x animate-pulse"></i>
+          </div>
+          <!-- Après -->
+          <div class="position-relative ms-3" style="flex: 1;">
+            <img src="images/wim.png" alt="Après" class="img-fluid rounded-4 shadow">
+            <span class="position-absolute top-0 end-0 translate-middle badge bg-success rounded-pill px-3 py-2">
+              <i class="fas fa-unlock-alt me-1"></i> Après
+            </span>
+          </div>
+        </div>
+        <p class="text-center mt-3 text-muted small">
+          <em>De l’exclusion à l’excellence numérique</em>
+        </p>
+      </div>
+    </div>
+
+    <!-- Valeurs clés -->
+    <div class="row g-5">
+      <div class="col-md-6" data-aos="fade-up">
+        <div class="d-flex align-items-start mb-4 hover-effect">
+          <div class="rounded-4 bg-gradient-violet text-white p-3 me-3 shadow-sm">
+            <i class="fas fa-graduation-cap fa-lg"></i>
+          </div>
+          <div>
+            <h5 class="fw-semibold text-dark">Former des femmes, partout</h5>
+            <p class="text-muted mb-0">
+              Des bootcamps gratuits, même dans les zones rurales, grâce à des <strong>centres mobiles innovants</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start hover-effect">
+          <div class="rounded-4 bg-gradient-orange text-white p-3 me-3 shadow-sm">
+            <i class="fas fa-hands-helping fa-lg"></i>
+          </div>
+          <div>
+            <h5 class="fw-semibold text-dark">Réseau de Volontaires Nationales Femmes (VNF)</h5>
+            <p class="text-muted mb-0">
+              Des ambassadrices locales formées pour <strong>propager la tech comme un virus positif</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="d-flex align-items-start mb-4 hover-effect">
+          <div class="rounded-4 bg-gradient-pink text-white p-3 me-3 shadow-sm">
+            <i class="fas fa-globe-africa fa-lg"></i>
+          </div>
+          <div>
+            <h5 class="fw-semibold text-dark">Ouvrir des opportunités internationales</h5>
+            <p class="text-muted mb-0">
+              Nos apprenantes accèdent à des <strong>réseaux globaux, stages et emplois à l’étranger</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start hover-effect">
+          <div class="rounded-4 bg-gradient-teal text-white p-3 me-3 shadow-sm">
+            <i class="fas fa-chart-line fa-lg"></i>
+          </div>
+          <div>
+            <h5 class="fw-semibold text-dark">Accélérer la numérisation du Sénégal</h5>
+            <p class="text-muted mb-0">
+              Placer les femmes au cœur de la <strong>transformation technologique nationale</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+  </div>
+</section>
+
+<!-- ===== CSS personnalisé (à ajouter dans ton fichier style.css) ===== -->
+<style>
+  /* Gradients personnalisés */
+  .bg-gradient {
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+  }
+  .bg-gradient-violet { background: #7c3aed; }
+  .bg-gradient-orange { background: #f59e0b; }
+  .bg-gradient-pink { background: #ec4899; }
+  .bg-gradient-teal { background: #10b981; }
+
+  /* Bouton gradient */
+  .btn-primary-gradient {
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    border: none;
+    transition: all 0.3s ease;
+  }
+  .btn-primary-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+  }
+
+  /* Effet hover subtil */
+  .hover-effect:hover {
+    transform: translateX(5px);
+    transition: all 0.3s ease;
+  }
+
+  /* Espacement plus grand */
+  .mb-14 { margin-bottom: 5rem; }
+</style>
+
+  <!-- ===== STATISTIQUES — BANNIÈRE IMMERSIVE & IMPACT VISUEL FORT ===== -->
+<section id="statistiques" class="position-relative py-12 overflow-hidden">
+  <!-- Image de bannière en arrière-plan -->
+  <div class="position-absolute top-0 start-0 w-100 h-100 z-n1">
+    <img src="images/AFA.png" alt="Femmes africaines en atelier tech" class="w-100 h-100 object-fit-cover" style="object-fit: cover; filter: brightness(0.9);">
+  </div>
+
+  <!-- Overlay gradient -->
+  <div class="position-absolute top-0 start-0 w-100 h-100 z-0" 
+       style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.85), rgba(236, 72, 153, 0.7))"></div>
+
+  <!-- Contenu -->
+  <div class="container position-relative z-1 text-white text-center px-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-8">
+        <h2 class="display-4 fw-bold mb-3" data-aos="fade-up">
+          Les chiffres ne mentent pas
+        </h2>
+        <p class="lead opacity-90 mb-8" data-aos="fade-up" data-aos-delay="100">
+          Des réalités dures. Un avenir à construire. Ensemble.
+        </p>
+      </div>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="row g-4 justify-content-center mb-8">
+      <!-- Stat 1 -->
+      <div class="col-lg-3 col-md-6 col-sm-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="bg-white bg-opacity-10 backdrop-blur-sm p-4 rounded-4 shadow-sm hover-lift">
+          <i class="fas fa-code fa-2x d-block mb-3 text-gradient-pink"></i>
+          <div class="display-5 fw-bold mb-1" data-count="8">0</div>
+          <p class="mb-0 small opacity-90">
+            Seulement <strong>8%</strong> des développeurs sont des femmes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stat 2 -->
+      <div class="col-lg-3 col-md-6 col-sm-8" data-aos="fade-up" data-aos-delay="200">
+        <div class="bg-white bg-opacity-10 backdrop-blur-sm p-4 rounded-4 shadow-sm hover-lift">
+          <i class="fas fa-laptop-house fa-2x d-block mb-3 text-gradient-teal"></i>
+          <div class="display-5 fw-bold mb-1" data-count="30">0</div>
+          <p class="mb-0 small opacity-90">
+            Moins de <strong>30%</strong> ont accès à un ordinateur.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stat 3 : 20 000 femmes -->
+      <div class="col-lg-3 col-md-6 col-sm-8" data-aos="fade-up" data-aos-delay="300">
+        <div class="bg-white bg-opacity-10 backdrop-blur-sm p-4 rounded-4 shadow-sm hover-lift">
+          <i class="fas fa-users fa-2x d-block mb-3 text-gradient-violet"></i>
+          <div class="display-5 fw-bold mb-1" data-count="20000" id="stat-women">0</div>
+          <p class="mb-0 small opacity-90">
+            Former <strong>20 000 femmes</strong> d’ici 2027.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stat 4 -->
+      <div class="col-lg-3 col-md-6 col-sm-8" data-aos="fade-up" data-aos-delay="400">
+        <div class="bg-white bg-opacity-10 backdrop-blur-sm p-4 rounded-4 shadow-sm hover-lift">
+          <i class="fas fa-briefcase fa-2x d-block mb-3 text-gradient-blue"></i>
+          <div class="display-5 fw-bold mb-1" data-count="80">0%</div>
+          <p class="mb-0 small opacity-90">
+            <strong>80%</strong> vers emploi ou entrepreneuriat.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Citation -->
+    <blockquote class="fs-5 mb-6" data-aos="fade-up" data-aos-delay="500" style="max-width: 800px; margin: 0 auto; font-style: italic; line-height: 1.7;">
+      <em>Chaque pourcentage cache une histoire. Chaque femme formée change une communauté.</em>
+    </blockquote>
+
+    <!-- Légende -->
+    <p class="text-white-50 small" data-aos="fade-up" data-aos-delay="600">
+      Photo : Simulation de nos futurs ateliers inclusifs
+    </p>
+  </div>
+
+  <!-- Vague décorative en bas -->
+  <div class="position-absolute bottom-0 start-0 w-100 overflow-hidden" style="z-index: 2;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" fill="white" style="transform: scaleY(-1);">
+      <path fill-opacity=".1" d="M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,80C672,64,768,64,864,74.7C960,85,1056,107,1152,106.7C1248,107,1344,85,1392,74.7L1440,64L1440,128L1392,128C1344,128,1248,128,1152,128C1056,128,960,128,864,128C768,128,672,128,576,128C480,128,384,128,288,128C192,128,96,128,48,128L0,128Z"></path>
+    </svg>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const counters = document.querySelectorAll('[data-count]');
+    const speed = 100; // vitesse ajustée pour 20k
+
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-count');
+        let count = +counter.innerText.replace('%', '').replace('k', '').replace(',', '') * (counter.innerText.includes('k') ? 1000 : 1);
+
+        // Si le nombre est >= 10 000, on affiche en "k"
+        const formatValue = (num) => {
+          return num >= 10000 ? (num / 1000).toFixed(1) + 'k' : num;
+        };
+
+        const increment = Math.ceil(target / speed);
+
+        if (count < target) {
+          const newValue = Math.min(count + increment, target);
+          counter.innerText = target === 20000 
+            ? formatValue(newValue) 
+            : (target === 80 ? `${Math.min(Math.floor(newValue), target)}%` : Math.min(newValue, target));
+          setTimeout(updateCount, 15);
+        } else {
+          counter.innerText = target === 20000 ? '20k' : (target === 80 ? '80%' : target);
+        }
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          updateCount();
+        }
+      });
+      observer.observe(counter.parentElement);
+    });
+  });
+</script>
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- ===== NOTRE VISION — Design Cohérent, Élégant et Puissant ===== -->
+<section id="vision" class="py-14 bg-white">
+  <div class="container">
+    
+    <!-- Titre principal -->
+    <div class="text-center mb-10" data-aos="fade-up">
+      <h2 class="display-5 fw-bold text-dark mb-3">Notre Vision, Notre Engagement</h2>
+      <p class="lead text-muted max-w-lg mx-auto">
+        AFATECH ne sera pas une simple initiative. Ce sera un mouvement structuré, ancré dans le réel, porté par des femmes pour des femmes.
+      </p>
+    </div>
+
+    <!-- Objectifs clés — Cartes modernes -->
+    <div class="row g-5 justify-content-center mb-12">
+      <!-- Pilote 2026 -->
+      <div class="col-lg-4 col-md-6 col-sm-10" data-aos="fade-up" data-aos-delay="100">
+        <div class="card border-0 shadow-sm h-100 rounded-4 hover-lift">
+          <div class="p-5 text-center">
+            <div class="rounded-circle bg-gradient-seedling text-white mx-auto mb-4 p-3" style="width: 80px; height: 80px;">
+              <i class="fas fa-seedling fa-lg"></i>
+            </div>
+            <h3 class="h4 fw-bold text-dark mb-3">Pilote 2026</h3>
+            <p class="text-muted mb-0">
+               +1000 femmes formées à Dakar avec mentorat intensif et suivi post-formation.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 régions -->
+      <div class="col-lg-4 col-md-6 col-sm-10" data-aos="fade-up" data-aos-delay="200">
+        <div class="card border-0 shadow-sm h-100 rounded-4 hover-lift">
+          <div class="p-5 text-center">
+            <div class="rounded-circle bg-gradient-road text-white mx-auto mb-4 p-3" style="width: 80px; height: 80px;">
+              <i class="fas fa-road fa-lg"></i>
+            </div>
+            <h3 class="h4 fw-bold text-dark mb-3">7 régions d’ici 2028</h3>
+            <p class="text-muted mb-0">
+              Déploiement progressif avec des centres mobiles dans 7 régions du Sénégal.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Réseau VNF -->
+      <div class="col-lg-4 col-md-6 col-sm-10" data-aos="fade-up" data-aos-delay="300">
+        <div class="card border-0 shadow-sm h-100 rounded-4 hover-lift">
+          <div class="p-5 text-center">
+            <div class="rounded-circle bg-gradient-team text-white mx-auto mb-4 p-3" style="width: 80px; height: 80px;">
+              <i class="fas fa-users-cog fa-lg"></i>
+            </div>
+            <h3 class="h4 fw-bold text-dark mb-3">Réseau VNF en construction</h3>
+            <p class="text-muted mb-0">
+              + 1000 Volontaires Nationales Femmes dès 2026 pour diffuser la tech.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vision + Timeline -->
+    <div class="row align-items-center g-6">
+      <!-- Texte principal -->
+      <div class="col-lg-6" data-aos="fade-right">
+        <h3 class="h2 fw-bold mb-4 text-dark">
+          Nous ne <span class="text-violet">rêvons</span> pas d’un avenir inclusif.  
+          Nous le <span class="text-violet">préparons</span>.
+        </h3>
+        <p class="fs-5 text-secondary mb-3">
+          Chaque détail est pensé : curriculum, accompagnement, accès aux outils, pont vers l’emploi. 
+          <strong>En 2026, nous serons prêtes.</strong>
+        </p>
+        <p class="fs-5 text-secondary mb-4">
+          Une équipe de femmes sénégalaises unies par une conviction : 
+          <strong>le futur numérique de l’Afrique doit être féminin, inclusif et souverain</strong>.
+        </p>
+
+        <!-- Timeline horizontale stylisée -->
+        <ul class="list-unstyled timeline">
+          <li class="d-flex align-items-start mb-4">
+            <span class="badge bg-primary rounded-pill px-3 py-2 me-3 fw-normal" style="min-width: 80px;">2026</span>
+            <span>Finalisation du programme de formation</span>
+          </li>
+          <li class="d-flex align-items-start mb-4">
+            <span class="badge bg-violet rounded-pill px-3 py-2 me-3 fw-normal" style="min-width: 80px;">Déc. 2026</span>
+            <span>Lancement symbolique à Dakar</span>
+          </li>
+          <li class="d-flex align-items-start mb-4">
+            <span class="badge bg-pink rounded-pill px-3 py-2 me-3 fw-normal" style="min-width: 80px;">Avr. 2027</span>
+            <span>1er centre ouvert et opérationnel</span>
+          </li>
+          <li class="d-flex align-items-start">
+            <span class="badge bg-gradient rounded-pill px-3 py-2 me-3 fw-normal" style="min-width: 80px;">Été 2026</span>
+            <span>Premières diplômées placées en emploi ou en création</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Image immersive -->
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="position-relative rounded-4 overflow-hidden shadow-xl">
+          <img src="images/wim.png" alt="Plan de formation AFATECH" class="img-fluid w-100" style="height: 420px; object-fit: cover; border: 6px solid #fff;">
+          
+          <!-- Overlay subtil -->
+          <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(236, 72, 153, 0.08));"></div>
+          
+          <!-- Badge d'année -->
+          <div class="position-absolute top-0 start-0 mt-4 ms-4">
+            <span class="badge px-4 py-2 rounded-pill" style="background: linear-gradient(90deg, #7c3aed, #ec4899); color: white;">
+              <i class="fas fa-calendar-check me-2"></i> 2026
+            </span>
+          </div>
+          
+          <!-- Légende en bas -->
+          <div class="position-absolute bottom-0 start-0 mb-5 ms-5 text-white" style="text-shadow: 0 2px 6px rgba(0,0,0,0.8);">
+            <p class="fw-bold mb-0" style="font-size: 1.1rem;">La tech commence ici.<br><small>Préparation en cours.</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Citation finale — centrée, forte -->
+    <div class="text-center mt-10 px-4" data-aos="fade-up">
+      <blockquote class="fs-4 text-dark fw-medium mb-5" style="max-width: 800px; margin: 0 auto; line-height: 1.7;">
+        <i class="fas fa-quote-left me-3 opacity-30"></i>
+        Nous ne serons pas prêtes <em>quand tout sera parfait</em>.  
+        Nous serons prêtes <strong class="text-violet">quand nous aurons commencé</strong>.
+        <i class="fas fa-quote-right ms-3 opacity-30"></i>
+      </blockquote>
+    </div>
+
+    <!-- Bouton d'action -->
+    <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="200">
+      <a href="#contact" class="btn btn-lg px-6 py-3 rounded-pill shadow-lg" style="background: linear-gradient(90deg, #7c3aed, #ec4899); color: white; font-size: 1.1rem;">
+        <i class="fas fa-envelope me-2"></i> Soutenir la préparation
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CSS PERSONNALISÉ ===== -->
+<style>
+  /* Couleurs principales */
+  .text-violet { color: #7c3aed; }
+
+  /* Gradients pour les icônes */
+  .bg-gradient-seedling {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+  }
+  .bg-gradient-road {
+    background: linear-gradient(135deg, #ec4899, #f472b6);
+  }
+  .bg-gradient-team {
+    background: linear-gradient(135deg, #10b981, #34d399);
+  }
+  .bg-violet {
+    background-color: #7c3aed;
+  }
+  .bg-pink {
+    background-color: #ec4899;
+  }
+  .bg-gradient {
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+  }
+
+  /* Effet hover sur cartes */
+  .hover-lift {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  /* Typographie */
+  .fs-5 { font-size: 1.1rem; }
+  .fs-4 { font-size: 1.25rem; }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .py-14 { padding-top: 4rem; padding-bottom: 4rem; }
+    .timeline li { font-size: 0.95rem; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===== ENGAGEMENT ÉTHIQUE & INCLUSION (version visuelle) ===== -->
+<section id="engagement-inclusion" class="bg-light">
+  <div class="container">
+    <div class="section-title-container mb-5 text-center" data-aos="fade-up">
+      <h2 class="section-title">Engagement Éthique & Inclusion</h2>
+    </div>
+    <div class="lead-container mb-6 text-center" data-aos="fade-up" data-aos-delay="100">
+      <p class="lead text-muted">Pas d’excellence sans justice. Pas de tech sans inclusion.</p>
+    </div>
+
+    <!-- Grille alternée : Texte / Image -->
+    <div class="row g-6 align-items-center mb-8">
+      <!-- 1. Accessibilité -->
+      <div class="col-lg-6 order-1 order-lg-1" data-aos="fade-right">
+        <div class="d-flex align-items-start mb-4">
+          <div class="icon-circle me-4 flex-shrink-0" style="background: #7c3aed; width: 60px; height: 60px;" data-bs-toggle="tooltip" title="Accessibilité">
+            <i class="fas fa-universal-access"></i>
+          </div>
+          <div>
+            <h4 class="fw-bold mb-2 text-dark">Accessibilité pour toutes</h4>
+            <p class="text-muted mb-0">
+              Nous adaptons nos formations aux femmes en situation de handicap motrice, visuelle ou auditive. 
+              <strong>Claviers adaptés, interfaces vocales, supports braille</strong> — rien n’est laissé au hasard.
+            </p>
+          </div>
+        </div>
+        <div class="d-flex align-items-start mt-3">
+          <span class="badge bg-violet px-3 py-2 rounded-pill me-3">♿</span>
+          <small class="text-muted">Centres accessibles en fauteuil roulant</small>
+        </div>
+        <div class="d-flex align-items-start mt-2">
+          <span class="badge bg-pink px-3 py-2 rounded-pill me-3">🎧</span>
+          <small class="text-muted">Cours audio disponibles</small>
+        </div>
+      </div>
+
+      <div class="col-lg-6 order-2 order-lg-2 text-center" data-aos="fade-left">
+        <div class="position-relative rounded-4 overflow-hidden shadow-lg" style="max-width: 400px; margin: 0 auto;">
+          <img src="images/handi.png" alt="Femme en fauteuil utilisant un ordinateur" class="img-fluid hover-scale" style="border-radius: 1.5rem;">
+          <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.1));"></div>
+          <div class="position-absolute bottom-0 start-0 text-white p-3 w-100" style="background: rgba(0,0,0,0.5); border-radius: 0 0 1.5rem 1.5rem;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Langues -->
+    <div class="row g-6 align-items-center mb-8 flex-lg-row-reverse">
+      <div class="col-lg-6 order-1" data-aos="fade-left">
+        <div class="d-flex align-items-start mb-4">
+          <div class="icon-circle me-4 flex-shrink-0" style="background: #ec4899; width: 60px; height: 60px;" data-bs-toggle="tooltip" title="Langues">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div>
+            <h4 class="fw-bold mb-2 text-dark">Formations multilingues</h4>
+            <p class="text-muted mb-0">
+              Parler tech en français, c’est bien. Le comprendre en <strong>wolof, pulaar, sérère ou mandinka</strong>, c’est encore mieux. 
+              Nos mentor.e.s sont bilingues, et nos supports sont traduits.
+            </p>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <span class="badge bg-gradient px-3 py-2">🇫🇷 Français</span>
+          <span class="badge bg-violet px-3 py-2">🇸🇳 Wolof</span>
+          <span class="badge bg-pink px-3 py-2">🇵🇸 Pulaar</span>
+          <span class="badge bg-primary px-3 py-2">🇸🇳 Sérère</span>
+        </div>
+      </div>
+
+      <div class="col-lg-6 order-2 text-center" data-aos="fade-right">
+        <div class="position-relative rounded-4 overflow-hidden shadow-lg" style="max-width: 400px; margin: 0 auto;">
+          <img src="images/main.png" alt="Femmes discutant en groupe" class="img-fluid hover-scale" style="border-radius: 1.5rem;">
+          <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(124, 58, 237, 0.1));"></div>
+          <div class="position-absolute top-0 start-0 mt-3 ms-3">
+            <span class="badge bg-white text-dark px-3 py-2 rounded-pill shadow-sm">
+              <i class="fas fa-comments me-1"></i> Langues locales
+            </span>
+          </div>
+          <div class="position-absolute bottom-0 start-0 text-white p-3 w-100" style="background: rgba(0,0,0,0.5); border-radius: 0 0 1.5rem 1.5rem;">
+            <small><i class="fas fa-image me-1"></i> Atelier bilingue : tech + langue maternelle</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Éthique des données -->
+    <div class="row g-6 align-items-center mb-8">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="d-flex align-items-start mb-4">
+          <div class="icon-circle me-4 flex-shrink-0" style="background: #10b981; width: 60px; height: 60px;" data-bs-toggle="tooltip" title="Protection des données">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div>
+            <h4 class="fw-bold mb-2 text-dark">Éthique des données</h4>
+            <p class="text-muted mb-0">
+              Vos données vous appartiennent. Nous ne les vendons, ni ne les exploitons. 
+              <strong>Chiffrement, anonymisation, consentement explicite</strong> — notre politique est claire.
+            </p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center mt-3 text-success">
+          <i class="fas fa-lock me-2"></i>
+          <small><strong>Données protégées</strong> – Hébergement local sécurisé</small>
+        </div>
+        <div class="d-flex align-items-center mt-2 text-info">
+          <i class="fas fa-user-shield me-2"></i>
+          <small><strong>Consentement éclairé</strong> – Chaque apprenante choisit</small>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-center" data-aos="fade-left">
+        <div class="position-relative rounded-4 overflow-hidden shadow-lg" style="max-width: 400px; margin: 0 auto;">
+          <img src="images/week.png" alt="Sécurité numérique" class="img-fluid hover-scale" style="border-radius: 1.5rem;">
+          <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.1));"></div>
+          <div class="position-absolute top-0 end-0 mt-3 me-3">
+            <span class="badge bg-success px-3 py-2 rounded-pill shadow-sm">
+              <i class="fas fa-check me-1"></i> Sécurité
+            </span>
+          </div>
+          <div class="position-absolute bottom-0 start-0 text-white p-3 w-100" style="background: rgba(0,0,0,0.5); border-radius: 0 0 1.5rem 1.5rem;">
+            <small><i class="fas fa-image me-1"></i> Formation à la cybersécurité incluse</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Encadré fort - Engagement global -->
+    <div class="text-center mt-6" data-aos="fade-up">
+      <div class="quote bg-white p-5 shadow-sm rounded-4" style="border-left: 5px solid var(--afatech-violet);">
+        <i class="fas fa-quote-left me-3 opacity-50"></i>
+        <strong style="color: var(--afatech-violet); font-size: 1.3em;">Nous ne construisons pas un centre de formation.</strong><br>
+        Nous construisons un <strong>espace où chaque femme se sent en sécurité, respectée, et capable</strong> —<br>
+        même si le monde lui a dit le contraire.
+        <i class="fas fa-quote-right ms-3 opacity-50"></i>
+      </div>
+    </div>
+
+    <!-- CTA vers partenariat ou don -->
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="200">
+      <a href="#contact" class="btn btn-afatech px-5 py-3 fs-5 rounded-pill shadow-sm">
+        <i class="fas fa-hand-holding-heart me-2"></i> Soutenir notre engagement
+      </a>
+    </div>
+  </div>
+
+  <style>
+    .icon-circle i {
+  transition: transform 0.3s ease;
+}
+
+.icon-circle:hover i {
+  transform: scale(1.15) rotate(5deg);
+}
+  </style>
+
+  
+</section>
+
+
+<!-- ===== L'ÉCOLE INVISIBLE ===== -->
+<section id="ecole-invisible" class="bg-white">
+  <div class="container">
+    <div class="section-title-container mb-5 text-center" data-aos="fade-up">
+      <h2 class="section-title">L’École Invisible</h2>
+    </div>
+    <div class="lead-container mb-6 text-center" data-aos="fade-up" data-aos-delay="100">
+      <p class="lead text-muted">Elle n’était pas censée réussir. Elle l’a fait.</p>
+    </div>
+
+    <!-- Chronologie narrative -->
+    <div class="row g-6 align-items-center mb-8">
+      <!-- Avant : exclusion -->
+      <div class="col-lg-6" data-aos="fade-right">
+        <h3 class="text-dark fw-bold mb-3">Aïcha, 19 ans – Saint-Louis</h3>
+        <p class="text-muted fs-5">
+          Elle a quitté l’école à 15 ans. Aujourd’hui, elle vend des beignets au bord du fleuve. 
+          Son seul accès à internet ? Le téléphone de son frère, quand il le laisse traîner.
+        </p>
+        <p class="text-muted">
+          <i class="fas fa-wifi-slash text-danger me-2"></i> Pas de connexion stable<br>
+          <i class="fas fa-laptop text-secondary me-2"></i> Jamais touché un ordinateur<br>
+          <i class="fas fa-graduation-cap text-secondary me-2"></i> "La tech, c’est pas pour nous"
+        </p>
+      </div>
+      <div class="col-lg-6 text-center" data-aos="fade-left">
+        <img src="images/beignet.png" alt="Jeune femme en situation de précarité" class="img-fluid rounded-4 shadow" style="max-height: 320px; object-fit: cover;">
+        <div class="text-muted small mt-2">Photo : Une réalité trop commune</div>
+      </div>
+    </div>
+
+    <!-- Flèche narrative -->
+    <div class="text-center mb-8">
+      <i class="fas fa-arrow-down fa-2x text-violet" style="color: var(--afatech-violet); opacity: 0.6;"></i>
+    </div>
+
+    <!-- Pendant : transformation -->
+    <div class="row g-6 align-items-center mb-8">
+      <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right">
+        <div class="p-5 bg-gradient text-dark rounded-4 shadow-lg" style="background: var(--afatech-gradient);">
+          <h3 class="fw-bold mb-4">3 mois plus tard</h3>
+          <p class="mb-4 opacity-90">
+            Aïcha entre dans un centre AFATECH. Première fois qu’elle allume un ordinateur. 
+            Elle apprend le <strong>HTML, CSS, JavaScript</strong>. Elle découvre <strong>l’intelligence artificielle</strong>.
+          </p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="fas fa-check-circle me-2"></i> Formation gratuite, horaires flexibles</li>
+            <li class="mb-2"><i class="fas fa-check-circle me-2"></i> Mentorat par une femme ingénieure</li>
+            <li class="mb-2"><i class="fas fa-check-circle me-2"></i> Accès à un ordinateur et à internet</li>
+            <li><i class="fas fa-check-circle me-2"></i> Groupe d’entraide entre apprenantes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6 order-1 order-lg-2 text-center" data-aos="fade-left">
+        <div class="position-relative rounded-4 overflow-hidden shadow-lg" style="max-width: 480px; margin: 0 auto;">
+          <img src="images/dev.png" alt="Femme apprenant à coder" class="img-fluid hover-scale">
+          <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(236, 72, 153, 0.2));"></div>
+          <div class="position-absolute bottom-0 start-0 text-white p-3 w-100" style="text-shadow: 0 2px 6px rgba(0,0,0,0.8);">
+            <small><i class="fas fa-code me-1"></i> Premier site web : "Les Saveurs de Saint-Louis"</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flèche narrative -->
+    <div class="text-center mb-8">
+      <i class="fas fa-arrow-down fa-2x text-pink" style="color: var(--afatech-pink); opacity: 0.6;"></i>
+    </div>
+
+    <!-- Après : réussite -->
+    <div class="row g-6 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h3 class="text-dark fw-bold mb-3">Aujourd’hui – Aïcha, Développeuse Frontend</h3>
+        <p class="text-muted fs-5">
+          Elle travaille à distance pour une startup de Dakar. Elle a lancé un site pour les petites commerçantes de sa ville. 
+          Et elle forme deux jeunes filles chaque week-end.
+        </p>
+        <div class="d-flex align-items-center gap-3 mt-4">
+          <span class="badge bg-violet px-3 py-2"><i class="fab fa-html5 me-1"></i> HTML</span>
+          <span class="badge bg-pink px-3 py-2"><i class="fab fa-js me-1"></i> JavaScript</span>
+          <span class="badge bg-primary px-3 py-2"><i class="fas fa-database me-1"></i> Firebase</span>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center" data-aos="fade-left">
+        <img src="images/aicha.png" alt="Femme développeuse fière" class="img-fluid rounded-4 shadow" style="max-height: 320px; object-fit: cover;">
+        <div class="text-muted small mt-2">Photo : Ce que devient une femme formée</div>
+      </div>
+    </div>
+
+    <!-- Citation finale -->
+    <div class="text-center mt-6 quote" data-aos="fade-up">
+      <i class="fas fa-quote-left me-3 opacity-50"></i>
+      <strong style="color: var(--afatech-violet);">L’école invisible</strong>, ce n’est pas celle qu’on ne voit pas.  
+      C’est celle qui <strong>rend visible celles qu’on n’avait jamais vues</strong>.
+      <i class="fas fa-quote-right ms-3 opacity-50"></i>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="200">
+      <a href="#contact" class="btn btn-afatech px-5 py-3 fs-5 rounded-pill shadow-sm">
+        <i class="fas fa-school me-2"></i> Créer une école invisible
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<!-- ===== LE CODE INVISIBLE (Version Visuelle Ultra) ===== -->
+<section id="code-invisible" class="position-relative bg-dark text-white overflow-hidden" style="background: #0f0f1f;">
+  <!-- Fond animé subtil -->
+  <div class="position-absolute w-100 h-100" style="background: radial-gradient(circle at 30% 70%, rgba(124, 58, 237, 0.15), transparent 40%), radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1), transparent 40%); background-size: cover; z-index: 0;"></div>
+  <div class="position-relative z-1" style="z-index: 1;">
+
+    <div class="container py-6">
+      <div class="section-title-container mb-5 text-center" data-aos="fade-up">
+        <h2 class="section-title text-white">Le Code Invisible</h2>
+      </div>
+      <div class="lead-container mb-6 text-center" data-aos="fade-up" data-aos-delay="100">
+        <p class="lead text-white-50">
+          Ce n’est pas du code comme les autres.  
+          C’est celui que les femmes africaines écrivent pour se libérer.
+        </p>
+      </div>
+
+      <!-- 1. Oralité → Données -->
+      <div class="row g-6 align-items-center mb-8 position-relative">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="p-4 bg-gradient rounded-4 shadow-lg border border-1 border-violet-20" style="background: var(--afatech-gradient); position: relative; overflow: hidden;">
+            <!-- Effet de particules légères -->
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"rgba(255,255,255,0.1)\"/></svg>'); opacity: 0.1;"></div>
+            <pre class="text-white mb-0" style="font-size: 0.95rem; line-height: 1.7; z-index: 1; position: relative;"><code>// Transformer l'oralité en données vivantes
+function sauverMemoire(grandmere) {
+  const recits = transcrire(grandmere.paroles);
+  const langues = ['wolof', 'pulaar', 'sérère'];
+  const format = 'audio + texte + geste';
+
+  return stockerDans({ 
+    serveur: 'Dakar', 
+    acces: 'public', 
+    licence: 'libre' 
+  });
+}
+
+// Résultat : une grand-mère devient une base de données vivante.
+sauverMemoire(Aminata) → 1234 récits numérisés.</code></pre>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <h3 class="fw-bold mb-3">Quand la parole devient code</h3>
+          <p class="text-white-75 fs-5">
+            Nos aïeules n’ont pas écrit l’Histoire.  
+            Nous écrivons maintenant un code qui <strong>préserve leurs voix</strong>, leurs contes, leurs savoirs.
+          </p>
+          <div class="d-flex align-items-center mt-3">
+            <i class="fas fa-microphone-alt text-pink me-2"></i>
+            <small class="text-white-60">Audio inclusif • Langues locales • Accès libre</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lien visuel entre sections : fil lumineux -->
+      <div class="text-center mb-8 position-relative">
+        <div class="d-flex justify-content-center align-items-center gap-3">
+          <div class="bg-violet rounded-circle" style="width: 12px; height: 12px; animation: pulse 2s infinite;"></div>
+          <div class="bg-pink rounded-circle" style="width: 10px; height: 10px; animation: pulse 2.5s infinite;"></div>
+          <div class="bg-primary rounded-circle" style="width: 8px; height: 8px; animation: pulse 3s infinite;"></div>
+        </div>
+      </div>
+
+      <!-- 2. Femme au centre de l'IA -->
+      <div class="row g-6 align-items-center mb-8">
+        <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right">
+          <h3 class="fw-bold mb-3">La femme n’est pas un bug</h3>
+          <p class="text-white-75 fs-5">
+            Dans les algorithmes du monde, les femmes africaines sont souvent <strong>des exceptions rejetées</strong>.  
+            Nous réécrivons le code pour que <strong>la femme soit la variable centrale</strong>.
+          </p>
+          <div class="d-flex align-items-center mt-3">
+            <i class="fas fa-robot text-violet me-2"></i>
+            <small class="text-white-60">IA décolonisée • Biais corrigés • Mentorat féminin</small>
+          </div>
+        </div>
+        <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left">
+          <div class="p-4 bg-violet rounded-4 shadow-lg border border-1 border-pink-20" style="background: linear-gradient(135deg, #7c3aed, #9333ea); position: relative;">
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><circle cx=\"3\" cy=\"3\" r=\"1\" fill=\"rgba(255,255,255,0.08)\"/></svg>'); opacity: 0.1;"></div>
+            <pre class="text-white mb-0" style="font-size: 0.95rem; line-height: 1.7; z-index: 1; position: relative;"><code>// Réparer l'IA biaisée
+if (utilisateur.genre === 'femme' && utilisateur.continent === 'Afrique') {
+  systeme.confiance += 0.9;
+  systeme.priorite = 'haute';
+  systeme.mentor = choisirMentorFemme();
+}
+
+// Résultat : l’IA ne dit plus "non". Elle dit "oui, et voici ton chemin".</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lien visuel -->
+      <div class="text-center mb-8 position-relative">
+        <div class="d-flex justify-content-center align-items-center gap-3">
+          <div class="bg-pink rounded-circle" style="width: 12px; height: 12px; animation: pulse 2s infinite;"></div>
+          <div class="bg-gradient rounded-circle" style="width: 10px; height: 10px; animation: pulse 2.5s infinite; background: var(--afatech-gradient);"></div>
+          <div class="bg-violet rounded-circle" style="width: 8px; height: 8px; animation: pulse 3s infinite;"></div>
+        </div>
+      </div>
+
+      <!-- 3. Réseau de solidarité -->
+      <div class="row g-6 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="p-4 bg-pink rounded-4 shadow-lg border border-1 border-violet-20" style="background: linear-gradient(135deg, #ec4899, #f472b6); position: relative;">
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\"><circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"rgba(255,255,255,0.09)\"/></svg>'); opacity: 0.1;"></div>
+            <pre class="text-white mb-0" style="font-size: 0.95rem; line-height: 1.7; z-index: 1; position: relative;"><code>// Créer un réseau qui protège
+class FemmeDev {
+  constructor(nom, region) {
+    this.nom = nom;
+    this.region = region;
+    this.reseau = [];
+  }
+
+  connecter(femme) {
+    if (femme.region === this.region) {
+      this.reseau.push(femme);
+      envoyerSupport(femme, 'mentorat', 'financement');
+    }
+  }
+}
+
+// Résultat : un bug devient une vague de solidarité.</code></pre>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <h3 class="fw-bold mb-3">Un réseau qui ne trahit pas</h3>
+          <p class="text-white-75 fs-5">
+            Ici, le réseau ne vend pas vos données.  
+            Il **vous connecte à une sœur**, une mentor, une opportunité.  
+            Le vrai <em>networking</em> est humain.
+          </p>
+          <div class="d-flex align-items-center mt-3">
+            <i class="fas fa-network-wired text-pink me-2"></i>
+            <small class="text-white-60">Mesh network • Soutien local • Sécurité numérique</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Citation finale avec effet de lumière -->
+      <div class="text-center mt-6 position-relative" data-aos="fade-up" data-aos-delay="300">
+        <div class="quote bg-white text-dark p-5 rounded-4 shadow-lg" style="border-left: 6px solid var(--afatech-violet); max-width: 800px; margin: 0 auto; position: relative; z-index: 2;">
+          <i class="fas fa-quote-left me-3 opacity-50"></i>
+          <strong style="color: var(--afatech-violet); font-size: 1.2em;">Le code que nous écrivons</strong><br>
+          n’a pas seulement pour but de <strong>fonctionner</strong>.<br>
+          Il a pour but de <strong>libérer</strong>.<br>
+          Pas de reproduire le monde.  
+          De <strong>le refaire</strong>.
+          <i class="fas fa-quote-right ms-3 opacity-50"></i>
+        </div>
+        <!-- Rayon de lumière -->
+        <div class="position-absolute w-100 h-50" style="background: linear-gradient(to top, rgba(124, 58, 237, 0.1), transparent); bottom: 0; left: 0; pointer-events: none;"></div>
+      </div>
+
+      <!-- CTA final -->
+      <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+        <a href="#contact" class="btn btn-afatech px-5 py-3 fs-5 rounded-pill shadow-lg d-inline-flex align-items-center gap-2">
+          <i class="fas fa-code"></i> Écrire le prochain bloc de code
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANIMATIONS CSS ===== -->
+<style>
+  /* Animation de pulsation pour les points de connexion */
+  @keyframes pulse {
+    0% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0.6; transform: scale(1); }
+  }
+
+  /* Effet de survol subtil sur les blocs de code */
+  .bg-gradient:hover,
+  .bg-violet:hover,
+  .bg-pink:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  /* Bordures translucides */
+  .border-violet-20 {
+    border-color: rgba(124, 58, 237, 0.2) !important;
+  }
+  .border-pink-20 {
+    border-color: rgba(236, 72, 153, 0.2) !important;
+  }
+
+  /* Pré-formaté sans surlignage bleu */
+  pre {
+    margin: 0;
+    background: transparent;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  }
+
+  code {
+    color: #e2e8f0;
+  }
+
+  /* Syntaxe colorée (optionnel - pour une version avancée) */
+  code .comment { color: #8b949e; }
+  code .function { color: #d2a8ff; }
+  code .keyword { color: #ff7b72; }
+  code .string { color: #a5d6ff; }
+  code .variable { color: #ffa657; }
+</style>
+
+<!-- Police optionnelle pour encore plus de style (à ajouter dans <head>) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ===== LE RÉSEAU QUE NOUS CONSTRUISONS (Version Finale - Cercle Visible & Lisible) ===== -->
+<section id="reseau" class="bg-white py-7">
+  <div class="container">
+    <!-- Titre -->
+    <div class="text-center mb-6" data-aos="fade-up">
+      <h2 class="fw-bold" style="
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 3.4rem);
+        background: var(--afatech-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.2;
+      ">Le Réseau que Nous Construisons</h2>
+      <p class="lead text-muted mt-3" style="max-width: 700px; margin: 0 auto;">
+        Une femme formée devient un point de départ.  
+        Et de ce point naît un réseau vivant.
+      </p>
+    </div>
+
+    <!-- Diagramme central -->
+    <div class="position-relative" style="max-width: 800px; margin: 0 auto; height: 500px;" data-aos="fade-up" data-aos-delay="100">
+      
+      <!-- Fond radial subtil -->
+      <div class="position-absolute top-50 start-50 translate-middle" style="
+        width: 600px;
+        height: 600px;
+        background: conic-gradient(from 0deg, 
+          rgba(124, 58, 237, 0.06) 0deg, 
+          transparent 30deg,
+          rgba(124, 58, 237, 0.06) 30deg,
+          transparent 60deg,
+          rgba(124, 58, 237, 0.06) 60deg,
+          transparent 90deg,
+          rgba(124, 58, 237, 0.06) 90deg,
+          transparent 120deg,
+          rgba(124, 58, 237, 0.06) 120deg,
+          transparent 150deg,
+          rgba(124, 58, 237, 0.06) 150deg,
+          transparent 180deg,
+          rgba(124, 58, 237, 0.06) 180deg,
+          transparent 210deg,
+          rgba(124, 58, 237, 0.06) 210deg,
+          transparent 240deg,
+          rgba(124, 58, 237, 0.06) 240deg,
+          transparent 270deg,
+          rgba(124, 58, 237, 0.06) 270deg,
+          transparent 300deg,
+          rgba(124, 58, 237, 0.06) 300deg,
+          transparent 330deg,
+          rgba(124, 58, 237, 0.06) 330deg,
+          transparent 360deg);
+        border-radius: 50%;
+        z-index: 0;
+      "></div>
+
+      <!-- Cercle concentrique (visuel) -->
+      <div class="position-absolute top-50 start-50 translate-middle" style="
+        width: 300px;
+        height: 300px;
+        border: 2px dashed rgba(124, 58, 237, 0.3);
+        border-radius: 50%;
+        z-index: 1;
+        opacity: 0.5;
+      "></div>
+
+      <!-- ✅ CŒUR DU RÉSEAU – CORRIGÉ & TRÈS VISIBLE -->
+      <div class="rounded-circle position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center justify-content-center text-dark" style="
+        width: 140px; 
+        height: 140px; 
+        z-index: 10;
+        background: white;
+        font-weight: 700;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(124, 58, 237, 0.4);
+        border: 6px solid transparent;
+        border-image: var(--afatech-gradient);
+        border-image-slice: 1;
+        padding: 1rem;
+      ">
+        <i class="fas fa-user-graduate mb-2" style="font-size: 2.3rem; color: #7c3aed;"></i>
+        <span style="font-size: 0.95rem; color: #111;">Formation</span>
+      </div>
+
+      <!-- Nœuds satellites avec lignes SVG -->
+      <!-- 1. Startup -->
+      <div class="position-absolute" style="left: 50%; top: 10%; transform: translateX(-50%);">
+        <div class="bg-violet rounded-circle shadow d-flex align-items-center justify-content-center text-white" style="
+          width: 80px; 
+          height: 80px;
+          border: 3px solid white;
+          box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        ">
+          <i class="fas fa-rocket" style="font-size: 1.4rem;"></i>
+        </div>
+        <svg class="position-absolute w-100 h-100 top-0 start-0" style="z-index: -1; pointer-events: none;" viewBox="0 0 400 500">
+          <line x1="200" y1="250" x2="200" y2="60" stroke="url(#gradient-line)" stroke-width="2" stroke-dasharray="4,4" />
+        </svg>
+      </div>
+
+      <!-- 2. Mentorat -->
+      <div class="position-absolute" style="right: 12%; top: 30%; transform: translateY(-50%);">
+        <div class="bg-pink rounded-circle shadow d-flex align-items-center justify-content-center text-white" style="
+          width: 80px; 
+          height: 80px;
+          border: 3px solid white;
+          box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        ">
+          <i class="fas fa-users" style="font-size: 1.4rem;"></i>
+        </div>
+        <svg class="position-absolute w-100 h-100 top-0 start-0" style="z-index: -1; pointer-events: none;" viewBox="0 0 400 500">
+          <line x1="200" y1="250" x2="350" y2="130" stroke="url(#gradient-line)" stroke-width="2" stroke-dasharray="4,4" />
+        </svg>
+      </div>
+
+      <!-- 3. Emploi -->
+      <div class="position-absolute" style="right: 15%; bottom: 25%; transform: translateY(50%);">
+        <div class="bg-warning rounded-circle shadow d-flex align-items-center justify-content-center text-dark" style="
+          width: 80px; 
+          height: 80px;
+          border: 3px solid white;
+          box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        ">
+          <i class="fas fa-briefcase" style="font-size: 1.4rem;"></i>
+        </div>
+        <svg class="position-absolute w-100 h-100 top-0 start-0" style="z-index: -1; pointer-events: none;" viewBox="0 0 400 500">
+          <line x1="200" y1="250" x2="340" y2="370" stroke="url(#gradient-line)" stroke-width="2" stroke-dasharray="4,4" />
+        </svg>
+      </div>
+
+      <!-- 4. Formation relayée -->
+      <div class="position-absolute" style="left: 50%; bottom: 10%; transform: translateX(-50%);">
+        <div class="bg-success rounded-circle shadow d-flex align-items-center justify-content-center text-white" style="
+          width: 80px; 
+          height: 80px;
+          border: 3px solid white;
+          box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        ">
+          <i class="fas fa-school" style="font-size: 1.4rem;"></i>
+        </div>
+        <svg class="position-absolute w-100 h-100 top-0 start-0" style="z-index: -1; pointer-events: none;" viewBox="0 0 400 500">
+          <line x1="200" y1="250" x2="200" y2="450" stroke="url(#gradient-line)" stroke-width="2" stroke-dasharray="4,4" />
+        </svg>
+      </div>
+
+      <!-- 5. Réseau VNF -->
+      <div class="position-absolute" style="left: 12%; top: 35%; transform: translateY(-50%);">
+        <div class="bg-primary rounded-circle shadow d-flex align-items-center justify-content-center text-white" style="
+          width: 80px; 
+          height: 80px;
+          border: 3px solid white;
+          box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        ">
+          <i class="fas fa-globe-africa" style="font-size: 1.4rem;"></i>
+        </div>
+        <svg class="position-absolute w-100 h-100 top-0 start-0" style="z-index: -1; pointer-events: none;" viewBox="0 0 400 500">
+          <line x1="200" y1="250" x2="60" y2="130" stroke="url(#gradient-line)" stroke-width="2" stroke-dasharray="4,4" />
+        </svg>
+      </div>
+
+      <!-- Dégradé pour les lignes SVG -->
+      <svg width="0" height="0" class="position-absolute">
+        <defs>
+          <linearGradient id="gradient-line" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:rgba(124, 58, 237, 0.7)" />
+            <stop offset="100%" style="stop-color:rgba(236, 72, 153, 0.7)" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Flux narratif -->
+    <div class="row justify-content-center mt-5" data-aos="fade-up" data-aos-delay="200">
+      <div class="col-lg-8">
+        <div class="p-4 bg-light rounded-4 border" style="border-color: rgba(124, 58, 237, 0.15) !important;">
+          <div class="d-flex flex-wrap justify-content-center gap-3 text-center fs-6">
+            <span class="d-flex align-items-center text-muted">
+              <i class="fas fa-user-graduate me-2 text-violet"></i> Formation
+            </span>
+            <span class="text-muted fw-bold">→</span>
+            <span class="d-flex align-items-center text-muted">
+              <i class="fas fa-rocket me-2 text-pink"></i> Startup
+            </span>
+            <span class="text-muted fw-bold">→</span>
+            <span class="d-flex align-items-center text-muted">
+              <i class="fas fa-users me-2 text-warning"></i> Mentorat
+            </span>
+            <span class="text-muted fw-bold">→</span>
+            <span class="d-flex align-items-center text-muted">
+              <i class="fas fa-briefcase me-2 text-success"></i> Emploi
+            </span>
+            <span class="text-muted fw-bold">→</span>
+            <span class="d-flex align-items-center text-muted">
+              <i class="fas fa-school me-2 text-primary"></i> Relais
+            </span>
+            <span class="text-muted fw-bold">→</span>
+            <span class="d-flex align-items-center text-muted">
+              <i class="fas fa-globe-africa me-2 text-info"></i> Réseau
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Citation finale -->
+    <div class="text-center mt-6 quote bg-white p-5 rounded-4 shadow-sm" style="border-left: 6px solid var(--afatech-violet); max-width: 800px; margin: 0 auto;" data-aos="fade-up" data-aos-delay="300">
+      <i class="fas fa-quote-left me-3 opacity-50"></i>
+      Une femme formée ne devient pas seulement développeuse.  
+      Elle devient <strong>un point de départ</strong>.
+      <i class="fas fa-quote-right ms-3 opacity-50"></i>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+      <a href="#contact" class="btn btn-afatech px-5 py-3 fs-5 rounded-pill shadow-sm">
+        <i class="fas fa-sitemap me-2"></i> Devenir un maillon
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Animation du cœur -->
+<style>
+  @keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+  }
+
+  /* Effet de survol sur les nœuds */
+  .position-absolute > div[style*="rounded-circle"]:hover {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+  }
+</style>
+
+
+
+<!-- ===== CE N'EST PAS LA FIN. C'EST LE DÉBUT. (Version Visuelle Épique) ===== -->
+<section id="debut" class="bg-dark text-white position-relative overflow-hidden" style="background: #0a0a1a; min-height: 100vh; display: flex; align-items: center; isolation: isolate;">
+  <!-- Fond étoilé subtil avec pulsation cosmique -->
+  <div class="position-absolute w-100 h-100" style="background: 
+    radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.12) 0%, transparent 45%);
+    z-index: 0;
+    pointer-events: none;
+    animation: pulse-bg 18s ease-in-out infinite alternate;
+  "></div>
+
+  <!-- Particules animées (effet de poussière d'étoiles) -->
+  <div id="particles" class="position-absolute w-100 h-100" style="z-index: 1; pointer-events: none;"></div>
+
+  <!-- Vague décorative animée (SVG en bas) -->
+  <svg class="position-absolute bottom-0 start-0 w-100" viewBox="0 0 1440 320" preserveAspectRatio="none" style="z-index: 2; opacity: 0.1;">
+    <path fill="url(#wave-gradient)" d="M0,160L48,176C96,192,192,224,288,218.7C384,213,480,171,576,154.7C672,139,768,149,864,170.7C960,192,1056,224,1152,229.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    <defs>
+      <linearGradient id="wave-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(139, 92, 246, 0.4)" />
+        <stop offset="100%" stop-color="rgba(244, 114, 182, 0.4)" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Lueur centrale douce (centre de la section) -->
+  <div class="position-absolute w-100 h-100" style="
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+    z-index: 1;
+    pointer-events: none;
+    animation: glow-pulse 10s ease-in-out infinite alternate;
+  "></div>
+
+  <!-- Contenu central -->
+  <div class="container position-relative z-3 py-6 text-center" style="max-width: 1000px;">
+    <!-- Titre avec effet de frappe et gradient vivant -->
+    <h2 class="fw-bold mb-5" style="
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      height: 150px;
+    ">
+      Ce N’est Pas la Fin.<br>
+      <span id="typed-title" style="
+        background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800;
+        opacity: 0;
+        display: block;
+        min-height: 1.3em;
+        font-size: 1.05em;
+      "></span>
+    </h2>
+
+    <!-- Texte principal -->
+    <p class="lead text-white-75 mb-5" style="max-width: 800px; margin: 0 auto; font-size: 1.25rem; line-height: 1.7;" data-aos="fade-up" data-aos-delay="200">
+      Vous avez lu une page.  
+      Mais derrière chaque mot, il y a une femme qui n’a pas encore touché un ordinateur.  
+      Une jeune fille qui ne croit pas pouvoir exister dans le monde tech.  
+      Un village où personne n’a jamais entendu parler de cybersécurité.
+    </p>
+
+    <p class="text-white-75 mb-6" style="max-width: 700px; margin: 0 auto; font-size: 1.15rem;" data-aos="fade-up" data-aos-delay="300">
+      <strong>AFATECH n’est pas une histoire terminée.</strong><br>
+      C’est une invitation.  
+      À former. À relayer. À soutenir. À croire.
+    </p>
+
+    <!-- Citation centrale avec effet de profondeur et lumière -->
+    <div class="quote position-relative bg-transparent text-white p-5 mb-6" style="
+      max-width: 850px;
+      margin: 0 auto;
+      font-size: 1.4rem;
+      line-height: 1.7;
+      font-weight: 500;
+      font-family: 'Playfair Display', serif;
+      position: relative;
+    " data-aos="fade-up" data-aos-delay="400">
+      <i class="fas fa-quote-left me-3 opacity-30" style="font-size: 1.8rem;"></i>
+      <span style="
+        background: linear-gradient(135deg, #c084fc, #f472b6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 700;
+      ">Nous ne <strong>attendons</strong> pas que le monde change.</strong><br>
+      Nous <strong>commençons</strong> à le changer,</span><br>
+      une femme, une connexion, une ligne de code à la fois.
+      <i class="fas fa-quote-right ms-3 opacity-30" style="font-size: 1.8rem;"></i>
+
+      <!-- Halo de lumière dorée -->
+      <div style="
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 300px; height: 300px;
+        background: radial-gradient(circle, rgba(245, 159, 255, 0.15), transparent 70%);
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        pointer-events: none;
+        filter: blur(2px);
+      "></div>
+    </div>
+
+    <!-- Boutons d'action avec micro-interactions -->
+    <div class="d-flex flex-wrap justify-content-center gap-4 mb-6" data-aos="fade-up" data-aos-delay="500">
+      <a href="#contact" class="btn px-6 py-3 fs-5 rounded-pill shadow-lg d-flex align-items-center hover-scale text-white" style="
+        background: linear-gradient(135deg, #7c3aed, #c026d3);
+        border: none;
+        min-width: 240px;
+        box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+        transition: all 0.3s ease;
+      ">
+        <i class="fas fa-graduation-cap me-3"></i> Former une femme
+      </a>
+      <a href="#contact" class="btn btn-outline-light px-6 py-3 fs-5 rounded-pill d-flex align-items-center hover-scale" style="
+        border: 2px solid #e0e7ff;
+        min-width: 220px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        transition: all 0.3s ease;
+      ">
+        <i class="fas fa-hands-helping me-3"></i> Devenir bénévole
+      </a>
+    </div>
+
+    <!-- Ligne de séparation lumineuse -->
+    <hr class="my-6 opacity-20" style="border-color: rgba(139, 92, 246, 0.3); border-width: 1px; max-width: 600px; margin: 0 auto;">
+
+    <!-- Signature émotionnelle -->
+    <div data-aos="fade-up" data-aos-delay="600">
+      <p class="small text-white-50 mb-1">Avec espoir,</p>
+      <p class="fw-bold mb-2" style="color: #f0abfc; font-size: 1.3rem;">
+        L’équipe fondatrice d’AFATECH
+      </p>
+      <p class="text-white-60 small">
+        Dakar, Sénégal • 2025
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Animations CSS renforcées -->
+<style>
+  @keyframes pulse-bg {
+    0% { opacity: 0.5; }
+    100% { opacity: 0.8; }
+  }
+
+  @keyframes glow-pulse {
+    0% { opacity: 0.4; }
+    100% { opacity: 0.7; }
+  }
+
+  .hover-scale {
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .hover-scale:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(124, 58, 237, 0.4);
+  }
+
+  .btn:hover {
+    background: linear-gradient(135deg, #9333ea, #e11d48) !important;
+  }
+
+  #typed-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+  }
+
+  /* Particules flottantes */
+  #particles::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      radial-gradient(2px 2px, #a855f7 50%, transparent 51%),
+      radial-gradient(1px 1px, #f472b6 50%, transparent 51%);
+    background-size: 80px 80px, 150px 150px;
+    opacity: 0.08;
+    animation: float-particles 25s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float-particles {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 80px 80px, 150px 150px; }
+  }
+
+  /* Typographie élégante */
+  h2, .quote {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+</style>
+
+<!-- Script d'animation de texte (typewriter + particules) -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const text = "C’est le Début.";
+    const el = document.getElementById('typed-title');
+    let i = 0;
+
+    // Effet de frappe avec délai
+    const timer = setInterval(() => {
+      if (i < text.length) {
+        el.textContent += text[i];
+        i++;
+        el.style.opacity = 1;
+      } else {
+        clearInterval(timer);
+      }
+    }, 120);
+
+    // Activer AOS après animation
+    setTimeout(() => AOS.refresh(), 2000);
+  });
+</script>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="py-5 text-center bg-light">
+    <div class="container" data-aos="fade-up">
+      <h2 class="mb-3">Rejoignez le Mouvement AFATECH</h2>
+      <p class="lead text-muted mb-4">Formez-vous, devenez leader, ou soutenez notre mission.</p>
+      <a href="index.html" class="btn btn-afatech px-5 py-3 fs-5">
+        <i class="fas fa-rocket me-2"></i> Retour à l'Accueil
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer py-5">
+    <div class="container text-center">
+      <p class="mb-2">© 2025 AFATECH. Tous droits réservés.</p>
+      <p class="small text-white opacity-70">L’avenir tech de l’Afrique est au féminin.</p>
+    </div>
+  </footer>
+
   <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>AOS.init();</script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+      });
+
+      // Navbar scroll effect
+      const navbar = document.getElementById('mainNav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Animation des chiffres
+      const counters = [
+        { id: 'stat-developers', target: 8, suffix: '%' },
+        { id: 'stat-access', target: 30, suffix: '%' },
+        { id: 'stat-goal', target: 500 },
+        { id: 'stat-employment', target: 80, suffix: '%' }
+      ];
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          counters.forEach(({ id, target, suffix }) => {
+            const el = document.getElementById(id);
+            let start = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+              start += increment;
+              if (start >= target) {
+                start = target;
+                clearInterval(timer);
+              }
+              el.innerText = Math.floor(start) + (suffix || '');
+            }, 30);
+          });
+          observer.unobserve(entries[0].target);
+        }
+      }, { threshold: 0.5 });
+
+      observer.observe(document.querySelector('#statistiques'));
+    });
+  </script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init();</script>
 </body>
 </html>

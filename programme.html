@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AFATECH – Association des Femmes Africaines en Technologies</title>
 
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
   <!-- Font Awesome -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 
@@ -14,141 +17,136 @@
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
 
-  
-</head>
-<body>
- <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg glass-navbar fixed-top">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center" href="#">
-        <img src="images/logo1.png" alt="Logo AFATECH" width="60" height="60" class="rounded-circle shadow-sm me-2" />
-        <span class="fw-bold text-white fs-4">AFATECH</span>
-      </a>
-s
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <style>
+    :root {
+      --afatech-violet: #7C3AED;
+      --afatech-pink: #EC4899;
+      --afatech-orange: #FBBF24;
+      --afatech-gradient: linear-gradient(90deg, #7C3AED, #EC4899, #FBBF24);
+      --afatech-glow: rgba(124, 58, 237, 0.4);
+      --white: #fff;
+      --gray-light: #f8f9fa;
+      --gray-medium: #e9ecef;
+      --text-dark: #111;
+      --text-muted: #6c757d;
+    }
 
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav text-center text-lg-start align-items-lg-center">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#programmes">Module De Formations</a></li>
-          <li class="nav-item"><a class="nav-link" href="#modules-impact">Modules-Impacts</a></li>
-         
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <button class="btn btn-sm btn-light rounded-circle" onclick="document.body.classList.toggle('dark-mode')" title="Dark Mode">
-              🌓
-            </button>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-   <style>
     body {
       margin: 0;
       padding: 0;
-      background-color: #000; /* Fond noir global */
-      color: #fff;
+      background-color: #fff;
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
     }
 
-    .text-gold {
-      color: #d4af37 !important;
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
     }
 
-    /* Navbar */
+    /* ===== TEXTES AVEC GRADIENT ===== */
+    .text-gradient {
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    /* ===== NAVBAR GLASS ===== */
     .glass-navbar {
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.75rem 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 0.8rem 0;
+      transition: all 0.4s ease;
       z-index: 1000;
     }
 
     .navbar-brand span {
-      color: #fff;
+      color: var(--afatech-violet);
+      font-weight: 800;
+      font-size: 1.4rem;
     }
 
     .navbar-nav .nav-link {
-      color: #ffffff !important;
+      color: var(--text-dark) !important;
       font-weight: 500;
       padding: 0.6rem 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--afatech-gradient);
       transition: all 0.3s ease;
+      transform: translateX(-50%);
     }
 
-    .navbar-nav .nav-link:hover {
-      color: #d4af37 !important;
-      transform: translateY(-2px);
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      width: 70%;
     }
 
-    .btn-outline-gold {
-      color: #d4af37;
-      border: 2px solid #d4af37;
-      background: transparent;
-      border-radius: 50px;
-      padding: 0.5rem 1.3rem;
-      font-weight: 600;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .btn-outline-gold:hover {
-      background-color: #d4af37;
-      color: #000;
-    }
-
-    /* Hero Section */
+    /* ===== HERO SECTION ===== */
     .hero-header {
       position: relative;
       height: 100vh;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      color: white;
-      font-family: 'Inter', sans-serif;
-      background-color: #000;
+      background: #000;
+      overflow: hidden;
     }
 
     .bg-video {
       position: absolute;
-      top: 0; left: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       z-index: 0;
+      opacity: 0.7;
     }
 
     .hero-overlay {
       position: absolute;
-      top: 0; left: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, rgba(212,175,55,0.6), rgba(10,10,20,0.85));
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.7), rgba(236, 72, 153, 0.5), rgba(251, 191, 36, 0.3));
       z-index: 1;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 850px;
-      padding: 1.5rem;
-      animation: fadeInUp 1.4s ease-out forwards;
+      text-align: center;
+      max-width: 800px;
+      padding: 2rem;
+      color: white;
     }
 
     .hero-title {
-      font-size: 3.2rem;
+      font-size: 3.5rem;
       line-height: 1.2;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
-    }
-
-    .highlight {
-      color: #ffd700;
       font-weight: 800;
-      text-shadow: 0 0 10px #ffd700;
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
     .lead {
@@ -157,36 +155,31 @@ s
       opacity: 0.9;
     }
 
-    .btn-gold {
-      background-color: #d4af37;
-      color: #000;
+    .btn-afatech {
+      background: var(--afatech-gradient);
+      color: #fff;
       border: none;
-      padding: 0.75rem 2rem;
-      border-radius: 40px;
+      padding: 0.8rem 2.2rem;
+      border-radius: 50px;
       font-weight: 700;
       font-size: 1.2rem;
-      transition: all 0.3s ease;
-      box-shadow: 0 0 12px #d4af37;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px var(--afatech-glow);
     }
 
-    .btn-gold:hover {
-      background-color: #fff1a8;
-      color: #222;
-      transform: scale(1.05);
-    }
-
-    .scroll-down {
-      margin-top: 40px;
+    .btn-afatech:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 30px var(--afatech-glow);
     }
 
     .mouse-scroll {
       width: 36px;
       height: 60px;
-      border: 3px solid #ffd700;
+      border: 2px solid #fff;
       border-radius: 24px;
       position: relative;
-      box-shadow: 0 0 8px #ffd700;
-      margin: 0 auto;
+      margin: 40px auto 0;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
     }
 
     .mouse-scroll::before {
@@ -196,7 +189,7 @@ s
       left: 50%;
       width: 6px;
       height: 12px;
-      background: #ffd700;
+      background: #fff;
       border-radius: 3px;
       transform: translateX(-50%);
       animation: scroll-move 2s infinite ease-in-out;
@@ -208,792 +201,607 @@ s
       100% { opacity: 0; transform: translate(-50%, 0); }
     }
 
-    @keyframes fadeInUp {
-      0% { opacity: 0; transform: translateY(40px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 992px) {
-      .hero-title {
-        font-size: 2.5rem;
-      }
-
-      .lead {
-        font-size: 1.1rem;
-      }
-
-      .btn-gold {
-        font-size: 1rem;
-        padding: 0.6rem 1.5rem;
-      }
-
-      .mouse-scroll {
-        width: 28px;
-        height: 50px;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .hero-title {
-        font-size: 2rem;
-      }
-
-      .lead {
-        font-size: 1rem;
-      }
-
-      .btn-gold {
-        font-size: 0.95rem;
-        padding: 0.6rem 1.2rem;
-      }
-    }
-
-    /* ABOUT section */
-    #about h1 {
-      color: #b99b2e;
-      font-weight: 700;
+    /* ===== ABOUT ===== */
+    #about {
+      margin-top: 80px;
+      background: var(--gray-light);
+      padding: 80px 0;
     }
 
     #about h2 {
+      color: var(--afatech-violet);
       font-weight: 700;
     }
 
-    #about p {
-      text-align: justify;
+    #about .img-hero {
+      border-radius: 1rem;
+      box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+      transition: transform 0.4s ease;
     }
 
-    /* Images about */
-    #about .position-relative > img.w-75 {
-      width: 75%;
-      margin-bottom: 1rem;
-      border-radius: 0.5rem;
+    #about .img-hero:hover {
+      transform: scale(1.03);
     }
 
-    #about .position-relative > .position-absolute {
-      position: absolute;
-      top: 30%;
-      left: 25%;
-      width: 75%;
-      border-radius: 0.5rem;
-      overflow: hidden;
-      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+    /* ===== MODULES DE FORMATION ===== */
+    #programmes {
+      font-family: 'Poppins', sans-serif;
+      padding: 100px 0;
     }
 
-    /* Responsive about */
-    @media (max-width: 767.98px) {
-      #about h1 {
-        font-size: 1.8rem;
-      }
-
-      #about h2 {
-        font-size: 1.4rem;
-      }
-
-      #about p {
-        font-size: 1rem;
-      }
-
-      #about .position-relative > .position-absolute {
-        position: static !important;
-        width: 100% !important;
-        margin-top: 1rem;
-        top: auto !important;
-        left: auto !important;
-      }
-
-      #about .position-relative > img.w-75 {
-        width: 100% !important;
-      }
-    }
-
-    /* SHOWCASE section */
-    .showcase {
-      background-color: #0d0d0d;
-      color: #fff;
-      padding-top: 3rem;
-      padding-bottom: 3rem;
-    }
-
-    .showcase-img {
-      position: relative;
-      background-size: cover;
-      background-position: center center;
-      min-height: 300px;
-      aspect-ratio: 4 / 3;
-      border-radius: 0.5rem;
-      overflow: hidden;
-      background-color: #444; /* fallback couleur */
-    }
-
-    .showcase-img::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 1;
-    }
-
-    .showcase-text {
-      padding: 2.5rem 2rem;
-      color: #fff;
-      position: relative;
-      z-index: 2;
-    }
-
-    .showcase h2 {
-      font-size: 2rem;
+    .section-title {
+      font-size: 2.75rem;
+      text-align: center;
+      margin-bottom: 40px;
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       font-weight: 700;
-      color: #d4af37;
     }
 
-    .showcase p.lead {
-      font-size: 1.125rem;
-      font-weight: 300;
-      margin-top: 1rem;
-      line-height: 1.8;
-    }
-
-    /* Boutons */
-    .btn-outline-gold {
-      color: #d4af37;
-      border: 2px solid #d4af37;
-      border-radius: 50px;
-      padding: 0.5rem 1.3rem;
-      font-weight: 600;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .btn-outline-gold:hover {
-      background-color: #d4af37;
-      color: #000;
-    }
-
-    /* Responsivité */
-    @media (max-width: 991.98px) {
-      .showcase-text {
-        padding: 2rem 1.5rem;
-        text-align: center;
-      }
-
-      .showcase h2 {
-        font-size: 1.7rem;
-      }
-    }
-
-    @media (max-width: 575.98px) {
-      .showcase {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-
-      .showcase-text {
-        padding: 1.5rem 1rem;
-      }
-
-      .showcase h2 {
-        font-size: 1.4rem;
-      }
-
-      .showcase p.lead {
-        font-size: 1rem;
-      }
-    }
-  </style>
-
-<!-- HERO SECTION -->
-<section class="py-5 bg-light" style="margin-top: 80px;" id="about">
-  <div class="container">
-    <div class="row g-4 flex-column flex-lg-row align-items-center">
-
-      <!-- Image à droite -->
-      <div class="col-lg-6 order-lg-2 d-flex justify-content-center">
-        <img src="images/yes.jpg" alt="Leadership féminin en technologie" 
-             class="img-fluid rounded shadow img-hero" 
-            >
-      </div>
-
-      <!-- Texte à gauche -->
-      <div class="col-lg-6 order-lg-1 d-flex align-items-center">
-        <div class="p-4 p-lg-5 text-center text-lg-start">
-          <h2 class="text-gold display-5 fw-bold mb-4" data-aos="flip-down>
-            <i class="fas fa-chess-queen me-3"></i>Leadership Féminin en Technologie
-          </h2>
-          <p class="lead mb-4 text-secondary">
-            AFATECH forme et accompagne les femmes africaines pour devenir des leaders dans l’innovation numérique, la cybersécurité, l’IA et le développement web.
-          </p>
-          <a href="#programmes" class="btn btn-outline-gold btn-lg px-4">
-            Découvrir nos formations
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- Ajoute cette ligne dans <head> pour la font Poppins -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
-<section id="programmes" class="py-5 bg-white" style="font-family: 'Poppins', sans-serif;">
-  <div class="container">
-    <h2 class="text-center section-title text-gold mb-4 fw-bold" style="font-size: 2.75rem;" >
-      💡 Modules de Formation AFATech
-    </h2>
-    <p class="lead text-center mb-5 text-secondary fs-5">
-      Des parcours stratégiques pour un avenir numérique durable et inclusif.
-    </p>
-
-    <div class="row g-4">
-      <!-- Carte formation -->
-      <div class="col-md-6 col-lg-4" >
-        <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
-          <h4 class="card-title text-gold mb-3 fw-semibold" style="font-size:1.5rem;">
-            🤖 Intelligence Artificielle
-          </h4>
-          <ul class="ps-3 mb-3 list-fade-hover">
-            <li>Machine Learning & Deep Learning</li>
-            <li>Python pour l'IA</li>
-            <li>Éthique et inclusion</li>
-          </ul>
-          <p class="text-dark"><strong>Outils :</strong> TensorFlow, ChatGPT, HuggingFace</p>
-          <p class="text-dark"><strong>Projets :</strong> IA en wolof, tri de CV, reconnaissance faciale éthique</p>
-        </article>
-      </div>
-
-      <div class="col-md-6 col-lg-4" >
-        <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
-          <h4 class="card-title text-gold mb-3 fw-semibold" style="font-size:1.5rem;">
-            🔐 Cybersécurité
-          </h4>
-          <ul class="ps-3 mb-3 list-fade-hover">
-            <li>Hacking éthique</li>
-            <li>Forensique numérique</li>
-            <li>Protection des données</li>
-          </ul>
-          <p class="text-dark"><strong>Outils :</strong> Kali Linux, Wireshark, OpenVAS</p>
-          <p class="text-dark"><strong>Projets :</strong> Simulations d’attaques, audits réels</p>
-        </article>
-      </div>
-
-      <div class="col-md-6 col-lg-4" data-aos="fade-right">
-        <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
-          <h4 class="card-title text-gold mb-3 fw-semibold" style="font-size:1.5rem;">
-            💻 Développement Web
-          </h4>
-          <ul class="ps-3 mb-3 list-fade-hover">
-            <li>HTML, CSS, JavaScript, React</li>
-            <li>Node.js, PHP, MongoDB</li>
-          </ul>
-          <p class="text-dark"><strong>Outils :</strong> GitHub, Heroku, Docker</p>
-          <p class="text-dark"><strong>Projets :</strong> Site e-commerce, APIs REST, portfolios</p>
-        </article>
-      </div>
-
-      <div class="col-md-6 col-lg-4" data-aos="fade-up">
-        <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
-          <h4 class="card-title text-gold mb-3 fw-semibold" style="font-size:1.5rem;">
-            📣 Marketing Digital
-          </h4>
-          <ul class="ps-3 mb-3 list-fade-hover">
-            <li>Social Media</li>
-            <li>Campagnes Google & Meta</li>
-            <li>SEO / Funnel</li>
-          </ul>
-          <p class="text-dark"><strong>Outils :</strong> Canva, WordPress, Analytics</p>
-          <p class="text-dark"><strong>Projets :</strong> Boutique en ligne, branding personnel</p>
-        </article>
-      </div>
-
-      <div class="col-md-6 col-lg-4" data-aos="fade-left">
-        <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
-          <h4 class="card-title text-gold mb-3 fw-semibold" style="font-size:1.5rem;">
-            📊 Data & BI
-          </h4>
-          <ul class="ps-3 mb-3 list-fade-hover">
-            <li>Excel, Python, Power BI</li>
-            <li>Tableaux & KPIs</li>
-          </ul>
-          <p class="text-dark"><strong>Outils :</strong> Power BI, Pandas, QGIS</p>
-          <p class="text-dark"><strong>Projets :</strong> Dashboard pour ONG, rapports SIG</p>
-        </article>
-      </div>
-
-      <div class="col-md-6 col-lg-4" data-aos="fade-right">
-        <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
-          <h4 class="card-title text-gold mb-3 fw-semibold" style="font-size:1.5rem;">
-            📱 UX & Mobile
-          </h4>
-          <ul class="ps-3 mb-3 list-fade-hover">
-            <li>Design Thinking</li>
-            <li>Flutter / React Native</li>
-            <li>Accessibilité</li>
-          </ul>
-          <p class="text-dark"><strong>Outils :</strong> Figma, Adobe XD, Firebase</p>
-          <p class="text-dark"><strong>Projets :</strong> Apps santé, maquettes de startups</p>
-        </article>
-      </div>
-    </div>
-  </div>
-
-  <style>
-    .text-gold {
-      color: #f8c045;
-      text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
-    }
     .formation-card {
       background: #fff;
-      border-radius: 1rem;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
-      cursor: default;
-      user-select: none;
-      padding-bottom: 1.5rem;
+      border-radius: 1.2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      overflow: hidden;
+      padding: 1.5rem;
     }
-    .formation-card:hover,
-    .formation-card:focus-within {
-      transform: translateY(-6px);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+
+    .formation-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.2);
     }
-    .formation-card h4 {
+
+    .card-title {
+      color: var(--afatech-violet);
       font-weight: 600;
-      letter-spacing: 0.03em;
     }
+
     .formation-card ul {
-      list-style: inside disc;
-      color: #444;
-      transition: color 0.3s ease;
+      color: #555;
+      list-style: inside;
     }
-    .list-fade-hover li {
-      transition: color 0.3s ease;
-    }
+
     .formation-card:hover ul li {
-      color: #d4af37;
+      color: var(--afatech-pink);
     }
 
-    /* Responsive text */
-    @media (max-width: 576px) {
-      .card-title {
-        font-size: 1.3rem !important;
-      }
+    /* ===== MODULES IMPACT ===== */
+    #modules-impact {
+      padding: 100px 0;
+      background: #f9f9ff;
     }
-  </style>
-</section>
 
+    #modules-impact h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
-
-
-
-
-
-
-
-
-
-
-<section id="modules-impact" class="py-5 bg-dark text-light" >
-  <div class="container">
-    <h2 class="text-center text-gold mb-5"  style="font-weight: 700; font-size: 2.5rem;" >
-      🌍 Modules Stratégiques pour le Développement de l’Afrique
-    </h2>
-
-    <!-- Module -->
-    <div class="row align-items-center mb-5">
-      <div class="col-lg-6 mb-4 mb-lg-0" >
-        <img src="images/energie.jpg" alt="Énergies renouvelables" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6" >
-        <h3 class="text-gold fw-bold">⚡ Énergies Renouvelables</h3>
-        <p>Formations pour une Afrique autonome : solaire, éolien, systèmes hybrides, maintenance des installations vertes.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Se former aux énergies vertes</a>
-      </div>
-    </div>
-
-    <!-- Module inversé -->
-    <div class="row align-items-center mb-5 flex-lg-row-reverse">
-      <div class="col-lg-6 mb-4 mb-lg-0" >
-        <img src="images/climat.jpg" alt="Climat et Résilience" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6" >
-        <h3 class="text-gold fw-bold">🌦️ Climat & Résilience Communautaire</h3>
-        <p>Comprendre les changements climatiques, développer des politiques locales de résilience, cartographie des risques et adaptation durable.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Agir pour le climat</a>
-      </div>
-    </div>
-
-    <!-- Module -->
-    <div class="row align-items-center mb-5">
-      <div class="col-lg-6 mb-4 mb-lg-0" >
-        <img src="images/rural.jpg" alt="Agritech" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6" >
-        <h3 class="text-gold fw-bold">🌱 Agritech & Développement Rural</h3>
-        <p>Tech pour l’agriculture : IoT, drones, plateformes intelligentes, gestion durable des ressources et des chaînes de valeur locales.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Transformer l’agriculture</a>
-      </div>
-    </div>
-
-    <!-- Module inversé -->
-    <div class="row align-items-center mb-5 flex-lg-row-reverse">
-      <div class="col-lg-6 mb-4 mb-lg-0" >
-        <img src="images/pink.jpg" alt="Gouvernance numérique" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6" >
-        <h3 class="text-gold fw-bold">🧭 Gouvernance Numérique & Citoyenneté</h3>
-        <p>E-gouvernement, open data, participation citoyenne, plateformes de transparence et lutte contre la corruption numérique.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Renforcer la gouvernance</a>
-      </div>
-    </div>
-
-    <!-- Module -->
-    <div class="row align-items-center mb-5">
-      <div class="col-lg-6 mb-4 mb-lg-0" >
-        <img src="images/verte.jpg" alt="Entrepreneuriat" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6" >
-        <h3 class="text-gold fw-bold">🚀 Entrepreneuriat & Innovation Sociale</h3>
-        <p>Créer des startups tech durables : incubation, financement, modèles inclusifs et impact social.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Créer votre startup</a>
-      </div>
-    </div>
-
-    <!-- Module inversé -->
-    <div class="row align-items-center mb-5 flex-lg-row-reverse">
-      <div class="col-lg-6 mb-4 mb-lg-0" >
-        <img src="images/medcine.jpg" alt="Santé Digitale" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6" >
-        <h3 class="text-gold fw-bold">🏥 Santé Digitale & Télémédecine</h3>
-        <p>Outils numériques pour améliorer l'accès à la santé, suivi à distance, gestion de données médicales et prévention communautaire.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Innover pour la santé</a>
-      </div>
-    </div>
-
-    <!-- Module -->
-    <div class="row align-items-center mb-5">
-      <div class="col-lg-6 mb-4 mb-lg-0" >
-        <img src="images/data.jpg" alt="Data Science" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6">
-        <h3 class="text-gold fw-bold">📊 Data Science & Open Data</h3>
-        <p>Visualisation, IA, politiques publiques, big data pour éducation, santé, économie locale et planification urbaine.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Plonger dans la data</a>
-      </div>
-    </div>
-
-    <!-- Module inversé -->
-    <div class="row align-items-center mb-5 flex-lg-row-reverse">
-      <div class="col-lg-6 mb-4 mb-lg-0" data-aos="zoom-in-left">
-        <img src="images/blockain.jpg" alt="Finance Inclusive" class="img-fluid rounded shadow w-100 fixed-height-img" />
-      </div>
-      <div class="col-lg-6" data-aos="fade-right">
-        <h3 class="text-gold fw-bold">💳 Finance Inclusive & Blockchain</h3>
-        <p>Banques digitales, blockchain pour la transparence, inclusion financière des femmes et des jeunes, mobile money, microcrédit intelligent.</p>
-        <a href="#" class="btn btn-outline-gold mt-3">Réinventer la finance</a>
-      </div>
-    </div>
-  </div>
-
-  <style>
-    /* Texte or */
-    .text-gold {
-      color: #f8c045;
-      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    #modules-impact h3 {
+      color: var(--afatech-violet);
       font-weight: 700;
     }
 
-    /* Boutons dorés */
-    .btn-outline-gold {
-      border: 2px solid #f8c045;
-      color: #f8c045;
-      background: transparent;
-      border-radius: 50px;
-      padding: 0.6rem 1.5rem;
-      font-weight: 600;
-      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-      display: inline-block;
-    }
-    .btn-outline-gold:hover,
-    .btn-outline-gold:focus {
-      background-color: #f8c045;
-      color: #000;
-      box-shadow: 0 6px 15px rgba(248, 192, 69, 0.5);
-      text-decoration: none;
-    }
-    .project-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.project-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
-}
-.text-gold {
-  color: #f8c045;
-}
-
-
-    /* Images uniformisées */
     .fixed-height-img {
       height: 350px;
       object-fit: cover;
       width: 100%;
-      transition: transform 0.3s ease;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-      border-radius: 0.5rem;
-      user-select: none;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
     }
+
     .fixed-height-img:hover {
       transform: scale(1.05);
     }
 
+    .btn-outline-gold {
+      border: 2px solid var(--afatech-pink);
+      color: var(--afatech-pink);
+      background: transparent;
+      border-radius: 50px;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: var(--afatech-pink);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+    }
+
+    /* ===== IDÉES DE PROJETS ===== */
+    .card-title.text-gold {
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 80px 0 40px;
+    }
+
+    footer h3, footer h5 {
+      color: #fff;
+    }
+
+    footer h5::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--afatech-gradient);
+      margin: 10px 0;
+    }
+
+    footer a.nav-link, footer address a {
+      color: #ccc;
+      transition: color 0.3s ease;
+    }
+
+    footer a.nav-link:hover, footer address a:hover {
+      background: var(--afatech-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .form-control.bg-dark {
+      background-color: #222 !important;
+      color: #fff !important;
+      border: 1px solid rgba(236, 72, 153, 0.3);
+    }
+
+    .form-control.bg-dark:focus {
+      border-color: var(--afatech-pink);
+      box-shadow: 0 0 0 0.2rem rgba(236, 72, 153, 0.25);
+    }
+
+    ::placeholder {
+      color: #aaa !important;
+    }
+
+    .btn-outline-gold {
+      border: 2px solid var(--afatech-pink);
+      color: var(--afatech-pink);
+      border-radius: 25px;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: var(--afatech-pink);
+      color: #fff;
+    }
+
+    .accordion-button {
+      background-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: var(--afatech-pink);
+      background-color: #222;
+    }
+
     /* Responsive */
-    @media (max-width: 991.98px) {
-      .fixed-height-img {
-        height: 300px;
-      }
-    }
-    @media (max-width: 575.98px) {
-      .fixed-height-img {
-        height: 220px;
-      }
-      .btn-outline-gold {
-        width: 100%;
-        text-align: center;
-      }
+    @media (max-width: 992px) {
+      .hero-title { font-size: 2.8rem; }
+      .fixed-height-img { height: 300px; }
     }
 
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.3rem; }
+      .section-title { font-size: 2.2rem; }
+      .fixed-height-img { height: 250px; }
+    }
+
+    @media (max-width: 576px) {
+      .btn-afatech { font-size: 1rem; padding: 0.6rem 1.5rem; }
+      .fixed-height-img { height: 200px; }
+    }
   </style>
-</section>
- 
-<!-- IDÉES DE PROJETS INSPIRANTS -->
-<section class="py-5 bg-light">
-  <div class="container">
-    <h2 class="text-center text-gold mb-5" data-aos="fade-up">
-      🌟 Inspirations pour vos futurs projets technologiques
-    </h2>
-    <div class="row g-4">
+</head>
+<body>
 
-      <div class="col-md-6 col-lg-4" data-aos="fade-up">
-        <div class="card h-100 shadow-sm border-0">
-          <div class="card-body text-center">
-            <h5 class="card-title text-gold">🌍 Plateforme éducative en langues africaines</h5>
-            <p class="card-text">Imaginez un site interactif pour apprendre le numérique en wolof, mooré ou autres langues locales.</p>
-          </div>
-        </div>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg glass-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/original.png" alt="Logo AFATECH" width="60" height="60" class="rounded-circle shadow-sm me-2" />
+        <span class="text-gradient fs-4">AFATECH</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center text-lg-start align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#programmes">Module De Formations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modules-impact">Modules-Impacts</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-sm btn-outline-gold rounded-circle" title="Style">
+              🌸
+            </button>
+          </li>
+        </ul>
       </div>
-
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="card h-100 shadow-sm border-0">
-          <div class="card-body text-center">
-            <h5 class="card-title text-gold">🛍️ E-boutique d'artisanat africain</h5>
-            <p class="card-text">Et si vous créiez un site e-commerce moderne pour valoriser les produits de femmes rurales ?</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="card h-100 shadow-sm border-0">
-          <div class="card-body text-center">
-            <h5 class="card-title text-gold">📱 App mobile pour la santé maternelle</h5>
-            <p class="card-text">Pensez à une appli en Flutter pour faciliter l'accès aux soins des femmes enceintes en zones isolées.</p>
-          </div>
-        </div>
-      </div>
-
     </div>
+  </nav>
 
-    <div class="text-center mt-5" data-aos="fade-up">
-      <a href="index.html" class="btn btn-outline-gold btn-lg px-4">Retour à l'accueil</a>
-
+  <!-- HERO SECTION -->
+  <section class="hero-header" id="accueil">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="videos/women5.mp4" type="video/mp4">
+      <source src="videos/women5.webm" type="video/webm">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Leadership Féminin en Technologie</h1>
+      <p class="lead">AFATECH forme et accompagne les femmes africaines pour devenir des leaders dans l’innovation numérique, la cybersécurité, l’IA et le développement web.</p>
+      <a href="#programmes" class="btn btn-afatech mt-4">Découvrir nos formations</a>
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- ABOUT - CENTRÉ -->
+  <section class="py-5 bg-light" id="about">
+    <div class="container">
+      <div class="row align-items-center justify-content-center g-4">
+        <!-- Image -->
+        <div class="col-lg-6 mb-4">
+          <div class="d-flex justify-content-center">
+            <img src="images/yes.jpg" alt="Leadership féminin en technologie" class="img-fluid rounded shadow img-hero" style="max-width: 100%; height: auto;" />
+          </div>
+        </div>
 
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 800,
-    once: true,
-  });
-</script>
-
-
-<footer class="bg-black text-light pt-5 pb-4" data-aos="zoom-in" id="footer" >
-  <div class="container">
-    <div class="row">
-
-      <!-- Logo et slogan -->
-      <div class="col-md-4 mb-4 text-center text-md-start" >
-        <img src="images/logo1.png" alt="Logo RAFT" class="mb-3 rounded-circle" width="90" height="90" style="object-fit: cover;">
-        <h3 class="text-gold fw-bold mb-2">AFATECH</h3>
-        <p class="fst-italic fs-5" style="max-width: 280px; line-height: 1.5; color: #fff;">
-          L’avenir tech de l’Afrique est au féminin<br>
-          <span class="fw-semibold" style="color: #fff;">Association des Femmes Africaines en Technologies</span>
-        </p>
-      </div>
-
-      <!-- Navigation accordéon mobile -->
-      <div class="col-md-2 mb-4" >
-        <h5 class="text-gold fw-semibold mb-3 d-md-block d-none">Navigation</h5>
-
-        <!-- Desktop nav -->
-        <nav class="nav flex-column d-none d-md-block">
-          <a class="nav-link px-0 py-1 text-light" href="#accueil">Accueil</a>
-          <a class="nav-link px-0 py-1 text-light" href="#programmes">Programmes</a>
-          <a class="nav-link px-0 py-1 text-light" href="#partenaires">Partenaires</a>
-          <a class="nav-link px-0 py-1 text-light" href="#contact">Contact</a>
-        </nav>
-
-        <!-- Mobile accordéon -->
-        <div class="accordion d-md-none" id="footerNavAccordion">
-          <div class="accordion-item bg-transparent border-0">
-            <h2 class="accordion-header" id="headingNav">
-              <button class="accordion-button collapsed bg-black text-gold fw-semibold fs-6 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="false" aria-controls="collapseNav">
-                Navigation
-              </button>
+        <!-- Texte et bouton centrés -->
+        <div class="col-lg-6">
+          <div class="text-center">
+            <h2 class="text-gradient display-5 fw-bold mb-4">
+              <i class="fas fa-chess-queen me-3"></i>Leadership Féminin en Technologie
             </h2>
-            <div id="collapseNav" class="accordion-collapse collapse" aria-labelledby="headingNav" data-bs-parent="#footerNavAccordion">
-              <div class="accordion-body px-0 pt-2 pb-0">
-                <nav class="nav flex-column">
-                  <a class="nav-link px-0 py-1 text-light" href="index.html">Accueil</a>
-                  <a class="nav-link px-0 py-1 text-light" href="programme.html">Programmes</a>
-                  <a class="nav-link px-0 py-1 text-light" href="impact-volontaires.html">Volontariat</a>
-                  <a class="nav-link px-0 py-1 text-light" href="super.html">ABOUT</a>
-                </nav>
-              </div>
+            <p class="lead mb-4 text-secondary">
+              AFATECH forme et accompagne les femmes africaines pour devenir des leaders dans l’innovation numérique, la cybersécurité, l’IA et le développement web.
+            </p>
+            <a href="#programmes" class="btn btn-outline-gold btn-lg px-4 mx-auto d-inline-block">
+              Découvrir nos formations
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES DE FORMATION -->
+  <section id="programmes" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center section-title fw-bold">💡 Modules de Formation AFATech</h2>
+      <p class="lead text-center mb-5 text-secondary fs-5">
+        Des parcours stratégiques pour un avenir numérique durable et inclusif.
+      </p>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
+            <h4 class="card-title mb-3 fw-semibold" style="font-size:1.5rem;">
+              🤖 Intelligence Artificielle
+            </h4>
+            <ul class="ps-3 mb-3 list-fade-hover">
+              <li>Machine Learning & Deep Learning</li>
+              <li>Python pour l'IA</li>
+              <li>Éthique et inclusion</li>
+            </ul>
+            <p class="text-dark"><strong>Outils :</strong> TensorFlow, ChatGPT, HuggingFace</p>
+            <p class="text-dark"><strong>Projets :</strong> IA en wolof, tri de CV, reconnaissance faciale éthique</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
+            <h4 class="card-title mb-3 fw-semibold" style="font-size:1.5rem;">
+              🔐 Cybersécurité
+            </h4>
+            <ul class="ps-3 mb-3 list-fade-hover">
+              <li>Hacking éthique</li>
+              <li>Forensique numérique</li>
+              <li>Protection des données</li>
+            </ul>
+            <p class="text-dark"><strong>Outils :</strong> Kali Linux, Wireshark, OpenVAS</p>
+            <p class="text-dark"><strong>Projets :</strong> Simulations d’attaques, audits réels</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-right">
+          <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
+            <h4 class="card-title mb-3 fw-semibold" style="font-size:1.5rem;">
+              💻 Développement Web
+            </h4>
+            <ul class="ps-3 mb-3 list-fade-hover">
+              <li>HTML, CSS, JavaScript, React</li>
+              <li>Node.js, PHP, MongoDB</li>
+            </ul>
+            <p class="text-dark"><strong>Outils :</strong> GitHub, Heroku, Docker</p>
+            <p class="text-dark"><strong>Projets :</strong> Site e-commerce, APIs REST, portfolios</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
+            <h4 class="card-title mb-3 fw-semibold" style="font-size:1.5rem;">
+              📣 Marketing Digital
+            </h4>
+            <ul class="ps-3 mb-3 list-fade-hover">
+              <li>Social Media</li>
+              <li>Campagnes Google & Meta</li>
+              <li>SEO / Funnel</li>
+            </ul>
+            <p class="text-dark"><strong>Outils :</strong> Canva, WordPress, Analytics</p>
+            <p class="text-dark"><strong>Projets :</strong> Boutique en ligne, branding personnel</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-left">
+          <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
+            <h4 class="card-title mb-3 fw-semibold" style="font-size:1.5rem;">
+              📊 Data & BI
+            </h4>
+            <ul class="ps-3 mb-3 list-fade-hover">
+              <li>Excel, Python, Power BI</li>
+              <li>Tableaux & KPIs</li>
+            </ul>
+            <p class="text-dark"><strong>Outils :</strong> Power BI, Pandas, QGIS</p>
+            <p class="text-dark"><strong>Projets :</strong> Dashboard pour ONG, rapports SIG</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-right">
+          <article class="formation-card p-4 h-100 shadow-sm rounded bg-light position-relative">
+            <h4 class="card-title mb-3 fw-semibold" style="font-size:1.5rem;">
+              📱 UX & Mobile
+            </h4>
+            <ul class="ps-3 mb-3 list-fade-hover">
+              <li>Design Thinking</li>
+              <li>Flutter / React Native</li>
+              <li>Accessibilité</li>
+            </ul>
+            <p class="text-dark"><strong>Outils :</strong> Figma, Adobe XD, Firebase</p>
+            <p class="text-dark"><strong>Projets :</strong> Apps santé, maquettes de startups</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES IMPACT -->
+  <section id="modules-impact" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">🌍 Modules Stratégiques pour le Développement de l’Afrique</h2>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/energie.jpg" alt="Énergies renouvelables" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6">
+          <h3>⚡ Énergies Renouvelables</h3>
+          <p>Formations pour une Afrique autonome : solaire, éolien, systèmes hybrides, maintenance des installations vertes.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Se former aux énergies vertes</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5 flex-lg-row-reverse">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/climat.jpg" alt="Climat et Résilience" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6">
+          <h3>🌦️ Climat & Résilience Communautaire</h3>
+          <p>Comprendre les changements climatiques, développer des politiques locales de résilience, cartographie des risques et adaptation durable.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Agir pour le climat</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/rural.jpg" alt="Agritech" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6">
+          <h3>🌱 Agritech & Développement Rural</h3>
+          <p>Tech pour l’agriculture : IoT, drones, plateformes intelligentes, gestion durable des ressources et des chaînes de valeur locales.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Transformer l’agriculture</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5 flex-lg-row-reverse">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/pink.jpg" alt="Gouvernance numérique" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6">
+          <h3>🧭 Gouvernance Numérique & Citoyenneté</h3>
+          <p>E-gouvernement, open data, participation citoyenne, plateformes de transparence et lutte contre la corruption numérique.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Renforcer la gouvernance</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/verte.jpg" alt="Entrepreneuriat" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6">
+          <h3>🚀 Entrepreneuriat & Innovation Sociale</h3>
+          <p>Créer des startups tech durables : incubation, financement, modèles inclusifs et impact social.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Créer votre startup</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5 flex-lg-row-reverse">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/medcine.jpg" alt="Santé Digitale" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6">
+          <h3>🏥 Santé Digitale & Télémédecine</h3>
+          <p>Outils numériques pour améliorer l'accès à la santé, suivi à distance, gestion de données médicales et prévention communautaire.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Innover pour la santé</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/data.jpg" alt="Data Science" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6">
+          <h3>📊 Data Science & Open Data</h3>
+          <p>Visualisation, IA, politiques publiques, big data pour éducation, santé, économie locale et planification urbaine.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Plonger dans la data</a>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5 flex-lg-row-reverse">
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="zoom-in-left">
+          <img src="images/blockain.jpg" alt="Finance Inclusive" class="img-fluid rounded shadow w-100 fixed-height-img" />
+        </div>
+        <div class="col-lg-6" data-aos="fade-right">
+          <h3>💳 Finance Inclusive & Blockchain</h3>
+          <p>Banques digitales, blockchain pour la transparence, inclusion financière des femmes et des jeunes, mobile money, microcrédit intelligent.</p>
+          <a href="#" class="btn btn-outline-gold mt-3">Réinventer la finance</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDÉES DE PROJETS INSPIRANTS -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center text-gradient mb-5" data-aos="fade-up">
+        🌟 Inspirations pour vos futurs projets technologiques
+      </h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <h5 class="card-title text-gradient">🌍 Plateforme éducative en langues africaines</h5>
+              <p class="card-text">Imaginez un site interactif pour apprendre le numérique en wolof, mooré ou autres langues locales.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <h5 class="card-title text-gradient">🛍️ E-boutique d'artisanat africain</h5>
+              <p class="card-text">Et si vous créiez un site e-commerce moderne pour valoriser les produits de femmes rurales ?</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <h5 class="card-title text-gradient">📱 App mobile pour la santé maternelle</h5>
+              <p class="card-text">Pensez à une appli en Flutter pour faciliter l'accès aux soins des femmes enceintes en zones isolées.</p>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Contact -->
-      <div class="col-md-3 mb-4 text-center text-md-start" >
-        <h5 class="text-gold fw-semibold mb-4">Contact</h5>
-        <address class="fs-6 text-light">
-          <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Dakar, Sénégal</p>
-          <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:contact@raft.org" class="text-light text-decoration-none">contact@raft.org</a></p>
-          <p class="mb-2"><i class="fas fa-phone me-2"></i>+221 78 474 41 45 </p>
-          <p><i class="fas fa-globe me-2"></i><a href="https://www.afatech-africa.org" class="text-light text-decoration-none" target="_blank" rel="noopener">www.afatech-africa.org</a></p>
-        </address>
+      <div class="text-center mt-5" data-aos="fade-up">
+        <a href="index.html" class="btn btn-outline-gold btn-lg px-4">Retour à l'accueil</a>
       </div>
+    </div>
+  </section>
 
-      <!-- Newsletter & réseaux sociaux -->
-      <div class="col-md-3 mb-4 text-center text-md-start" >
-        <h5 class="text-gold fw-semibold mb-4">Newsletter</h5>
-        <form class="mb-3" onsubmit="event.preventDefault(); alert('Merci pour votre abonnement !'); this.reset();">
-          <div class="input-group">
-            <input type="email" class="form-control bg-dark text-light border-gold" placeholder="Votre email" required>
-            <button class="btn btn-outline-gold" type="submit">S’abonner</button>
+  <!-- FOOTER -->
+  <footer class="bg-black text-light pt-5 pb-4" data-aos="zoom-in" id="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4 text-center text-md-start">
+          <img src="images/original.png" alt="Logo AFATECH" class="mb-3 rounded-circle" width="90" height="90" style="object-fit: cover;">
+          <h3 class="text-gradient fw-bold mb-2">AFATECH</h3>
+          <p class="fst-italic fs-5" style="max-width: 280px; line-height: 1.5; color: #fff;">
+            L’avenir tech de l’Afrique est au féminin<br>
+            <span class="fw-semibold" style="color: #fff;">Association des Femmes Africaines en Technologies</span>
+          </p>
+        </div>
+
+        <div class="col-md-2 mb-4">
+          <h5 class="text-gradient fw-semibold mb-3 d-md-block d-none">Navigation</h5>
+          <nav class="nav flex-column d-none d-md-block">
+            <a class="nav-link px-0 py-1 text-light" href="#accueil">Accueil</a>
+            <a class="nav-link px-0 py-1 text-light" href="#programmes">Programmes</a>
+            <a class="nav-link px-0 py-1 text-light" href="#partenaires">Partenaires</a>
+            <a class="nav-link px-0 py-1 text-light" href="#contact">Contact</a>
+          </nav>
+          <div class="accordion d-md-none" id="footerNavAccordion">
+            <div class="accordion-item bg-transparent border-0">
+              <h2 class="accordion-header" id="headingNav">
+                <button class="accordion-button collapsed bg-black text-light fw-semibold fs-6 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNav" aria-expanded="false" aria-controls="collapseNav">
+                  Navigation
+                </button>
+              </h2>
+              <div id="collapseNav" class="accordion-collapse collapse" aria-labelledby="headingNav" data-bs-parent="#footerNavAccordion">
+                <div class="accordion-body px-0 pt-2 pb-0">
+                  <nav class="nav flex-column">
+                    <a class="nav-link px-0 py-1 text-light" href="index.html">Accueil</a>
+                    <a class="nav-link px-0 py-1 text-light" href="programme.html">Programmes</a>
+                    <a class="nav-link px-0 py-1 text-light" href="impact-volontaires.html">Volontariat</a>
+                    <a class="nav-link px-0 py-1 text-light" href="super.html">ABOUT</a>
+                  </nav>
+                </div>
+              </div>
+            </div>
           </div>
-        </form>
+        </div>
 
-        <div>
-          <a href="#" class="text-light fs-4 me-3" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="text-light fs-4 me-3" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="text-light fs-4 me-3" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="text-light fs-4" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <div class="col-md-3 mb-4 text-center text-md-start">
+          <h5 class="text-gradient fw-semibold mb-4">Contact</h5>
+          <address class="fs-6 text-light">
+            <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Dakar, Sénégal</p>
+            <p class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:contact@raft.org" class="text-light text-decoration-none">contact@raft.org</a></p>
+            <p class="mb-2"><i class="fas fa-phone me-2"></i>+221 78 474 41 45</p>
+            <p><i class="fas fa-globe me-2"></i><a href="https://www.afatech-africa.org" class="text-light text-decoration-none" target="_blank" rel="noopener">www.afatech-africa.org</a></p>
+          </address>
+        </div>
+
+        <div class="col-md-3 mb-4 text-center text-md-start">
+          <h5 class="text-gradient fw-semibold mb-4">Newsletter</h5>
+          <form class="mb-3" onsubmit="event.preventDefault(); alert('Merci pour votre abonnement !'); this.reset();">
+            <div class="input-group">
+              <input type="email" class="form-control bg-dark text-light border-gold" placeholder="Votre email" required>
+              <button class="btn btn-outline-gold" type="submit">S’abonner</button>
+            </div>
+          </form>
+          <div>
+            <a href="#" class="text-light fs-4 me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-light fs-4 me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-light fs-4 me-3"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-light fs-4"><i class="fab fa-twitter"></i></a>
+          </div>
         </div>
       </div>
-
+      <hr class="border-secondary" />
+      <div class="text-center pt-3">
+        <small style="color: #fff;">© 2025 <strong class="text-gradient">AFATECH</strong>. Tous droits réservés.</small>
+      </div>
     </div>
+  </footer>
 
-    <hr class="border-secondary" />
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+  </script>
 
-    <div class="text-center pt-3">
-      <small style="color: #fff;">© 2025 <strong class="text-gold">AFATECH</strong>. Tous droits réservés.</small>
-    </div>
-  </div>
-</footer>
-
-<style>
-  /* Texte or RAFT */
-  .text-gold {
-    color: #d4af37 !important;
-  }
-
-  /* Bouton newsletter */
-  .btn-outline-gold {
-    color: #d4af37;
-    border: 1.5px solid #d4af37;
-    transition: 0.3s ease;
-    border-radius: 25px;
-  }
-  .btn-outline-gold:hover {
-    background-color: #d4af37;
-    color: #000;
-  }
-
-  /* Bordure or */
-  .border-gold {
-    border-color: #d4af37 !important;
-  }
-
-  /* Liens texte clair */
-  footer a.text-light:hover {
-    color: #d4af37 !important;
-    text-decoration: none;
-  }
-
-  /* Input newsletter fond sombre, texte blanc */
-  .form-control.bg-dark {
-    background-color: #1a1a1a !important;
-    color: #fff !important;
-  }
-
-  /* Placeholder blanc */
-  ::placeholder {
-    color: #fff !important;
-    opacity: 1;
-  }
-  :-moz-placeholder {
-    color: #fff !important;
-    opacity: 1;
-  }
-  ::-moz-placeholder {
-    color: #fff !important;
-    opacity: 1;
-  }
-  :-ms-input-placeholder {
-    color: #fff !important;
-  }
-
-  /* Accordion button styles */
-  .accordion-button {
-    background-color: transparent;
-    color: #d4af37;
-    box-shadow: none;
-    font-weight: 600;
-  }
-  .accordion-button:focus {
-    box-shadow: none;
-    border-color: #d4af37;
-  }
-  .accordion-button:not(.collapsed) {
-    background-color: #222;
-  }
-</style>
 </body>
 </html>

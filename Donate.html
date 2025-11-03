@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AFATECH | Soutenez l'Excellence Féminine en Technologie</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --afatech-violet: #7c3aed;
+            --afatech-pink: #ec4899;
+            --afatech-gradient: linear-gradient(135deg, #7c3aed, #ec4899);
+            --afatech-gradient-horizontal: linear-gradient(90deg, #7c3aed, #ec4899);
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-medium: #e9ecef;
+            --text-dark: #1a1a1a;
+            --text-light: #6c757d;
+            --card-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+            --card-hover: 0 16px 36px rgba(124, 58, 237, 0.18);
+            --border-light: rgba(124, 58, 237, 0.12);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--white);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .text-afatech {
+            background: var(--afatech-gradient-horizontal);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .text-gradient-afatech {
+            background: var(--afatech-gradient-horizontal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        /* Boutons */
+        .btn-afatech {
+            background: var(--afatech-gradient-horizontal);
+            color: white;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-afatech:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-outline-afatech {
+            color: var(--afatech-violet);
+            border: 2px solid var(--afatech-violet);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+        }
+
+        .btn-outline-afatech:hover {
+            background: var(--afatech-violet);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+        }
+
+        /* Section Header */
+        .section-header {
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 3.5rem;
+            text-align: center;
+        }
+
+        .section-header p {
+            max-width: 650px;
+            margin: 1rem auto 0;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--afatech-gradient-horizontal);
+            border-radius: 2px;
+        }
+
+        /* HERO */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(236, 72, 153, 0.08));
+            padding: 6rem 0;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 4rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 6px;
+            background: rgba(124, 58, 237, 0.08);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--afatech-gradient-horizontal);
+            border-radius: 6px;
+            transition: width 1.8s cubic-bezier(0.2, 0.8, 0.4, 1);
+        }
+
+        /* Carte de don */
+        .donation-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-light);
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            padding: 1.8rem;
+        }
+
+        .donation-card:hover, .donation-card.active {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover);
+            border-color: var(--afatech-violet);
+        }
+
+        .donation-card.active::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 2px solid var(--afatech-violet);
+            border-radius: 1.5rem;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .donation-amount {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--afatech-violet);
+            margin: 1rem 0;
+            line-height: 1;
+        }
+
+        .donation-benefits {
+            list-style: none;
+            padding: 0;
+            margin: 1.2rem 0;
+        }
+
+        .donation-benefits li {
+            margin: 0.65rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .donation-benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--afatech-gradient-horizontal);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        /* Impact & Trust */
+        .impact-item, .trust-badge {
+            background: white;
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+            margin: 0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .impact-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .impact-icon, .trust-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--afatech-gradient-horizontal);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin: 0 auto 1.2rem;
+        }
+
+        /* Certificat */
+        .certificate {
+            background: linear-gradient(145deg, #f9f9ff, #f0f0ff);
+            border: 6px solid var(--afatech-violet);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            max-width: 500px;
+            margin: 3rem auto;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+        }
+
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--afatech-gradient-horizontal);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .certificate-amount {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--afatech-pink);
+            margin: 0.8rem 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0e0e1e;
+            color: #f0f0f8;
+            padding: 4.5rem 0 2.5rem;
+            margin-top: 5rem;
+        }
+
+        .footer-title {
+            color: var(--afatech-pink);
+            font-weight: 700;
+            margin-bottom: 1.4rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-link {
+            color: #d0d0e0;
+            text-decoration: none;
+            transition: color 0.25s, transform 0.2s;
+            font-size: 1.02rem;
+            line-height: 1.6;
+            display: inline-block;
+            padding: 0.2rem 0;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .social-icon:hover {
+            background: var(--afatech-violet);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .footer-copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 2rem;
+            margin-top: 2.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section { padding: 4rem 0; }
+            h1 { font-size: 2.5rem; }
+            .donation-amount { font-size: 2rem; }
+            .btn-afatech { font-size: 1.05rem; padding: 0.75rem 1.8rem; }
+            .section-header { margin-bottom: 2.5rem; }
+            .section-header::after { width: 60px; }
+            .progress-container { padding: 1.5rem; margin: 3rem 0; }
+            .certificate { padding: 1.5rem; margin: 2.5rem auto; }
+            footer { padding: 3.5rem 0 2rem; }
+            .footer-title { font-size: 1.15rem; }
+            .footer-link { font-size: 1rem; }
+            .footer-copyright { margin-top: 2.2rem; padding-top: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section { padding: 3rem 0; }
+            h1 { font-size: 2.1rem; }
+            .section-header p { font-size: 1rem; }
+            .donation-card { padding: 1.4rem; }
+            .donation-amount { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm py-3">
+        <div class="container">
+            <a class="btn btn-outline-secondary btn-sm me-2 px-3 py-2 rounded-pill" href="index.html">
+                <i class="fas fa-arrow-left me-1"></i> Accueil
+            </a>
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="me-2">
+                    <img src="https://placehold.co/48x48/7c3aed/ffffff?text=AF" alt="Logo AFATECH" class="rounded-circle" style="border: 2px solid rgba(124, 58, 237, 0.3);">
+                </div>
+                <span class="text-gradient-afatech fw-bold" style="font-size: 1.5rem;">AFATECH</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#options">Faire un don</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="fw-bold mb-4 text-gradient-afatech">Soutenez l’Excellence Féminine en Technologie</h1>
+            <p class="fs-5 mb-5 text-dark" style="max-width: 750px; margin: 0 auto;">
+                Votre don finance la formation, l’innovation et l’entrepreneuriat féminin dans la tech en Afrique de l’Ouest.
+            </p>
+            <a href="#options" class="btn btn-afatech px-5 py-3">
+                <i class="fas fa-donate me-2"></i> Faire un don
+            </a>
+        </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="progress-container">
+                <div class="text-center mb-3">
+                    <h3 class="text-violet fw-bold">Objectif : 2 000 000 FCFA</h3>
+                    <p class="text-muted">Collecté : <strong id="currentAmount">1 287 500</strong> FCFA</p>
+                </div>
+                <div class="progress mb-3">
+                    <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+                </div>
+                <div class="text-center">
+                    <span class="fw-bold text-violet">Objectif atteint à <span id="progressPercentage">0%</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="py-6">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-gradient-afatech">Votre don a un impact mesurable</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="impact-item text-center">
+                        <div class="impact-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4 class="mb-2">Formation</h4>
+                        <p class="mb-0"><strong>200 000 FCFA</strong> = 1 an de formation en IA pour 10 jeunes femmes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="impact-item text-center">
+                        <div class="impact-icon"><i class="fas fa-rocket"></i></div>
+                        <h4 class="mb-2">Innovation</h4>
+                        <p class="mb-0"><strong>750 000 FCFA</strong> = financement d’un incubateur tech.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="impact-item text-center">
+                        <div class="impact-icon"><i class="fas fa-briefcase"></i></div>
+                        <h4 class="mb-2">Emploi</h4>
+                        <p class="mb-0"><strong>1 500 000 FCFA</strong> = création de 5 startups tech féminines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPTIONS -->
+    <section class="py-6 bg-light" id="options">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-gradient-afatech">Choisissez votre niveau d’impact</h2>
+                <p>Contribuez selon vos moyens. Chaque don compte.</p>
+            </div>
+            <div class="row g-4 justify-content-center" data-aos="fade-up">
+                <div class="col-md-6 col-lg-3">
+                    <div class="donation-card position-relative" data-amount="200000" onclick="selectDonation(this, 200000)">
+                        <div class="text-center">
+                            <div class="donation-amount">200 000</div>
+                            <h5 class="mb-3">Soutien stratégique</h5>
+                            <ul class="donation-benefits">
+                                <li>1 an de formation</li>
+                                <li>Mentorat intensif</li>
+                                <li>Accès à l’innovation lab</li>
+                            </ul>
+                            <button class="btn btn-outline-afatech w-100 py-2 mt-3" onclick="event.stopPropagation(); selectDonation(this.closest('.donation-card'), 200000)">
+                                Soutenir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="donation-card" data-amount="500000" onclick="selectDonation(this, 500000)">
+                        <div class="text-center">
+                            <div class="donation-amount">500 000</div>
+                            <h5 class="mb-3">Partenaire de projet</h5>
+                            <ul class="donation-benefits">
+                                <li>Financement d’un module</li>
+                                <li>Visibilité dans nos rapports</li>
+                                <li>Visite du centre</li>
+                            </ul>
+                            <button class="btn btn-outline-afatech w-100 py-2 mt-3" onclick="event.stopPropagation(); selectDonation(this.closest('.donation-card'), 500000)">
+                                Soutenir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="donation-card active" data-amount="1000000" onclick="selectDonation(this, 1000000)">
+                        <div class="text-center">
+                            <div class="donation-amount">1 000 000</div>
+                            <h5 class="mb-3">Soutien transformationnel</h5>
+                            <ul class="donation-benefits">
+                                <li>Incubation de startups</li>
+                                <li>Parrainage de 5 bénéficiaires</li>
+                                <li>Reconnaissance officielle</li>
+                            </ul>
+                            <button class="btn btn-outline-afatech w-100 py-2 mt-3" onclick="event.stopPropagation(); selectDonation(this.closest('.donation-card'), 1000000)">
+                                Soutenir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5 pt-3">
+                <p class="text-muted mb-3">Ou entrez votre montant personnalisé</p>
+                <div class="input-group" style="max-width: 320px; margin: 0 auto;">
+                    <input type="number" class="form-control" id="customAmount" placeholder="200 000 FCFA min" min="200000">
+                    <button class="btn btn-afatech" onclick="setCustomDonation()">Valider</button>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <div class="btn-group" role="group">
+                    <button class="btn btn-outline-afatech active" onclick="setDonationType('unique')">Don unique</button>
+                    <button class="btn btn-outline-afatech" onclick="setDonationType('monthly')">Don mensuel</button>
+                </div>
+            </div>
+
+            <div class="text-center mt-5 pt-2">
+                <button class="btn btn-afatech px-5 py-3" onclick="openDonationModal()">
+                    Faire un don de <span id="selectedAmount">1 000 000</span> FCFA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- REÇU FISCAL -->
+    <section class="py-6">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-gradient-afatech">Reçu fiscal automatique</h2>
+                <p>Votre don est déductible à 66 % de votre impôt sur le revenu.</p>
+            </div>
+            <div class="certificate">
+                <h3 class="mb-3">REÇU DE DONS</h3>
+                <p>Association : <strong>AFATECH</strong></p>
+                <p>Montant : <span class="certificate-amount"><span id="certificateAmount">1 000 000</span> FCFA</span></p>
+                <p>Type : <span id="certificateType">Don unique</span></p>
+                <p class="text-muted small mt-2">Un reçu officiel vous sera envoyé par email.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIANCE -->
+    <section class="py-6 bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-gradient-afatech">Transparence & Sécurité</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="trust-badge text-center">
+                        <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h5 class="mb-2">Sécurité bancaire</h5>
+                        <p class="mb-0">Paiements cryptés SSL. Aucune donnée bancaire n’est stockée.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="trust-badge text-center">
+                        <div class="trust-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <h5 class="mb-2">Transparence</h5>
+                        <p class="mb-0">80 % des fonds vont aux programmes. Rapport annuel disponible.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="trust-badge text-center">
+                        <div class="trust-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h5 class="mb-2">Impact vérifié</h5>
+                        <p class="mb-0">Chaque projet est suivi et évalué trimestriellement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-6">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="text-gradient-afatech">Questions fréquentes</h2>
+            </div>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Mon don est-il déductible d’impôt ?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Oui. AFATECH est une ONG reconnue d’utilité publique. Vos dons sont déductibles à 66 % de votre impôt sur le revenu (particuliers) ou 60 % pour les entreprises.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Quels sont les modes de paiement ?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Nous acceptons les cartes bancaires (Visa, Mastercard), Mobile Money (Orange, Wave), virements bancaires et espèces. Toutes les transactions sont sécurisées.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item mb-3 border-0 shadow-sm rounded-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Puis-je affecter mon don à un projet spécifique ?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Oui. Lors de votre don, vous pouvez choisir d’affecter votre contribution à un projet précis (formation, incubation, matériel, etc.).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-3">
+                    <h5 class="footer-title">AFATECH</h5>
+                    <p class="text-white-75">
+                        Association des Femmes Africaines en Technologies. Soutien à l’excellence féminine dans la tech.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Liens rapides</h5>
+                    <div class="d-flex flex-column gap-2">
+                        <a class="footer-link" href="index.html">Accueil</a>
+                        <a class="footer-link" href="projets.html">Projets</a>
+                        <a class="footer-link" href="#options">Faire un don</a>
+                        <a class="footer-link" href="contact.html">Contact</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Domaines d'impact</h5>
+                    <div class="d-flex flex-column gap-2">
+                        <span class="text-white-75">Tech & Innovation</span>
+                        <span class="text-white-75">AgriTech</span>
+                        <span class="text-white-75">Énergie propre</span>
+                        <span class="text-white-75">Éducation numérique</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="d-flex gap-3 mt-2">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-copyright text-center">
+                <small class="text-white-75">© 2025 <strong class="text-afatech">AFATECH</strong>. Tous droits réservés.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DON -->
+    <div class="modal fade" id="donationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-header" style="background: var(--afatech-gradient); color: white; border-radius: 1rem 1rem 0 0;">
+                    <h5 class="modal-title">Finaliser votre don</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <p><strong>Montant :</strong> <span id="modalAmount">1 000 000 FCFA</span></p>
+                        <p><strong>Type :</strong> <span id="modalType">Don unique</span></p>
+                    </div>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-medium">Nom complet</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-medium">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="anonymous">
+                            <label class="form-check-label" for="anonymous">Don anonyme</label>
+                        </div>
+                        <button type="button" class="btn btn-afatech w-100 py-3" onclick="alert('Merci pour votre générosité ! Un reçu fiscal vous sera envoyé par email.')">
+                            Confirmer le don
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        let selectedAmount = 1000000;
+        let donationType = 'unique';
+
+        function selectDonation(card, amount) {
+            document.querySelectorAll('.donation-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            selectedAmount = amount;
+            updateDisplay();
+        }
+
+        function setCustomDonation() {
+            const val = parseInt(document.getElementById('customAmount').value);
+            if (val >= 200000) {
+                selectedAmount = val;
+                document.querySelectorAll('.donation-card').forEach(c => c.classList.remove('active'));
+                updateDisplay();
+            } else if (!isNaN(val)) {
+                alert('Le montant minimum est de 200 000 FCFA.');
+                document.getElementById('customAmount').value = '';
+            }
+        }
+
+        function setDonationType(type) {
+            document.querySelectorAll('.btn-group .btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            donationType = type;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const formatted = selectedAmount.toLocaleString();
+            document.getElementById('selectedAmount').textContent = formatted;
+            document.getElementById('certificateAmount').textContent = formatted;
+            document.getElementById('modalAmount').textContent = formatted + ' FCFA';
+            const typeText = donationType === 'unique' ? 'Don unique' : 'Don mensuel';
+            document.getElementById('certificateType').textContent = typeText;
+            document.getElementById('modalType').textContent = typeText;
+        }
+
+        window.addEventListener('load', () => {
+            const target = 64.4;
+            const bar = document.getElementById('progressBar');
+            const perc = document.getElementById('progressPercentage');
+            const curr = document.getElementById('currentAmount');
+            let val = 0;
+            const int = setInterval(() => {
+                val += 0.6;
+                if (val >= target) {
+                    val = target;
+                    clearInterval(int);
+                }
+                bar.style.width = val + '%';
+                perc.textContent = Math.round(val) + '%';
+                curr.textContent = Math.round(1287500 * val / 100).toLocaleString();
+            }, 40);
+        });
+
+        function openDonationModal() {
+            if (selectedAmount < 200000) {
+                alert('Veuillez choisir un montant minimum de 200 000 FCFA.');
+                return;
+            }
+            updateDisplay();
+            new bootstrap.Modal(document.getElementById('donationModal')).show();
+        }
+    </script>
+</body>
+</html>

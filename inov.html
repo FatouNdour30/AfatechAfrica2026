@@ -1,0 +1,1496 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AFATECH - Top 25 Projets Stratégiques</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --afatech-violet: #7c3aed;
+            --afatech-pink: #ec4899;
+            --afatech-yellow: #fbbf24;
+            --afatech-gradient: linear-gradient(135deg, #7c3aed, #ec4899);
+            --afatech-gradient-horizontal: linear-gradient(90deg, #7c3aed, #ec4899);
+            --gray-light: #f8f9fa;
+            --gray-medium: #e9ecef;
+            --text-dark: #1a1a1a;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --card-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+            --card-hover: 0 25px 50px rgba(124, 58, 237, 0.2);
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--white);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .text-afatech {
+            background: var(--afatech-gradient-horizontal);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+        .text-gradient-afatech {
+            background: var(--afatech-gradient-horizontal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        .btn-afatech {
+            background: var(--afatech-gradient-horizontal);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .btn-afatech:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(124, 58, 237, 0.6);
+        }
+        .btn-outline-afatech {
+            color: var(--afatech-violet);
+            border: 2px solid var(--afatech-violet);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .btn-outline-afatech:hover {
+            background: var(--afatech-violet);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+        }
+        .btn-warning-custom {
+            background: var(--afatech-yellow);
+            color: #1a1a1a;
+            border: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .btn-warning-custom:hover {
+            background: #f59e0b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+        }
+        .project-card {
+            background: var(--white);
+            border-radius: 1.8rem;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+            box-shadow: var(--card-shadow);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(124, 58, 237, 0.1);
+        }
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--card-hover);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--afatech-gradient-horizontal);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+            z-index: 2;
+        }
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+        .project-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--afatech-gradient-horizontal);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+        }
+        .project-number {
+            background: var(--afatech-gradient-horizontal);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            position: absolute;
+            top: -30px;
+            right: 30px;
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+            z-index: 2;
+            border: 4px solid var(--white);
+        }
+        .project-content {
+            padding: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--afatech-violet);
+            transition: color 0.3s ease;
+        }
+        .project-card:hover .project-title {
+            color: var(--afatech-pink);
+        }
+        .project-subtitle {
+            font-style: italic;
+            color: var(--afatech-pink);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .project-description {
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+        .badge-afatech {
+            background: var(--afatech-gradient-horizontal);
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2);
+        }
+        .section-header {
+            position: relative;
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--afatech-gradient-horizontal);
+            border-radius: 2px;
+        }
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--afatech-violet);
+            color: var(--afatech-violet);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--afatech-gradient-horizontal);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+        .filter-btn:hover::before, .filter-btn.active::before {
+            width: 100%;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+        }
+        .search-container {
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+        }
+        .search-input {
+            border: 2px solid var(--afatech-violet);
+            border-radius: 50px;
+            padding: 0.9rem 1.8rem;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+            border-color: var(--afatech-pink);
+            transform: translateY(-2px);
+        }
+        .input-group-text {
+            background: var(--afatech-violet);
+            color: white;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            padding: 0.9rem 1.5rem;
+        }
+        .results-count {
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 50px;
+            padding: 0.7rem 1.8rem;
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--afatech-violet);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.3s ease;
+        }
+        .results-count:hover {
+            transform: scale(1.05);
+            background: rgba(124, 58, 237, 0.15);
+        }
+        .hero-section {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(236, 72, 153, 0.15));
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.1), transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1), transparent 35%);
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .hero-content .lead {
+            font-size: 1.4rem;
+            opacity: 0.9;
+        }
+        .glass-navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+            padding: 1rem 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .glass-navbar.scrolled {
+            padding: 0.7rem 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        .navbar-brand {
+            transition: transform 0.3s ease;
+        }
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem !important;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--afatech-gradient-horizontal);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 70%;
+        }
+        .project-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(124, 58, 237, 0.2);
+        }
+        .stat-item {
+            text-align: center;
+            color: var(--afatech-violet);
+            font-weight: 600;
+        }
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+        .hover-lift-outline:hover {
+            transform: translateY(-5px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        .form-control:focus {
+            border-color: var(--afatech-violet);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+        }
+        @media (max-width: 768px) {
+            .project-title {
+                font-size: 1.4rem;
+            }
+            .hero-section {
+                padding: 4rem 0;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content .lead {
+                font-size: 1.2rem;
+            }
+            .btn-afatech {
+                font-size: 1.1rem;
+                padding: 0.7rem 1.8rem;
+            }
+            .project-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                top: -25px;
+                right: 20px;
+            }
+            .project-image {
+                height: 180px;
+            }
+            .project-content {
+                padding: 1.5rem;
+            }
+            .results-count {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+        @media (max-width: 576px) {
+            .filter-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .filter-btn {
+                width: 80%;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .btn-afatech, .btn-outline-afatech {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .category-icon {
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+        .category-climate .category-icon {
+            background: rgba(124, 58, 237, 0.1);
+            color: var(--afatech-violet);
+        }
+        .category-agritech .category-icon {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+        }
+        .category-youth .category-icon {
+            background: rgba(236, 72, 153, 0.1);
+            color: var(--afatech-pink);
+        }
+        .category-energy .category-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg glass-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="position-relative pulse-animation">
+                    <img src="images/original.png" alt="Logo AFATECH" class="rounded-circle me-3" width="70" style="border: 3px solid rgba(124, 58, 237, 0.3);">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 rounded-circle border border-3 border-white" style="animation: rotate 3s linear infinite; opacity: 0.3;"></div>
+                </div>
+                <span class="text-gradient-afatech fw-bold" style="font-size: 1.6rem;">AFATECH</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projets">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="accueil">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="display-3 fw-bold mb-4 text-gradient-afatech" style="letter-spacing: -1px;">
+                    Top 25 des Projets AFATECH
+                </h1>
+                <p class="lead fs-3 mb-5" style="line-height: 1.7; color: var(--text-dark);">
+                    Des initiatives stratégiques pour transformer le paysage technologique africain par le leadership féminin
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-4">
+                    <a href="#projets" class="btn btn-afatech px-5 py-3 rounded-pill shadow-lg hover-lift">
+                        <i class="fas fa-search me-2"></i> Explorer les Projets
+                    </a>
+                    <a href="#contact" class="btn btn-outline-afatech px-5 py-3 rounded-pill hover-lift-outline">
+                        <i class="fas fa-envelope me-2"></i> Nous contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- PROJECTS SECTION -->
+    <section class="py-8" id="projets" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="section-header text-center mb-6">
+                <h2 class="display-5 fw-bold text-gradient-afatech">Nos 25 Projets Stratégiques</h2>
+                <p class="lead text-muted mt-3" style="max-width: 700px; margin: 0 auto;">
+                    Une collection d'initiatives innovantes pour l'autonomisation des jeunes et des femmes par la technologie
+                </p>
+            </div>
+            <!-- SEARCH AND FILTER -->
+            <div class="search-container mb-6">
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fas fa-search text-white"></i>
+                    </span>
+                    <input type="text" class="form-control search-input" placeholder="Rechercher un projet..." id="searchInput">
+                </div>
+            </div>
+            <div class="filter-container mb-6">
+                <button class="filter-btn active" data-filter="all">Tous les projets</button>
+                <button class="filter-btn" data-filter="climate">Climat & Environnement</button>
+                <button class="filter-btn" data-filter="agritech">AgriTech & Alimentation</button>
+                <button class="filter-btn" data-filter="youth">Jeunesse & Leadership</button>
+                <button class="filter-btn" data-filter="energy">Énergie & Innovation</button>
+            </div>
+            <div class="results-count mb-4">
+                <i class="fas fa-list me-2"></i> 25 projets trouvés
+            </div>
+            <!-- PROJECTS GRID -->
+            <div class="row g-5" id="projectsGrid">
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/green.jpg" alt="AFATECH Green Tech Hub" class="img-fluid">
+                            <div class="project-tag">Climat & Innovation</div>
+                        </div>
+                        <div class="project-number">01</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Green Tech Hub</h3>
+                            <p class="project-subtitle">"Autonomiser la jeunesse sénégalaise pour créer des solutions numériques face aux défis climatiques"</p>
+                            <p class="project-description">
+                                Ateliers numériques, hackathons verts, mentorat et développement de prototypes pour la gestion de l'eau et la protection de l'environnement.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-leaf category-icon"></i> Climat & Innovation</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">500+</div>
+                                    <div class="stat-label">Bénéficiaires</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Ateliers/an</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-aos-delay="100" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/digital.jpg" alt="AFATECH Digital Lab" class="img-fluid">
+                            <div class="project-tag">Digital & Durabilité</div>
+                        </div>
+                        <div class="project-number">02</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Digital Lab</h3>
+                            <p class="project-subtitle">"Former les jeunes à concevoir des solutions digitales qui protègent notre planète"</p>
+                            <p class="project-description">
+                                Programmes de formation en coding, applications mobiles pour le climat, projets collaboratifs.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-laptop-code category-icon"></i> Digital & Durabilité</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">300+</div>
+                                    <div class="stat-label">Développeurs</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Applications</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-aos-delay="200" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/climate.jpg" alt="AFATECH Code & Climate" class="img-fluid">
+                            <div class="project-tag">Tech & Climat</div>
+                        </div>
+                        <div class="project-number">03</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Code & Climate</h3>
+                            <p class="project-subtitle">"Tech et innovation au service de la durabilité"</p>
+                            <p class="project-description">
+                                Hackathons numériques ciblant les problématiques environnementales locales.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-code category-icon"></i> Tech & Climat</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">25+</div>
+                                    <div class="stat-label">Hackathons</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">150+</div>
+                                    <div class="stat-label">Prototypes</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="300" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/techno.jpg" alt="AFATECH Smart Innovators" class="img-fluid">
+                            <div class="project-tag">Innovation Sociale</div>
+                        </div>
+                        <div class="project-number">04</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Smart Innovators</h3>
+                            <p class="project-subtitle">"Empowerment des jeunes pour un impact social et environnemental"</p>
+                            <p class="project-description">
+                                Création de solutions numériques pour améliorer la vie des communautés.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-lightbulb category-icon"></i> Innovation Sociale</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">400+</div>
+                                    <div class="stat-label">Innovateurs</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <div class="stat-label">Solutions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 5 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="400" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/skills.jpg" alt="AFATECH Digital Skills Hub" class="img-fluid">
+                            <div class="project-tag">Compétences Numériques</div>
+                        </div>
+                        <div class="project-number">05</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Digital Skills Hub</h3>
+                            <p class="project-subtitle">"Compétences numériques pour relever les défis du 21e siècle"</p>
+                            <p class="project-description">
+                                Bootcamps, ateliers pratiques et mentoring en technologies digitales.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-graduation-cap category-icon"></i> Compétences Numériques</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">1000+</div>
+                                    <div class="stat-label">Apprenants</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Bootcamps</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 6 -->
+                <div class="col-md-6 col-lg-4 category-agritech" data-aos="fade-up" data-aos-delay="500" data-category="agritech">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/agri.jpg" alt="AFATECH AgriTech Hub" class="img-fluid">
+                            <div class="project-tag">Agriculture & Technologie</div>
+                        </div>
+                        <div class="project-number">06</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH AgriTech Hub</h3>
+                            <p class="project-subtitle">"Former les jeunes à des pratiques agricoles responsables et connectées"</p>
+                            <p class="project-description">
+                                Formation aux outils numériques pour l'agriculture intelligente et durable.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-seedling category-icon"></i> Agriculture & Technologie</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">200+</div>
+                                    <div class="stat-label">Agriculteurs</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">Fermes</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 7 -->
+                <div class="col-md-6 col-lg-4 category-agritech" data-aos="fade-up" data-aos-delay="600" data-category="agritech">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/mic.jpg" alt="AFATECH Green Farming Lab" class="img-fluid">
+                            <div class="project-tag">Agriculture Connectée</div>
+                        </div>
+                        <div class="project-number">07</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Green Farming Lab</h3>
+                            <p class="project-subtitle">"Allier technologie et agriculture pour une sécurité alimentaire durable"</p>
+                            <p class="project-description">
+                                Démonstrations pratiques, ateliers sur l'agriculture digitale et gestion des cultures.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-tractor category-icon"></i> Agriculture Connectée</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">80+</div>
+                                    <div class="stat-label">Formations</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">25</div>
+                                    <div class="stat-label">Technologies</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 8 -->
+                <div class="col-md-6 col-lg-4 category-agritech" data-aos="fade-up" data-aos-delay="700" data-category="agritech">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/famine.jpg" alt="AFATECH Food Security Innovators" class="img-fluid">
+                            <div class="project-tag">Sécurité Alimentaire</div>
+                        </div>
+                        <div class="project-number">08</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Food Security Innovators</h3>
+                            <p class="project-subtitle">"Réduire la faim grâce à la technologie et l'innovation"</p>
+                            <p class="project-description">
+                                Applications et outils digitaux pour améliorer la production et distribution alimentaire.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-apple-alt category-icon"></i> Sécurité Alimentaire</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">50,000+</div>
+                                    <div class="stat-label">Personnes impactées</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">5</div>
+                                    <div class="stat-label">Applications</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 9 -->
+                <div class="col-md-6 col-lg-4 category-agritech" data-aos="fade-up" data-aos-delay="800" data-category="agritech">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/urban.jpg" alt="AFATECH Urban Garden Lab" class="img-fluid">
+                            <div class="project-tag">Agriculture Urbaine</div>
+                        </div>
+                        <div class="project-number">09</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Urban Garden Lab</h3>
+                            <p class="project-subtitle">"Transformer les espaces urbains en fermes durables"</p>
+                            <p class="project-description">
+                                Ateliers de jardinage connecté, sensibilisation à la permaculture urbaine.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-city category-icon"></i> Agriculture Urbaine</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">30+</div>
+                                    <div class="stat-label">Jardins urbains</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">1000+</div>
+                                    <div class="stat-label">Citoyens</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 10 -->
+                <div class="col-md-6 col-lg-4 category-agritech" data-aos="fade-up" data-aos-delay="900" data-category="agritech">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/lab.jpg" alt="AFATECH AgriLab" class="img-fluid">
+                            <div class="project-tag">Développement Rural</div>
+                        </div>
+                        <div class="project-number">10</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH AgriLab</h3>
+                            <p class="project-subtitle">"Numérique et innovation pour dynamiser le secteur agricole rural"</p>
+                            <p class="project-description">
+                                Formations pratiques en agriculture digitale et gestion de projets locaux.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-landmark category-icon"></i> Développement Rural</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">15+</div>
+                                    <div class="stat-label">Communautés</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <div class="stat-label">Projets</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 11 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="1000" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/wom.jpg" alt="AFATECH Youth Empowerment Hub" class="img-fluid">
+                            <div class="project-tag">Autonomisation</div>
+                        </div>
+                        <div class="project-number">11</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Youth Empowerment Hub</h3>
+                            <p class="project-subtitle">"Capaciter les jeunes pour créer un impact durable dans leur communauté"</p>
+                            <p class="project-description">
+                                Ateliers de leadership, formations numériques et mentorat.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-users category-icon"></i> Autonomisation</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">600+</div>
+                                    <div class="stat-label">Jeunes formés</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">20+</div>
+                                    <div class="stat-label">Leaders</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 12 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="1100" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/com.jpg" alt="AFATECH Learning Lab" class="img-fluid">
+                            <div class="project-tag">Éducation Inclusive</div>
+                        </div>
+                        <div class="project-number">12</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Learning Lab</h3>
+                            <p class="project-subtitle">"Offrir à chaque jeune les clés pour apprendre et innover"</p>
+                            <p class="project-description">
+                                Formation digitale, tutorat, hackathons éducatifs.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-book-open category-icon"></i> Éducation Inclusive</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">800+</div>
+                                    <div class="stat-label">Étudiants</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">30+</div>
+                                    <div class="stat-label">Cours</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 13 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="1200" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/creation.jpg" alt="AFATECH Community Innovators" class="img-fluid">
+                            <div class="project-tag">Innovation Locale</div>
+                        </div>
+                        <div class="project-number">13</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Community Innovators</h3>
+                            <p class="project-subtitle">"Encourager la créativité des jeunes pour des solutions locales"</p>
+                            <p class="project-description">
+                                Projets collaboratifs numériques pour répondre aux besoins communautaires.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-hands-helping category-icon"></i> Innovation Locale</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">45+</div>
+                                    <div class="stat-label">Communautés</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">120+</div>
+                                    <div class="stat-label">Projets</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 14 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="1300" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/may.jpg" alt="AFATECH Future Leaders Hub" class="img-fluid">
+                            <div class="project-tag">Leadership</div>
+                        </div>
+                        <div class="project-number">14</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Future Leaders Hub</h3>
+                            <p class="project-subtitle">"Former les leaders de demain dans un monde numérique et durable"</p>
+                            <p class="project-description">
+                                Ateliers leadership, mentoring et projets numériques concrets.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-crown category-icon"></i> Leadership</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">100+</div>
+                                    <div class="stat-label">Leaders</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Programmes</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 15 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="1400" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/ino.jpg" alt="AFATECH Skills & Innovation Lab" class="img-fluid">
+                            <div class="project-tag">Innovation Pratique</div>
+                        </div>
+                        <div class="project-number">15</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Skills & Innovation Lab</h3>
+                            <p class="project-subtitle">"Accompagner les jeunes à transformer leurs idées en solutions réelles"</p>
+                            <p class="project-description">
+                                Programmes pratiques en innovation digitale et projets pilotes.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-tools category-icon"></i> Innovation Pratique</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">200+</div>
+                                    <div class="stat-label">Prototypes</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">25+</div>
+                                    <div class="stat-label">Startups</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 16 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-aos-delay="1500" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/clim.jpg" alt="AFATECH Climate Action Hub" class="img-fluid">
+                            <div class="project-tag">Action Climatique</div>
+                        </div>
+                        <div class="project-number">16</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Climate Action Hub</h3>
+                            <p class="project-subtitle">"Former les jeunes à des projets concrets pour le climat et l'environnement"</p>
+                            <p class="project-description">
+                                Hackathons verts, ateliers numériques et solutions locales pour la gestion de l'eau.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-tree category-icon"></i> Action Climatique</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">300+</div>
+                                    <div class="stat-label">Activistes</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <div class="stat-label">Campagnes</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 17 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-aos-delay="1600" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/rim.jpg" alt="AFATECH EcoLab" class="img-fluid">
+                            <div class="project-tag">Écologie & Numérique</div>
+                        </div>
+                        <div class="project-number">17</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH EcoLab</h3>
+                            <p class="project-subtitle">"Allier technologie et écologie pour un futur responsable"</p>
+                            <p class="project-description">
+                                Projets digitaux pour sensibiliser et résoudre les problématiques environnementales.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-recycle category-icon"></i> Écologie & Numérique</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">40+</div>
+                                    <div class="stat-label">Projets</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100,000+</div>
+                                    <div class="stat-label">Personnes sensibilisées</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 18 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-aos-delay="1700" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/planéte.jpg" alt="AFATECH Green Innovators Lab" class="img-fluid">
+                            <div class="project-tag">Innovation Verte</div>
+                        </div>
+                        <div class="project-number">18</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Green Innovators Lab</h3>
+                            <p class="project-subtitle">"Encourager les jeunes à inventer des solutions pour préserver la planète"</p>
+                            <p class="project-description">
+                                Développement d'applications et prototypes environnementaux.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-leaf category-icon"></i> Innovation Verte</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">150+</div>
+                                    <div class="stat-label">Innovateurs</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">35+</div>
+                                    <div class="stat-label">Solutions vertes</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 19 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-aos-delay="1800" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/hydrique.jpg" alt="AFATECH Water & Climate Hub" class="img-fluid">
+                            <div class="project-tag">Gestion de l'Eau</div>
+                        </div>
+                        <div class="project-number">19</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Water & Climate Hub</h3>
+                            <p class="project-subtitle">"Former les jeunes à protéger et gérer les ressources hydriques"</p>
+                            <p class="project-description">
+                                Outils numériques pour le suivi de l'eau et campagnes de sensibilisation.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-tint category-icon"></i> Gestion de l'Eau</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">20+</div>
+                                    <div class="stat-label">Rivières</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <div class="stat-label">Capteurs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 20 -->
+                <div class="col-md-6 col-lg-4 category-climate" data-aos="fade-up" data-aos-delay="1900" data-category="climate">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/natural.jpg" alt="AFATECH Nature Tech Lab" class="img-fluid">
+                            <div class="project-tag">Biodiversité</div>
+                        </div>
+                        <div class="project-number">20</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Nature Tech Lab</h3>
+                            <p class="project-subtitle">"Technologie et innovation pour préserver la biodiversité"</p>
+                            <p class="project-description">
+                                Applications, capteurs et prototypes pour la protection des écosystèmes.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-dove category-icon"></i> Biodiversité</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">15+</div>
+                                    <div class="stat-label">Écosystèmes</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100+</div>
+                                    <div class="stat-label">Espèces protégées</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 21 -->
+                <div class="col-md-6 col-lg-4 category-energy" data-aos="fade-up" data-aos-delay="2000" data-category="energy">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/énergie.jpg" alt="AFATECH Clean Energy Hub" class="img-fluid">
+                            <div class="project-tag">Énergie Propre</div>
+                        </div>
+                        <div class="project-number">21</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Clean Energy Hub</h3>
+                            <p class="project-subtitle">"Former la jeunesse aux technologies énergétiques renouvelables"</p>
+                            <p class="project-description">
+                                Ateliers sur l'énergie solaire, éolienne et projets pilotes numériques.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-solar-panel category-icon"></i> Énergie Propre</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">250+</div>
+                                    <div class="stat-label">Techniciens</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <div class="stat-label">Installations</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 22 -->
+                <div class="col-md-6 col-lg-4 category-energy" data-aos="fade-up" data-aos-delay="2100" data-category="energy">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/solar.jpg" alt="AFATECH Solar Lab" class="img-fluid">
+                            <div class="project-tag">Énergie Solaire</div>
+                        </div>
+                        <div class="project-number">22</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Solar Lab</h3>
+                            <p class="project-subtitle">"Allier numérique et énergie propre pour un futur durable"</p>
+                            <p class="project-description">
+                                Développement d'applications et outils de suivi pour l'énergie solaire.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-sun category-icon"></i> Énergie Solaire</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">100+</div>
+                                    <div class="stat-label">KwP installés</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">30+</div>
+                                    <div class="stat-label">Communautés</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 23 -->
+                <div class="col-md-6 col-lg-4 category-energy" data-aos="fade-up" data-aos-delay="2200" data-category="energy">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/or.jpg" alt="AFATECH Smart Energy Innovators" class="img-fluid">
+                            <div class="project-tag">Innovation Énergétique</div>
+                        </div>
+                        <div class="project-number">23</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Smart Energy Innovators</h3>
+                            <p class="project-subtitle">"Former les jeunes à innover dans le secteur énergétique"</p>
+                            <p class="project-description">
+                                Projets numériques pour l'efficacité énergétique et les énergies renouvelables.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-bolt category-icon"></i> Innovation Énergétique</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">40+</div>
+                                    <div class="stat-label">Innovations</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">200+</div>
+                                    <div class="stat-label">Consommateurs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 24 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="2300" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/durable.jpg" alt="AFATECH Innovation Hub" class="img-fluid">
+                            <div class="project-tag">Innovation Intégrée</div>
+                        </div>
+                        <div class="project-number">24</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH Innovation Hub</h3>
+                            <p class="project-subtitle">"Former les jeunes pour créer des solutions intégrées et durables"</p>
+                            <p class="project-description">
+                                Hackathons, ateliers et prototypes multi-sectoriels.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-cube category-icon"></i> Innovation Intégrée</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <div class="stat-label">Secteurs</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100+</div>
+                                    <div class="stat-label">Solutions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 25 -->
+                <div class="col-md-6 col-lg-4 category-youth" data-aos="fade-up" data-aos-delay="2400" data-category="youth">
+                    <div class="project-card h-100">
+                        <div class="project-image">
+                            <img src="images/next.jpg" alt="AFATECH NextGen Lab" class="img-fluid">
+                            <div class="project-tag">Génération Future</div>
+                        </div>
+                        <div class="project-number">25</div>
+                        <div class="project-content">
+                            <h3 class="project-title">AFATECH NextGen Lab</h3>
+                            <p class="project-subtitle">"Encourager la prochaine génération à innover pour un futur durable"</p>
+                            <p class="project-description">
+                                Programmes éducatifs et projets concrets combinant numérique et durabilité.
+                            </p>
+                            <span class="badge-afatech"><i class="fas fa-graduation-cap category-icon"></i> Génération Future</span>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">1000+</div>
+                                    <div class="stat-label">Élèves</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">50+</div>
+                                    <div class="stat-label">Écoles</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CALL TO ACTION -->
+    <section class="py-8 mt-md-5" style="background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-5 fw-bold mb-4" style="background: linear-gradient(90deg, #ffffff, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Rejoignez la Révolution Technologique Féminine
+                    </h2>
+                    <p class="lead opacity-90 mb-5" style="line-height: 1.7; color: #ffffff;">
+                        Devenez actrice du changement numérique au féminin ! Que vous soyez une future apprenante, une mentore ou une partenaire, votre contribution fera la différence.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#contact" class="btn btn-lg btn-outline-light mb-5 px-6 py-3 rounded-pill hover-lift-outline text-white fw-semibold" style="border: 2px solid white;">
+                            <i class="fas fa-envelope me-2"></i> Nous contacter
+                        </a>
+                        <a href="#" class="btn btn-lg btn-warning-custom px-6 mb-5 py-3 rounded-pill hover-lift text-white fw-semibold">
+                            <i class="fas fa-download me-2"></i> Télécharger le dossier
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CONTACT SECTION -->
+    <section class="py-8 mt-md-5" id="contact" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-6">
+                        <h2 class="display-5 fw-bold text-gradient-afatech">Nous Contacter</h2>
+                        <p class="lead text-muted mt-3">
+                            Pour plus d'informations sur nos projets ou pour collaborer avec AFATECH
+                        </p>
+                    </div>
+                    <form class="glass-card p-5 rounded-4" style="background: rgba(255, 255, 255, 0.95);">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="name" class="text-muted mb-2 fw-semibold">Nom complet</label>
+                                    <input type="text" class="form-control py-3" id="name" placeholder="Votre nom" style="border-radius: 12px;">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email" class="text-muted mb-2 fw-semibold">Email</label>
+                                    <input type="email" class="form-control py-3" id="email" placeholder="votre@email.com" style="border-radius: 12px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-4">
+                            <label for="subject" class="text-muted mb-2 fw-semibold">Sujet</label>
+                            <select class="form-control py-3" id="subject" style="border-radius: 12px;">
+                                <option>Je souhaite participer à un projet</option>
+                                <option>Je veux devenir partenaire</option>
+                                <option>Je suis intéressé(e) par le mentorat</option>
+                                <option>Autre demande</option>
+                            </select>
+                        </div>
+                        <div class="form-group mt-4">
+                            <label for="message" class="text-muted mb-2 fw-semibold">Message</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="Votre message..." style="border-radius: 12px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-afatech mt-4 px-5 py-3 rounded-pill w-100 hover-lift">
+                            <i class="fas fa-paper-plane me-2"></i> Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="py-6" style="background: var(--white); border-top: 1px solid var(--gray-medium);">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="d-flex align-items-center">
+                        <div class="position-relative pulse-animation">
+                            <img src="images/original.png" alt="Logo AFATECH"  width="70"  class="rounded-circle me-3" style="border: 3px solid rgba(124, 58, 237, 0.3);">
+                        </div>
+                        <div>
+                            <h3 class="text-gradient-afatech fw-bold mb-1">AFATECH</h3>
+                            <p class="text-muted small">Association des Femmes Africaines en Technologies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="text-gradient-afatech fw-semibold mb-3">Navigation</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link text-muted small" href="#accueil">Accueil</a>
+                        <a class="nav-link text-muted small" href="#projets">Projets</a>
+                        <a class="nav-link text-muted small" href="#contact">Contact</a>
+                    </nav>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="text-gradient-afatech fw-semibold mb-3">Nos Domaines</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-light text-dark px-3 py-2" style="border-radius: 50px;">Tech & Innovation</span>
+                        <span class="badge bg-light text-dark px-3 py-2" style="border-radius: 50px;">Climat & Environnement</span>
+                        <span class="badge bg-light text-dark px-3 py-2" style="border-radius: 50px;">AgriTech</span>
+                        <span class="badge bg-light text-dark px-3 py-2" style="border-radius: 50px;">Énergie</span>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="text-gradient-afatech fw-semibold mb-3">Réseaux Sociaux</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-muted fs-4"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-muted fs-4"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-3 border-top" style="border-color: rgba(124, 58, 237, 0.1) !important;">
+                <small class="text-muted">© 2025 <strong class="text-gradient-afatech">AFATECH</strong>. Tous droits réservés.</small>
+            </div>
+        </div>
+    </footer>
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ 
+            duration: 800, 
+            once: true,
+            offset: 100
+        });
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.glass-navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                // Add active class to clicked button
+                this.classList.add('active');
+                const filter = this.getAttribute('data-filter');
+                const projects = document.querySelectorAll('[data-category]');
+                projects.forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        project.style.display = 'block';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+                // Reset AOS for filtered elements
+                AOS.refresh();
+                // Update results count
+                updateResultsCount();
+            });
+        });
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const projects = document.querySelectorAll('.project-card');
+            let visibleCount = 0;
+            projects.forEach(project => {
+                const title = project.querySelector('.project-title').textContent.toLowerCase();
+                const subtitle = project.querySelector('.project-subtitle').textContent.toLowerCase();
+                const description = project.querySelector('.project-description').textContent.toLowerCase();
+                if (title.includes(searchTerm) || subtitle.includes(searchTerm) || description.includes(searchTerm)) {
+                    project.closest('.col-md-6').style.display = 'block';
+                    visibleCount++;
+                } else {
+                    project.closest('.col-md-6').style.display = 'none';
+                }
+            });
+            // Update results count
+            updateResultsCount();
+        });
+        // Update results count
+        function updateResultsCount() {
+            const visibleProjects = document.querySelectorAll('.col-md-6[style="display: block;"]').length;
+            const allProjects = document.querySelectorAll('.col-md-6').length;
+            const count = document.querySelector('.results-count');
+            if (count) {
+                count.innerHTML = `<i class="fas fa-list me-2"></i> ${visibleProjects} projets trouvés`;
+            }
+        }
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            this.reset();
+        });
+        // Initialize on load
+        window.addEventListener('load', function() {
+            updateResultsCount();
+        });
+    </script>
+</body>
+</html>
+```

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Jongoma Shine Tech Academy : formation gratuite en tech pour jeunes africains. Mentorat, réseautage, emploi, incubation. Rejoignez l’avenir tech de l’Afrique.">
+  <title>Jongoma Shine Tech Academy | Formation Tech Africaine</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-pink: #D5006D;
+      --secondary-purple: #9C27B0;
+      --text-dark: #1a1a1a;
+      --text-muted: #6c757d;
+      --bg-light: #fff0f6;
+      --border-light: #e9d8eb;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background-color: #f9f9fb;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, var(--primary-pink), var(--secondary-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .bg-gradient-pink {
+      background: linear-gradient(90deg, var(--primary-pink), var(--secondary-purple));
+    }
+
+    .btn-pink {
+      background: linear-gradient(90deg, var(--primary-pink), #e9407f);
+      color: white;
+      border: none;
+      font-weight: 600;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 20px rgba(213, 0, 109, 0.3);
+    }
+    .btn-pink:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(213, 0, 109, 0.4);
+    }
+
+    .btn-outline-pink {
+      color: var(--primary-pink);
+      border: 2px solid var(--primary-pink);
+      font-weight: 600;
+      transition: all 0.4s ease;
+    }
+    .btn-outline-pink:hover {
+      background: var(--primary-pink);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(213, 0, 109, 0.3);
+    }
+
+    .icon-container {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+    .bg-pink-soft { background-color: #f8c6d8; }
+    .text-pink-dark { color: var(--primary-pink); }
+    .bg-purple-soft { background-color: #e1bee7; }
+    .text-purple-dark { color: var(--secondary-purple); }
+    .bg-blue-soft { background-color: #bbdefb; }
+    .text-blue-dark { color: #1976d2; }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .card-feature {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: white;
+    }
+    .card-feature:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(213, 0, 109, 0.15);
+    }
+
+    .img-rounded {
+      border-radius: 2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge-impact {
+      background: linear-gradient(90deg, var(--primary-pink), var(--secondary-purple));
+      color: white;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #0f0f1f;
+      color: white;
+      padding: 80px 0 30px;
+    }
+
+    /* Header amélioré */
+    header {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    /* Bouton Retour Accueil */
+    .btn-home {
+      background: white;
+      color: var(--primary-pink);
+      border: 2px solid var(--primary-pink);
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    .btn-home:hover {
+      background: var(--primary-pink);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(213, 0, 109, 0.3);
+    }
+    .btn-home i {
+      margin-right: 8px;
+    }
+
+    /* Témoignages */
+    .testimonial-card {
+      border-radius: 16px;
+      background: white;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border-left: 4px solid var(--primary-pink);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+      padding: 15px 0;
+    }
+    .faq-question {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: color 0.3s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question:hover {
+      color: var(--primary-pink);
+    }
+    .faq-answer {
+      margin-top: 10px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .faq-active .faq-answer {
+      display: block;
+    }
+
+    /* Formulaire */
+    .form-control:focus {
+      border-color: var(--primary-pink);
+      box-shadow: 0 0 0 0.25rem rgba(213, 0, 109, 0.1);
+    }
+
+    /* Bouton flottant retour en haut */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary-pink);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: 100;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+    }
+    .back-to-top:hover {
+      background: #b0005a;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER AMÉLIORÉ -->
+  <header class="bg-white shadow-sm sticky-top">
+    <div class="container py-3">
+      <nav class="navbar navbar-expand-lg">
+        <!-- Bouton Retour Accueil -->
+        <a class="btn-home me-3" href="index.html">
+          <i class="fas fa-home"></i> Accueil
+        </a>
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold fs-3 text-gradient" href="index.html">Jongoma</a>
+
+        <!-- Menu -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="formationsDropdown" role="button" data-bs-toggle="dropdown">Formations</a>
+              <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="formationsDropdown">
+                <li><a class="dropdown-item" href="#dev-web"><i class="fas fa-code me-2"></i>Développement Web</a></li>
+                <li><a class="dropdown-item" href="#ia"><i class="fas fa-brain me-2"></i>Intelligence Artificielle</a></li>
+                <li><a class="dropdown-item" href="#cyber"><i class="fas fa-shield-alt me-2"></i>Cybersécurité</a></li>
+                <li><a class="dropdown-item" href="#ux"><i class="fas fa-palette me-2"></i>UX/UI Design</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#opportunities">Opportunités</a></li>
+            <li class="nav-item"><a class="nav-link" href="#temoignages">Témoignages</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item"><a class="nav-link btn btn-sm btn-pink text-white px-4 rounded-pill ms-lg-3" href="#inscription">S'inscrire</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNIÈRE PRINCIPALE -->
+  <section class="py-16 bg-gradient-to-b from-pink-50 via-white to-violet-50 text-center position-relative overflow-hidden">
+    <div class="position-absolute top-0 start-0 w-50 h-50 bg-pink-100 rounded-circle opacity-20" style="transform: translate(-10%, -10%);"></div>
+    <div class="position-absolute bottom-0 end-0 w-50 h-50 bg-violet-100 rounded-circle opacity-20" style="transform: translate(10%, 10%);"></div>
+
+    <div class="container position-relative z-2">
+      <span class="badge bg-gradient-pink text-white px-4 py-2 rounded-pill mb-4 fw-semibold">
+        <i class="fas fa-graduation-cap me-2"></i> Éducation Technologique Africaine
+      </span>
+      <h1 class="display-3 fw-bold mb-4">Jongoma Shine <span class="text-gradient">Tech Academy</span></h1>
+      <p class="lead text-muted mb-6" style="max-width: 800px; margin: 0 auto; font-size: 1.2rem;">
+        Une académie numérique gratuite et inclusive qui forme les jeunes talents africains aux métiers de demain — ici, en Afrique, pour l’Afrique.
+      </p>
+      <img src="images/academie.png" alt="Jongoma Shine Tech Academy" class="img-fluid img-rounded shadow-lg" style="max-height: 400px; object-fit: cover;">
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="section" id="mission">
+    <div class="container">
+      <div class="row g-6 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2 class="fw-bold mb-4">Notre <span class="text-gradient">Mission</span></h2>
+          <p class="fs-5 text-muted mb-4">
+            Réduire l’écart numérique en Afrique en offrant une <strong>formation tech de qualité, accessible et gratuite</strong> aux jeunes, surtout aux jeunes filles.
+          </p>
+          <p>
+            Nous croyons que l’innovation africaine doit être portée par des talents africains formés localement, connectés mondialement. C’est pourquoi nous combinons apprentissage pratique, mentorat et accompagnement entrepreneurial.
+          </p>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <h2 class="fw-bold mb-4">Notre <span class="text-gradient">Vision</span></h2>
+          <p class="fs-5 text-muted mb-4">
+            Faire de l’Afrique un <strong>pôle mondial d’excellence technologique</strong> grâce à une nouvelle génération de développeurs, data scientists, designers et entrepreneurs.
+          </p>
+          <p>
+            D’ici 2030, former <strong>10 000 jeunes</strong> en tech, avec au moins <strong>50 % de femmes</strong>, et lancer <strong>200 startups africaines</strong> issues de notre écosystème.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATIONS -->
+  <section class="section bg-white" id="formations">
+    <div class="container">
+      <div class="text-center mb-10" data-aos="fade-up">
+        <span class="badge bg-gradient-pink text-white px-5 py-3 rounded-pill mb-4 fw-semibold">
+          <i class="fas fa-laptop-code me-2"></i> Nos Formations
+        </span>
+        <h2 class="display-5 fw-bold mb-4">Des programmes <span class="text-gradient">pratiques et gratuits</span></h2>
+        <p class="text-muted fs-5" style="max-width: 800px; margin: 0 auto;">
+          Chaque formation dure de 3 à 6 mois, en ligne ou en présentiel, avec projets concrets, challenges hebdomadaires et certification reconnue.
+        </p>
+      </div>
+
+      <div class="row g-5">
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100" id="dev-web">
+          <div class="card-feature p-5 text-center">
+            <div class="icon-container bg-pink-soft text-pink-dark mx-auto mb-4">
+              <i class="fas fa-code"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Développement Web</h4>
+            <p class="text-muted">HTML, CSS, JavaScript, React, Node.js, bases de données.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200" id="ia">
+          <div class="card-feature p-5 text-center">
+            <div class="icon-container bg-purple-soft text-purple-dark mx-auto mb-4">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Intelligence Artificielle</h4>
+            <p class="text-muted">Python, Machine Learning, Deep Learning, NLP, projets réels.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300" id="cyber">
+          <div class="card-feature p-5 text-center">
+            <div class="icon-container bg-blue-soft text-blue-dark mx-auto mb-4">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Cybersécurité</h4>
+            <p class="text-muted">Sécurité des réseaux, pentesting, conformité RGPD & locale.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400" id="ux">
+          <div class="card-feature p-5 text-center">
+            <div class="icon-container bg-pink-soft text-pink-dark mx-auto mb-4">
+              <i class="fas fa-palette"></i>
+            </div>
+            <h4 class="fw-bold mb-3">UX / UI Design</h4>
+            <p class="text-muted">Figma, parcours utilisateur, prototypage, tests utilisateurs.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card-feature p-5 text-center">
+            <div class="icon-container bg-purple-soft text-purple-dark mx-auto mb-4">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Data Science</h4>
+            <p class="text-muted">Analyse de données, Power BI, Python pour data.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="600">
+          <div class="card-feature p-5 text-center">
+            <div class="icon-container bg-blue-soft text-blue-dark mx-auto mb-4">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Startup & Innovation</h4>
+            <p class="text-muted">Idéation, MVP, levée de fonds, incubation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section bg-gradient-to-b from-white to-pink-50" id="impact">
+    <div class="container text-center" data-aos="fade-up">
+      <h2 class="display-5 fw-bold mb-6">Notre <span class="text-gradient">Impact</span> depuis 2023</h2>
+      <div class="row g-6">
+        <div class="col-md-4">
+          <h3 class="fw-bold text-gradient" style="font-size: 3rem;">+2 500</h3>
+          <p class="text-muted">Jeunes formés en tech</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="fw-bold text-gradient" style="font-size: 3rem;">48%</h3>
+          <p class="text-muted">De femmes formées</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="fw-bold text-gradient" style="font-size: 3rem;">+85%</h3>
+          <p class="text-muted">Des diplômés employés ou en startup</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <span class="badge badge-impact px-5 py-3 rounded-pill fs-5">
+          <i class="fas fa-trophy me-2"></i> Lauréats primés aux hackathons africains
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPPORTUNITÉS -->
+  <section class="section bg-white" id="opportunities">
+    <div class="container">
+      <div class="text-center mb-10" data-aos="fade-up">
+        <span class="badge bg-gradient-pink text-white px-5 py-3 rounded-pill mb-4 fw-semibold">
+          <i class="fas fa-handshake-angle me-2"></i> Opportunités
+        </span>
+        <h2 class="display-5 fw-bold mb-4">Au-delà de la <span class="text-gradient">formation</span></h2>
+        <p class="text-muted fs-5" style="max-width: 800px; margin: 0 auto;">
+          L’Academy ne s’arrête pas à l’apprentissage. Nous vous accompagnons vers <strong>l’insertion, l’entrepreneuriat et l’excellence durable</strong>.
+        </p>
+      </div>
+
+      <div class="row g-6">
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="p-5 bg-gradient-to-b from-white to-pink-50 rounded-4 shadow-sm h-100 border border-pink-soft border-opacity-30">
+            <div class="icon-container bg-pink-soft text-pink-dark mb-4">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Mentorat Personnel</h4>
+            <p class="text-muted">Accompagnement par des experts tech africains.</p>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="p-5 bg-gradient-to-b from-white to-purple-50 rounded-4 shadow-sm h-100 border border-purple-soft border-opacity-30">
+            <div class="icon-container bg-purple-soft text-purple-dark mb-4">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Réseautage Pro</h4>
+            <p class="text-muted">Meetups, salons, partenariats avec Orange, MTN.</p>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="p-5 bg-gradient-to-b from-white to-blue-50 rounded-4 shadow-sm h-100 border border-blue-soft border-opacity-30">
+            <div class="icon-container bg-blue-soft text-blue-dark mb-4">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Stages & Emplois</h4>
+            <p class="text-muted">Offres exclusives, coaching CV & entretien.</p>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="p-5 bg-light rounded-4 shadow-sm h-100 border border-2 border-pink-200">
+            <div class="icon-container bg-pink-soft text-pink-dark mb-4">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Incubation de Startups</h4>
+            <p class="text-muted">Accompagnement 6-12 mois + seed funding jusqu’à 2M XOF.</p>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="500">
+          <div class="p-5 bg-white rounded-4 shadow-sm h-100 border border-2 border-purple-200">
+            <div class="icon-container bg-purple-soft text-purple-dark mb-4">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Communauté & Événements</h4>
+            <p class="text-muted">Hackathons, webinaires, Jongoma Tech Star Award.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="section bg-light" id="temoignages">
+    <div class="container">
+      <div class="text-center mb-10" data-aos="fade-up">
+        <h2 class="display-5 fw-bold mb-4">Ce que disent nos <span class="text-gradient">apprenants</span></h2>
+      </div>
+      <div class="row g-5">
+        <div class="col-md-6" data-aos="fade-up">
+          <div class="testimonial-card">
+            <p class="mb-4"><i class="fas fa-quote-left text-pink-dark me-2"></i> Grâce à l’Academy, j’ai appris le développement web en 5 mois. Aujourd’hui, je travaille chez Orange Sénégal. Le mentorat a changé ma vie.</p>
+            <div class="d-flex align-items-center">
+              <div class="avatar bg-pink-soft rounded-circle me-3 d-flex align-items-center justify-content-center" style="width:50px; height:50px;"><i class="fas fa-user"></i></div>
+              <div>
+                <strong>Awa Diop</strong><br>
+                <small class="text-muted">Développeuse Web, Dakar</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="testimonial-card">
+            <p class="mb-4"><i class="fas fa-quote-left text-purple-dark me-2"></i> J’ai lancé ma startup après l’incubation. Nous avons levé 1,5M XOF. L’écosystème Jongoma est une famille.</p>
+            <div class="d-flex align-items-center">
+              <div class="avatar bg-purple-soft rounded-circle me-3 d-flex align-items-center justify-content-center" style="width:50px; height:50px;"><i class="fas fa-user"></i></div>
+              <div>
+                <strong>Malick Sow</strong><br>
+                <small class="text-muted">CEO de TechAfrik, Bamako</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-white" id="faq">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center display-6 fw-bold mb-6">Questions <span class="text-gradient">Fréquentes</span></h2>
+      <div class="mx-auto" style="max-width: 800px;">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Les formations sont-elles vraiment gratuites ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">Oui ! Toutes nos formations sont 100 % gratuites, financées par des partenaires et donateurs engagés pour l’éducation tech en Afrique.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Qui peut s'inscrire ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">Toute personne âgée de 16 à 35 ans, résidant en Afrique, avec un smartphone ou un ordinateur et une connexion internet.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Y a-t-il un certificat à la fin ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">Oui, un certificat numérique reconnu par nos partenaires tech vous est délivré après validation de vos projets.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSCRIPTION -->
+  <section class="section bg-gradient-to-b from-white to-pink-50" id="inscription">
+    <div class="container">
+      <div class="p-5 bg-white rounded-5 shadow-lg" style="max-width: 800px; margin: 0 auto;">
+        <h2 class="text-center fw-bold mb-4">Prêt(e) à <span class="text-gradient">rejoindre</span> l’Academy ?</h2>
+        <p class="text-muted text-center mb-5">Inscrivez-vous gratuitement en 2 minutes</p>
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Prénom" required>
+            </div>
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Nom" required>
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control" placeholder="Email" required>
+            </div>
+            <div class="col-md-6">
+              <select class="form-select" required>
+                <option value="">Formation souhaitée</option>
+                <option>Développement Web</option>
+                <option>Intelligence Artificielle</option>
+                <option>Cybersécurité</option>
+                <option>UX/UI Design</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" rows="3" placeholder="Pourquoi voulez-vous rejoindre l’Academy ?"></textarea>
+            </div>
+            <div class="col-12 text-center">
+              <button type="submit" class="btn btn-pink px-5 py-3 mt-3">🚀 S'inscrire gratuitement</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <h4 class="fw-bold text-gradient">Jongoma</h4>
+          <p class="text-white-50 mt-3">
+            Une initiative panafricaine pour l’excellence féminine en technologie et l’innovation inclusive.
+          </p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="text-white fw-semibold">Liens rapides</h5>
+          <ul class="list-unstyled text-white-50">
+            <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Accueil</a></li>
+            <li class="mb-2"><a href="#formations" class="text-white-50 text-decoration-none">Formations</a></li>
+            <li class="mb-2"><a href="#opportunities" class="text-white-50 text-decoration-none">Opportunités</a></li>
+            <li class="mb-2"><a href="#faq" class="text-white-50 text-decoration-none">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="text-white fw-semibold">Contact</h5>
+          <p class="text-white-50">
+            contact@jongoma.tech<br>
+            +221 77 XXX XX XX<br>
+            Dakar, Sénégal
+          </p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-white-50"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-white-50"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="text-white-50"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-white-50"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary mt-5">
+      <p class="text-center text-white-50 small">© 2025 Jongoma Shine Tech Academy. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Bouton flottant Retour en haut -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Animation AOS
+    AOS.init({
+      duration: 900,
+      easing: 'ease-out',
+      once: true,
+      offset: 100
+    });
+
+    // FAQ interactive
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const parent = item.parentElement;
+        parent.classList.toggle('faq-active');
+        const icon = item.querySelector('i');
+        icon.classList.toggle('fa-chevron-down');
+        icon.classList.toggle('fa-chevron-up');
+      });
+    });
+
+    // Bouton "Retour en haut"
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTopButton.classList.add('visible');
+      } else {
+        backToTopButton.classList.remove('visible');
+      }
+    });
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
